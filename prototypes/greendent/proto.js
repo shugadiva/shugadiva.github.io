@@ -1,11 +1,11 @@
 // Прототип главной GreenDent: карусель акций, лента брендов, масштаб под узкий экран
 (function () {
   var W = 1440, page = document.querySelector('.page');
+  // страница макета 1440 масштабируется под ширину окна целиком, и вверх, и вниз
   function fit() {
-    var z = Math.min(1, document.documentElement.clientWidth / W);
-    page.style.transform = z < 1 ? 'scale(' + z + ')' : '';
-    page.style.marginLeft = z < 1 ? '0' : '';
-    document.body.style.height = z < 1 ? (3675 * z) + 'px' : '';
+    var z = document.documentElement.clientWidth / W;
+    page.style.transform = 'scale(' + z + ')';
+    document.body.style.height = (3675 * z) + 'px';
   }
   fit(); addEventListener('resize', fit);
 

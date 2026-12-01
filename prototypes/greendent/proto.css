@@ -1,7 +1,8 @@
 /* Прототип главной GreenDent: обвязка поверх выгрузки макета */
 :root { --page-w: 1440px; --page-h: 3675px; --card-step: 312px; --brand-period: 810px; --ease: cubic-bezier(.2,.7,.2,1); }
 html, body { margin: 0; background: #00373c; overflow-x: hidden; }
-.page { width: var(--page-w); height: var(--page-h); margin: 0 auto; overflow: hidden; position: relative; background: #fff; transform-origin: top left; }
+body { position: relative; }
+.page { width: var(--page-w); height: var(--page-h); margin: 0; position: absolute; left: 0; top: 0; overflow: hidden; position: relative; background: #fff; transform-origin: top left; }
 .page > div { height: var(--page-h); }
 
 /* лента брендов едет сама */
@@ -52,3 +53,8 @@ html, body { margin: 0; background: #00373c; overflow-x: hidden; }
 /* знак G в финальном блоке: маски Figma браузер не повторяет, ставим снимок из макета */
 [data-node-id="77:1424"], [data-node-id="77:1425"] { visibility: hidden; }
 .logo-cta { position: absolute; left: 630px; top: 3215px; width: 180px; height: 160px; z-index: 1; pointer-events: none; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+
+/* размытие подложки в Figma плавное, а backdrop-filter в браузере режет ровной кромкой: гасим верх маской */
+[data-node-id="77:1207"] { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%); }
+[data-node-id="77:1278"], [data-node-id="77:1291"], [data-node-id="77:1300"], [data-node-id="77:1313"], [data-node-id="77:1326"],
+[data-node-id="77:1275"] > [aria-hidden] > [class*="backdrop-blur"] { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 55%); mask-image: linear-gradient(to bottom, transparent 0, #000 55%); }
