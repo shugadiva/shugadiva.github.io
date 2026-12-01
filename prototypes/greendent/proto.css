@@ -2,7 +2,7 @@
 :root { --page-w: 1440px; --page-h: 3675px; --card-step: 312px; --brand-period: 810px; --ease: cubic-bezier(.2,.7,.2,1); }
 html, body { margin: 0; background: #00373c; overflow-x: hidden; }
 body { position: relative; }
-.page { width: var(--page-w); height: var(--page-h); margin: 0; position: absolute; left: 0; top: 0; overflow: hidden; position: relative; background: #fff; transform-origin: top left; }
+.page { width: var(--page-w); height: var(--page-h); margin: 0; position: absolute; left: 0; top: 0; overflow: hidden; background: #fff; transform-origin: top left; }
 .page > div { height: var(--page-h); }
 
 /* лента брендов едет сама */
