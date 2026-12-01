@@ -1,0 +1,54 @@
+/* Прототип главной GreenDent: обвязка поверх выгрузки макета */
+:root { --page-w: 1440px; --page-h: 3675px; --card-step: 312px; --brand-period: 810px; --ease: cubic-bezier(.2,.7,.2,1); }
+html, body { margin: 0; background: #00373c; overflow-x: hidden; }
+.page { width: var(--page-w); height: var(--page-h); margin: 0 auto; overflow: hidden; position: relative; background: #fff; transform-origin: top left; }
+.page > div { height: var(--page-h); }
+
+/* лента брендов едет сама */
+[data-node-id="77:1225"] { width: max-content !important; justify-content: flex-start !important; left: -77px !important; animation: brands 30s linear infinite; will-change: transform; }
+@keyframes brands { to { transform: translateX(calc(-1 * var(--brand-period))); } }
+
+/* карусель акций */
+[data-node-id="77:1275"] { transition: transform .5s var(--ease); will-change: transform; }
+[data-node-id="77:1268"] > * { cursor: pointer; transition: background-color .2s, opacity .2s; }
+[data-node-id="77:1268"] > *:hover { background-color: rgba(0,55,60,.08); }
+[data-node-id="77:1268"] > [aria-disabled="true"] { opacity: .35; cursor: default; }
+[data-node-id="77:1275"] > * { transition: transform .3s var(--ease); }
+[data-node-id="77:1275"] > *:hover { transform: translateY(-4px); }
+
+/* кнопки */
+[data-name^="button"], [data-node-id="77:1129"] { cursor: pointer; transition: transform .2s var(--ease), filter .2s; }
+[data-name^="button"]:hover { filter: brightness(1.06); }
+[data-name^="button"]:active { transform: scale(.98); }
+
+/* маски логотипов: в выгрузке это утилиты Tailwind 4, в CDN 3 их нет */
+[class~="mask-alpha"] { mask-mode:alpha; }
+[class~="mask-intersect"] { mask-composite:intersect; }
+[class~="mask-no-clip"] { mask-clip:no-clip; }
+[class~="mask-no-repeat"] { mask-repeat:no-repeat; }
+[class~="mask-position-[-0.406px_1.76px]"] { mask-position:-0.406px 1.76px; }
+[class~="mask-position-[0.021px_10.56px]"] { mask-position:0.021px 10.56px; }
+[class~="mask-position-[0.023px_-6.16px]"] { mask-position:0.023px -6.16px; }
+[class~="mask-position-[0.02px_10.56px]"] { mask-position:0.02px 10.56px; }
+[class~="mask-position-[0.875px_-0.098px]"] { mask-position:0.875px -0.098px; }
+[class~="mask-position-[0.902px_5.279px]"] { mask-position:0.902px 5.279px; }
+[class~="mask-position-[0.904px_5.279px]"] { mask-position:0.904px 5.279px; }
+[class~="mask-position-[1.781px_6.6px]"] { mask-position:1.781px 6.6px; }
+[class~="mask-position-[11.521px_10.764px,_0.543px_0.57px]"] { mask-position:11.521px 10.764px, 0.543px 0.57px; }
+[class~="mask-size-[100.516px_45.232px]"] { mask-size:100.516px 45.232px; }
+[class~="mask-size-[102.934px_24.206px]"] { mask-size:102.934px 24.206px; }
+[class~="mask-size-[107.633px_106.001px,_128.948px_126.38px]"] { mask-size:107.633px 106.001px, 128.948px 126.38px; }
+[class~="mask-size-[92.676px_22.813px]"] { mask-size:92.676px 22.813px; }
+[class~="mask-size-[94.16px_26.4px]"] { mask-size:94.16px 26.4px; }
+[class~="mask-size-[95.898px_19.364px]"] { mask-size:95.898px 19.364px; }
+[class~="mask-size-[96.387px_30.214px]"] { mask-size:96.387px 30.214px; }
+
+/* «Смотреть больше» по макету по ширине текста */
+[data-node-id="77:1337"] { width: auto !important; align-self: flex-start; }
+
+/* маски без повтора, как в Figma */
+[style*="mask-image"] { mask-repeat: no-repeat; }
+
+/* знак G в финальном блоке: маски Figma браузер не повторяет, ставим снимок из макета */
+[data-node-id="77:1424"], [data-node-id="77:1425"] { visibility: hidden; }
+.logo-cta { position: absolute; left: 630px; top: 3215px; width: 180px; height: 160px; z-index: 1; pointer-events: none; mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
