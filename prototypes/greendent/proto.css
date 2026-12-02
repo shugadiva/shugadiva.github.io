@@ -105,3 +105,20 @@ html.lenis, html.lenis body { height: auto; }
 .page .grid-revealing, .page .grid-revealing > * { overflow: visible !important; }
 .page .tile-reveal { opacity: 0; transform: translate(var(--rx, 0), var(--ry, 0)); transition: none !important; will-change: transform, opacity; }
 .page .tile-reveal.is-in { opacity: 1; transform: none; transition-property: opacity, transform !important; transition-duration: 1.6s !important; transition-timing-function: cubic-bezier(.2,0,.2,1) !important; }
+
+/* метка секции (Section label 2134:991, Surface=Card): подложка surface/light, обводка border/subtle, радиус 8, паддинги 12, высота 36, гэп 8;
+   в Promo, Catalog, Services и «О нас» разметка из прошлой выгрузки без подложки, добавляем её здесь */
+.page [data-name="Section label"] { background-color: #f7fbf9; }
+
+/* низ карточки клиники (Clinic card 2135:768, рамка bg / blur 328, top 208 в карточке 536):
+   налёт scrim/photo 20% при прозрачности слоя 95%, альфа-маска прозрачно 0% → непрозрачно 54%;
+   прогрессивное фоновое размытие 0 → 40 (Figma) от 58% высоты рамки до низа: два слоя backdrop-filter с маской, мягкий и сильный.
+   Прозрачность и маску ставим на сами слои, а не на рамку: opacity или mask у предка делает его корнем фона, и размытие пропадает */
+.clinic-blur { pointer-events: none; }
+.clinic-blur > * { position: absolute; inset: 0; border-radius: 0 0 var(--radius-12,12px) var(--radius-12,12px); }
+.clinic-blur__soft { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 45%, #000 75%); mask-image: linear-gradient(to bottom, transparent 45%, #000 75%); }
+.clinic-blur__strong { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); }
+.clinic-blur__tint { background: rgba(15,19,18,.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 54%); mask-image: linear-gradient(to bottom, transparent 0%, #000 54%); }
