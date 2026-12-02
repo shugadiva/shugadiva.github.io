@@ -25,8 +25,34 @@
     z = document.documentElement.clientWidth / W;
     page.style.transform = 'scale(' + z + ')';
     document.body.style.height = (page.offsetHeight * z) + 'px';
+    if (navLayer) navLayer.style.transform = 'scale(' + z + ')';
+    navSync();
     if (window.aboutSync) window.aboutSync();
   }
+  // шапка: стеклянная пилюля навигации 2026:76 закреплена сверху. Внутри .page с transform position: fixed не работает,
+  // поэтому пилюля переезжает в свой фиксированный слой с тем же масштабом, а на её месте остаётся пустая рамка того же размера
+  var navLayer = null, nav = document.querySelector('[data-node-id="2026:76"]'), NAV_X = 0, NAV_Y = 0, NAV_H = 0, NAV_TOP = 16, HERO_END = 800;
+  if (nav) {
+    var r0 = nav.getBoundingClientRect(), pr = page.getBoundingClientRect(), z0 = pr.width / W;
+    NAV_X = (r0.left - pr.left) / z0; NAV_Y = (r0.top - pr.top) / z0; NAV_H = r0.height / z0;
+    var slot = document.createElement('div'); slot.className = 'nav-slot';
+    slot.style.width = r0.width / z0 + 'px'; slot.style.height = NAV_H + 'px';
+    nav.replaceWith(slot);
+    navLayer = document.createElement('div'); navLayer.className = 'nav-layer';
+    navLayer.appendChild(nav); document.body.appendChild(navLayer);
+    nav.style.left = NAV_X + 'px'; nav.style.width = r0.width / z0 + 'px';
+    var hero = document.querySelector('[data-node-id="2031:176"]'); if (hero) HERO_END = hero.offsetHeight;
+  }
+  function navSync() {
+    if (!navLayer) return;
+    var y = scrollY / z, top = Math.max(NAV_TOP, NAV_Y - y);
+    nav.style.transform = 'translateY(' + top + 'px)';
+    // ушла с тёмного героя: тёмная стеклянная подложка, иначе светлый текст пропадает на светлых секциях
+    nav.classList.toggle('is-solid', y + top + NAV_H > HERO_END - 24);
+  }
+  window.navSync = navSync;
+  addEventListener('scroll', navSync, { passive: true });
+
   fit(); addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
@@ -36,14 +62,17 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   if (about) {
     var head = about.querySelector('.about__head'), glow = about.querySelector('.about__glow');
-    var HEAD_TOP = 344; // как в макете (рамка россыпи y 100 + шапка y 244); отпускаем у нижнего паддинга 100
+    var HEAD_TOP = 344; // как в макете: рамка россыпи y 100 + шапка y 244
     var ticking = false;
     window.aboutSync = function () {
       ticking = false;
       if (reduce && reduce.matches) { head.style.transform = glow.style.transform = ''; return; }
       var vh = innerHeight / z, top = scrollY / z - about.offsetTop;
-      var want = top + vh / 2 - head.offsetHeight / 2;
-      var HEAD_MAX = about.offsetHeight - 100 - head.offsetHeight;
+      // центр по свободной высоте под закреплённой шапкой
+      var navB = navLayer ? NAV_TOP + NAV_H : 0;
+      var want = top + navB + (vh - navB) / 2 - head.offsetHeight / 2;
+      // как у eviadental: заголовок держится, пока низ секции не дойдёт до низа экрана, потом уезжает вместе с ней
+      var HEAD_MAX = (about.offsetHeight - vh) + navB + (vh - navB) / 2 - head.offsetHeight / 2;
       var off = Math.max(0, Math.min(HEAD_MAX - HEAD_TOP, want - HEAD_TOP));
       head.style.transform = glow.style.transform = 'translateY(' + off + 'px)';
     };

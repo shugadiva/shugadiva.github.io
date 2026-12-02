@@ -37,7 +37,7 @@ label[data-name="row / checkbox"] { cursor: pointer; }
 .about {
   --surface-page: #f7fbf9; --surface-muted: #e8ecea; --surface-dark: #00373c; --surface-glass-soft: rgba(247,251,249,.4);
   --text-primary: #00373c; --text-heading-muted: #648586; --text-on-dark: #f7fbf9; --border-subtle: rgba(0,55,60,.15);
-  --about-h: 2760px; --head-top: 344px;
+  --about-h: 4430px; --head-top: 344px;
   position: relative; display: block; width: var(--page-w); height: var(--about-h); overflow: hidden;
   background: linear-gradient(180deg, var(--surface-page) 0%, var(--surface-muted) 20%, var(--surface-muted) 80%, var(--surface-page) 100%);
   color: var(--text-primary); font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500;
@@ -45,9 +45,6 @@ label[data-name="row / checkbox"] { cursor: pointer; }
 .about__glow { position: absolute; left: -100px; top: 0; width: 1720px; height: 1120px; pointer-events: none; will-change: transform; }
 .about__glow img { display: block; width: 1720px; height: 1120px; max-width: none; }
 .about__head { position: absolute; left: 100px; top: var(--head-top); width: 1240px; display: flex; flex-direction: column; align-items: center; gap: 24px; z-index: 1; will-change: transform; }
-.section-label { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--border-subtle); border-radius: 8px; box-sizing: border-box; }
-.section-label img { width: 8px; height: 8px; }
-.section-label span { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; white-space: nowrap; }
 .about__title { margin: 0; width: 1240px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 60px; line-height: 56px; letter-spacing: -3px; color: var(--text-primary); }
 .about__title-muted { color: var(--text-heading-muted); }
 .stat-card { position: absolute; left: var(--x); top: var(--y); z-index: 2; box-sizing: border-box; width: 200px; min-height: 180px; padding: 20px; border-radius: 8px;
@@ -92,3 +89,11 @@ html.lenis, html.lenis body { height: auto; }
 [data-node-id="2041:1346"] > :nth-child(3) [data-node-id="2050:812"] { margin-bottom: -24px; }
 /* рамка знака G 2032:445 в Figma 97×96 (обрезка), а сетка браузера считает её по маске с запасом 107×105 и сдвигает текст CTA */
 [data-node-id="2032:445"] { width: 97px; height: 96px; }
+
+/* закреплённая шапка: пилюля 2026:76 в своём фиксированном слое, масштаб как у .page */
+.nav-layer { position: fixed; left: 0; top: 0; width: var(--page-w); height: 0; transform-origin: top left; z-index: 100; pointer-events: none; }
+.nav-layer [data-node-id="2026:76"] { position: absolute !important; top: 0; pointer-events: auto; will-change: transform; transition: background-color .25s ease-out; }
+/* на светлых секциях: surface/dark 85% и то же стекло 20, текст on-dark даёт контраст от 8:1 на самом светлом фоне */
+.nav-layer [data-node-id="2026:76"].is-solid { background-color: rgba(0,55,60,.85) !important; }
+.nav-slot { flex: none; }
+@media (prefers-reduced-motion: reduce) { .nav-layer [data-node-id="2026:76"] { transition: none; } }
