@@ -1,35 +1,122 @@
-// Прототип главной GreenDent: карусель акций, лента брендов, масштаб под узкий экран
+// Прототип главной GreenDent (Home / 1440): плавный скролл, масштаб, лента брендов, карусель акций, «О нас», форма заявки
 (function () {
   var W = 1440, page = document.querySelector('.page');
   // страница макета 1440 масштабируется под ширину окна целиком, и вверх, и вниз
+  var z = 1;
+
+  // плавный скролл: Lenis двигает обычный скролл окна, поэтому scroll-события, sticky «О нас»
+  // и IntersectionObserver работают как есть; при reduced motion не включаем
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  if (window.Lenis && !(rm && rm.matches)) {
+    var lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    window.lenis = lenis;
+    // якоря внутри страницы тоже плавно (цель внутри масштабированной .page, Lenis берёт её реальный прямоугольник)
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+      if (!el) return;
+      e.preventDefault(); lenis.scrollTo(el);
+    });
+  }
+  // высота страницы берётся с самой .page (концепт 3675 плюс блок «О нас»), а не зашита числом
   function fit() {
-    var z = document.documentElement.clientWidth / W;
+    z = document.documentElement.clientWidth / W;
     page.style.transform = 'scale(' + z + ')';
-    document.body.style.height = (3675 * z) + 'px';
+    document.body.style.height = (page.offsetHeight * z) + 'px';
+    if (window.aboutSync) window.aboutSync();
   }
   fit(); addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-  // лента брендов: копия, чтобы не было дыры
-  var strip = document.querySelector('[data-node-id="77:1225"]');
+  // «О нас»: заголовок по центру экрана, пока карточки проезжают мимо (sticky считаем сами:
+  // .page масштабирована transform и обрезана overflow, CSS sticky внутри неё не работает)
+  var about = document.querySelector('.about');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  if (about) {
+    var head = about.querySelector('.about__head'), glow = about.querySelector('.about__glow');
+    var HEAD_TOP = 344; // как в макете (рамка россыпи y 100 + шапка y 244); отпускаем у нижнего паддинга 100
+    var ticking = false;
+    window.aboutSync = function () {
+      ticking = false;
+      if (reduce && reduce.matches) { head.style.transform = glow.style.transform = ''; return; }
+      var vh = innerHeight / z, top = scrollY / z - about.offsetTop;
+      var want = top + vh / 2 - head.offsetHeight / 2;
+      var HEAD_MAX = about.offsetHeight - 100 - head.offsetHeight;
+      var off = Math.max(0, Math.min(HEAD_MAX - HEAD_TOP, want - HEAD_TOP));
+      head.style.transform = glow.style.transform = 'translateY(' + off + 'px)';
+    };
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(window.aboutSync); } }, { passive: true });
+    if (reduce && reduce.addEventListener) reduce.addEventListener('change', fit);
+    window.aboutSync();
+
+    // счётчик: 0 → значение за 1100 мс, кривая soft (ease-out), когда карточка входит в кадр
+    var nums = [].slice.call(about.querySelectorAll('[data-count]'));
+    if (!(reduce && reduce.matches) && 'IntersectionObserver' in window) {
+      var show = function (el, v) { el.textContent = v + (el.getAttribute('data-suffix') || '').replace(/&nbsp;/g, ' '); };
+      nums.forEach(function (el) { show(el, 0); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          var el = e.target.querySelector('[data-count]'), to = +el.getAttribute('data-count'), t0 = performance.now();
+          (function step(t) {
+            var k = Math.min(1, (t - t0) / 1100), ease = 1 - Math.pow(1 - k, 4); // easeOutQuart: 72% к 300 мс, как на рефе
+            show(el, Math.round(to * ease));
+            if (k < 1) requestAnimationFrame(step);
+          })(t0);
+        });
+      }, { threshold: 0 });
+      [].slice.call(about.querySelectorAll('.stat-card')).forEach(function (c) { io.observe(c); });
+    }
+  }
+
+  // лента брендов 2031:306: копия, чтобы не было дыры
+  var strip = document.querySelector('[data-node-id="2031:306"]');
   if (strip) [].slice.call(strip.children).forEach(function (c) {
-    var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true');
-    strip.appendChild(k);
+    var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); strip.appendChild(k);
   });
 
-  // карусель: 5 карточек плюс их копия, шаг 312
-  var row = document.querySelector('[data-node-id="77:1275"]');
-  var btns = document.querySelectorAll('[data-node-id="77:1268"] > *');
-  if (!row || btns.length < 2) return;
-  [].slice.call(row.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); row.appendChild(k); });
-  var STEP = 312, VISIBLE = 4, i = 0, max = row.children.length - VISIBLE;
-  function go(n) {
-    i = Math.max(0, Math.min(max, n));
-    row.style.transform = 'translateX(' + (-i * STEP) + 'px)';
-    btns[0].setAttribute('aria-disabled', i === 0); btns[1].setAttribute('aria-disabled', i === max);
+  // карусель акций 2032:198: карточки разной ширины (512, 304), шаг = до левого края следующей
+  var row = document.querySelector('[data-node-id="2032:198"]');
+  var prev = document.querySelector('[data-node-id="2032:183"]'), next = document.querySelector('[data-node-id="2032:191"]');
+  if (row && prev && next) {
+    var n = row.children.length;
+    [].slice.call(row.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); row.appendChild(k); });
+    var i = 0;
+    var go = function (to) {
+      i = Math.max(0, Math.min(n, to));
+      row.style.transform = 'translateX(' + (-row.children[i].offsetLeft) + 'px)';
+      prev.setAttribute('aria-disabled', i === 0); next.setAttribute('aria-disabled', i === n);
+    };
+    [[prev, 'Назад', -1], [next, 'Вперёд', 1]].forEach(function (b) {
+      b[0].setAttribute('role', 'button'); b[0].setAttribute('tabindex', '0'); b[0].setAttribute('aria-label', b[1]);
+      b[0].addEventListener('click', function () { go(i + b[2]); });
+      b[0].addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i + b[2]); } });
+    });
+    go(0);
   }
-  btns[0].setAttribute('role', 'button'); btns[1].setAttribute('role', 'button');
-  btns[0].setAttribute('aria-label', 'Назад'); btns[1].setAttribute('aria-label', 'Вперёд');
-  btns[0].addEventListener('click', function () { go(i - 1); });
-  btns[1].addEventListener('click', function () { go(i + 1); });
-  go(0);
+
+  // форма заявки 2037:467: пустое поле или нет согласия = состояние Error (2037:611), иначе Success (2037:600)
+  var form = document.querySelector('form.lead-form');
+  if (form) {
+    var errTpl = document.getElementById('tpl-form-error'), okTpl = document.getElementById('tpl-form-success');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var empty = [].slice.call(form.querySelectorAll('.field-input')).filter(function (f) { return !f.value.trim(); });
+      var agree = form.querySelector('.check-input').checked;
+      var old = form.querySelector('[data-node-id="2050:780"]'); if (old) old.remove();
+      if (empty.length || !agree) {
+        form.appendChild(errTpl.content.cloneNode(true));
+        form.querySelector('[data-node-id="2050:780"]').setAttribute('role', 'alert');
+        (empty[0] || form.querySelector('.check-input')).focus({ preventScroll: true });
+        fit(); return;
+      }
+      var ok = okTpl.content.cloneNode(true).firstElementChild;
+      ok.setAttribute('role', 'status');
+      form.replaceWith(ok);
+      fit();
+    });
+  }
 })();
