@@ -98,3 +98,10 @@ html.lenis, html.lenis body { height: auto; }
 .nav-layer [data-node-id="2026:76"].is-solid { background-color: rgba(0,55,60,.85) !important; }
 .nav-slot { flex: none; }
 @media (prefers-reduced-motion: reduce) { .nav-layer [data-node-id="2026:76"] { transition: none; } }
+
+/* Каталог 2032:259: плитки съезжаются к центру сетки и проявляются, как бенто на althea-template.framer.website
+   вход в кадр (50% сетки 2032:267) · opacity, translate · 0, 40 px от центра → 1, 0 · 1600 мс · cubic-bezier(.2,0,.2,1), все разом, один раз */
+/* пока плитки едут, ряды сетки (overflow clip из выгрузки) их не режут */
+.page .grid-revealing, .page .grid-revealing > * { overflow: visible !important; }
+.page .tile-reveal { opacity: 0; transform: translate(var(--rx, 0), var(--ry, 0)); transition: none !important; will-change: transform, opacity; }
+.page .tile-reveal.is-in { opacity: 1; transform: none; transition-property: opacity, transform !important; transition-duration: 1.6s !important; transition-timing-function: cubic-bezier(.2,0,.2,1) !important; }

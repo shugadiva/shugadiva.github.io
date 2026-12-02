@@ -101,6 +101,45 @@
     }
   }
 
+  // Каталог 2032:259: плитки сетки 2032:267 съезжаются к её центру на 40 px и проявляются (реф althea-template.framer.website,
+  // параметры сняты из её кода: tween 1.6 с, ease [.2,0,.2,1], без задержек, порог 0.5, один раз). Без движения: сразу на местах
+  var grid = document.querySelector('[data-node-id="2032:267"]');
+  if (grid && !(reduce && reduce.matches) && 'IntersectionObserver' in window) {
+    var tiles = [].slice.call(grid.querySelectorAll('[data-name="Category tile"]'));
+    var rows = [].slice.call(grid.children);
+    var movers = tiles.slice();
+    tiles.forEach(function (t) {
+      // направление от центра сетки, как на рефе: первая в ряду влево, последняя вправо, средние без сдвига по x;
+      // верхний ряд сверху, нижний снизу
+      var row = t.parentElement, sib = tiles.filter(function (x) { return x.parentElement === row; }), i = sib.indexOf(t), r = rows.indexOf(row);
+      t.style.setProperty('--rx', (i === 0 ? -40 : i === sib.length - 1 ? 40 : 0) + 'px');
+      t.style.setProperty('--ry', (r === 0 ? -40 : r === rows.length - 1 ? 40 : 0) + 'px');
+    });
+    // кнопка «Смотреть больше» лежит поверх последней плитки и едет вместе с ней
+    var more = grid.querySelector('[data-name="block / Catalog more"]'), last = tiles[tiles.length - 1];
+    if (more && last) { more.style.setProperty('--rx', last.style.getPropertyValue('--rx')); more.style.setProperty('--ry', last.style.getPropertyValue('--ry')); movers.push(more); }
+    // скрытое состояние ставится без перехода (у плиток свой переход opacity/transform из выгрузки)
+    movers.forEach(function (t) { t.classList.add('tile-reveal'); });
+    grid.classList.add('grid-revealing');
+    var cleanup = function () {
+      movers.forEach(function (t) { t.classList.remove('tile-reveal', 'is-in'); t.style.removeProperty('--rx'); t.style.removeProperty('--ry'); });
+      grid.classList.remove('grid-revealing');
+    };
+    var tio = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      tio.disconnect();
+      void grid.offsetWidth; // скрытое состояние должно примениться до старта
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        movers.forEach(function (t) { t.classList.add('is-in'); });
+        // снять классы, когда доехала последняя плитка; таймер как страховка
+        var done = false, fin = function () { if (!done) { done = true; cleanup(); } };
+        last.addEventListener('transitionend', function (e) { if (e.target === last && e.propertyName === 'transform') fin(); });
+        setTimeout(fin, 1800);
+      }); });
+    }, { threshold: 0.5 });
+    tio.observe(grid);
+  }
+
   // лента брендов 2031:306: копия, чтобы не было дыры
   var strip = document.querySelector('[data-node-id="2031:306"]');
   if (strip) [].slice.call(strip.children).forEach(function (c) {
