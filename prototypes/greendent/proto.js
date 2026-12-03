@@ -65,7 +65,13 @@
   if (about) {
     var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 632;
     var nums = [].slice.call(about.querySelectorAll('[data-count]'));
-    var show = function (el, v) { el.textContent = v + (el.getAttribute('data-suffix') || ''); };
+    // число в своём span, суффикс («+») отдельным узлом после него: ширина числа фиксируется, суффикс не ездит
+    nums.forEach(function (el) {
+      var suf = el.getAttribute('data-suffix') || '', n = document.createElement('span');
+      n.className = 'stat-card__num'; n.style.display = 'inline-block'; n.textContent = el.getAttribute('data-count');
+      el.textContent = ''; el.appendChild(n); if (suf) el.appendChild(document.createTextNode(suf)); el._n = n;
+    });
+    var show = function (el, v) { el._n.textContent = v; };
     // cubic-bezier(.2,0,0,1): x(t) решаем Ньютоном, отдаём y
     var bez = function (x) {
       var x1 = .2, y1 = 0, x2 = 0, y2 = 1, t = x;
@@ -89,6 +95,16 @@
       });
     };
     var still = reduce && reduce.matches;
+    // ширина значения по худшему кадру счётчика: «лет» и «+» не ездят по x
+    var fixW = function () {
+      nums.forEach(function (el) {
+        var to = +el.getAttribute('data-count'), n = el._n, cur = n.textContent, w = 0;
+        n.style.minWidth = '';
+        for (var v = 0; v <= to; v++) { show(el, v); w = Math.max(w, n.offsetWidth); }
+        n.style.minWidth = w + 'px'; n.textContent = cur;
+      });
+    };
+    fixW(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixW);
     if (!still) nums.forEach(function (el) { show(el, 0); });
     window.aboutSync = function () {
       ticking = false;
