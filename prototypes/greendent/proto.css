@@ -153,3 +153,40 @@ a[data-name="rating / yandex"]:hover { opacity: .8; }
 .subscribe-capsule:focus-within { box-shadow: inset 0 0 0 2px #f7fbf9; }
 .subscribe-input { border: 0; margin: 0; padding: 0; background: transparent; outline: none; color: #f7fbf9; text-overflow: ellipsis; }
 .subscribe-input::placeholder { color: #f7fbf9; opacity: 1; }
+
+/* Модалка заявки 2257:1229 по кнопке «Обсудить проект» (CTA в Services). Затемнение fade/dark-75, карточка 480 surface/page.
+   открытие · opacity, translateY · 0 → 1, 16 → 0 · 240ms · ease-out */
+.modal-scrim[hidden] { display: none !important; }
+.modal-scrim { z-index: 10000 !important; opacity: 0; transition: opacity .24s ease-out; }
+.modal-scrim.is-open { opacity: 1; }
+.modal-card { transform: translateY(16px); transition: transform .24s ease-out; outline: none; }
+.modal-scrim.is-open .modal-card { transform: none; }
+.modal-view[hidden] { display: none !important; }
+.modal-close.btn-reset { border: 1px solid rgba(0, 55, 60, .15); }
+.modal-close { cursor: pointer; transition: border-color .15s ease-out, background-color .15s ease-out; }
+.modal-close.btn-reset:hover { border-color: #00373c; }
+.modal-close:active { background-color: #d9e2db; }
+.modal-close:focus-visible { box-shadow: inset 0 0 0 2px #00373c; outline: none; }
+.modal-btn { cursor: pointer; transition: opacity .15s ease-out; }
+.modal-btn:hover { opacity: .9; }
+.modal-btn:active { opacity: .8; }
+.modal-btn:focus-visible { outline: 2px solid #f7fbf9; outline-offset: -4px; }
+/* Input lg Surface=Muted: плейсхолдер text/secondary; в Focus, Filled, Error плавающая подпись Label/S над значением, высота поля 48 */
+.mf-field { cursor: text; transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+.mf-field:hover { background-color: #d9e2db; }
+.mf-field:focus-within { box-shadow: inset 0 0 0 2px #00373c; }
+.mf-stack { height: 20px; }
+.mf-label { display: none; }
+.mf-input { border: 0; margin: 0; padding: 0; background: transparent; outline: none; color: #00373c; height: 20px; text-overflow: ellipsis; }
+.mf-input::placeholder { color: #436b6e; opacity: 1; }
+.mf.is-filled .mf-stack, .mf-field:focus-within .mf-stack { height: 36px; }
+.mf.is-filled .mf-label, .mf-field:focus-within .mf-label { display: block; }
+.mf.is-filled .mf-input::placeholder, .mf-field:focus-within .mf-input::placeholder { color: transparent; }
+.mf-icon, .mf-err, .mc-err { display: none; }
+.mf.is-error .mf-field { box-shadow: inset 0 0 0 2px #b83a32; }
+.mf.is-error .mf-icon { display: block; }
+.mf.is-error .mf-err { display: block; }
+.mc.is-error .mc-box { border: 2px solid #b83a32; }
+.mc.is-error .mc-err { display: flex; }
+.mc .check-input:checked + .check-box { background: #00373c; border-color: #00373c; }
+.mc .check-input:checked + .check-box::after { border-color: #f7fbf9; }

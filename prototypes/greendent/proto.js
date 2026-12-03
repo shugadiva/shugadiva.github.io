@@ -196,6 +196,66 @@
   var sub = document.querySelector('form.subscribe-form');
   if (sub) sub.addEventListener('submit', function (e) { e.preventDefault(); });
 
+  // модалка заявки 2257:1229: «Обсудить проект» в CTA (2032:460). Пустое имя, телефон короче 11 цифр или нет согласия = Error, иначе Success.
+  // Закрытие: крестик, Esc, клик по затемнению; Lenis на паузе, фокус удерживается внутри.
+  var modal = document.getElementById('lead-modal');
+  var opener = document.querySelector('[data-node-id="2032:460"]');
+  if (modal && opener) {
+    var card = modal.querySelector('.modal-card'), mform = modal.querySelector('.modal-form');
+    var vForm = modal.querySelector('[data-view="form"]'), vOk = modal.querySelector('[data-view="success"]');
+    var lastFocus = null;
+    opener.setAttribute('role', 'button'); opener.setAttribute('tabindex', '0'); opener.style.cursor = 'pointer';
+    var focusables = function () { return [].slice.call(card.querySelectorAll('button, input, [href]')).filter(function (el) { return el.offsetParent !== null; }); };
+    var openM = function () {
+      lastFocus = document.activeElement;
+      mform.reset(); modal.querySelectorAll('.is-error, .is-filled').forEach(function (el) { el.classList.remove('is-error', 'is-filled'); });
+      vForm.hidden = false; vOk.hidden = true;
+      modal.hidden = false; void modal.offsetWidth; modal.classList.add('is-open');
+      if (window.lenis) window.lenis.stop();
+      document.documentElement.style.overflow = 'hidden';
+      setTimeout(function () { var f = mform.querySelector('input'); (f || card).focus({ preventScroll: true }); }, 30);
+    };
+    var closeM = function () {
+      modal.classList.remove('is-open');
+      setTimeout(function () { modal.hidden = true; }, 240);
+      if (window.lenis) window.lenis.start();
+      document.documentElement.style.overflow = '';
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
+    window.__modal = { open: openM, close: closeM };
+    opener.addEventListener('click', function (e) { e.preventDefault(); openM(); });
+    opener.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openM(); } });
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.modal-close')) closeM(); });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { closeM(); return; }
+      if (e.key === 'Tab') {
+        var f = focusables(); if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    mform.querySelectorAll('.mf-input').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var mf = inp.closest('.mf'); mf.classList.toggle('is-filled', !!inp.value); mf.classList.remove('is-error'); inp.removeAttribute('aria-invalid');
+      });
+    });
+    mform.querySelector('.check-input').addEventListener('change', function () { this.closest('.mc').classList.remove('is-error'); });
+    mform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = mform.elements.name, phone = mform.elements.phone, agree = mform.elements.agree;
+      var bad = [];
+      if (!name.value.trim()) bad.push(name);
+      if (phone.value.replace(/\D/g, '').length < 11) bad.push(phone);
+      bad.forEach(function (i) { i.closest('.mf').classList.add('is-error'); i.setAttribute('aria-invalid', 'true'); });
+      if (!agree.checked) { agree.closest('.mc').classList.add('is-error'); bad.push(agree); }
+      if (bad.length) { bad[0].focus({ preventScroll: true }); return; }
+      vForm.hidden = true; vOk.hidden = false;
+      vOk.querySelector('.modal-btn').focus({ preventScroll: true });
+    });
+  }
+
   // форма заявки 2037:467: пустое поле или нет согласия = состояние Error (2037:611), иначе Success (2037:600)
   var form = document.querySelector('form.lead-form');
   if (form) {
