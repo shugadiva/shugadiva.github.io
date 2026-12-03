@@ -57,21 +57,13 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   // «О нас» 2041:1200: карточки из разброса (About / scroll start 2181:703) собираются в ряд по прогрессу скролла.
-  // Секция 632 закрепляется по центру экрана на PIN px прокрутки (CSS sticky в масштабированной .page не работает, считаем сами);
+  // Секция 520 закрепляется по центру экрана на PIN px прокрутки (CSS sticky в масштабированной .page не работает, считаем сами);
   // за этот путь карточки собираются, ряд встаёт к 80% и держится, потом секция уезжает.
-  // Кривая standard cubic-bezier(.2,0,0,1). Счётчик 0 → значение за 1100 мс (soft), один раз, когда ряд собрался.
+  // Кривая standard cubic-bezier(.2,0,0,1). Цифры готовые с самого начала, как в кадре About / scroll start (счётчик снят по аудиту 03.12).
   var about = document.querySelector('.about');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   if (about) {
-    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 632;
-    var nums = [].slice.call(about.querySelectorAll('[data-count]'));
-    // число в своём span, суффикс («+») отдельным узлом после него: ширина числа фиксируется, суффикс не ездит
-    nums.forEach(function (el) {
-      var suf = el.getAttribute('data-suffix') || '', n = document.createElement('span');
-      n.className = 'stat-card__num'; n.style.display = 'inline-block'; n.textContent = el.getAttribute('data-count');
-      el.textContent = ''; el.appendChild(n); if (suf) el.appendChild(document.createTextNode(suf)); el._n = n;
-    });
-    var show = function (el, v) { el._n.textContent = v; };
+    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 520;
     // cubic-bezier(.2,0,0,1): x(t) решаем Ньютоном, отдаём y
     var bez = function (x) {
       var x1 = .2, y1 = 0, x2 = 0, y2 = 1, t = x;
@@ -82,33 +74,10 @@
       }
       return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
     };
-    var counted = false, ticking = false;
-    var count = function () {
-      counted = true;
-      nums.forEach(function (el) {
-        var to = +el.getAttribute('data-count'), t0 = performance.now();
-        (function step(t) {
-          var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 4);
-          show(el, Math.round(to * e));
-          if (k < 1) requestAnimationFrame(step);
-        })(t0);
-      });
-    };
-    var still = reduce && reduce.matches;
-    // ширина значения по худшему кадру счётчика: «лет» и «+» не ездят по x
-    var fixW = function () {
-      nums.forEach(function (el) {
-        var to = +el.getAttribute('data-count'), n = el._n, cur = n.textContent, w = 0;
-        n.style.minWidth = '';
-        for (var v = 0; v <= to; v++) { show(el, v); w = Math.max(w, n.offsetWidth); }
-        n.style.minWidth = w + 'px'; n.textContent = cur;
-      });
-    };
-    fixW(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixW);
-    if (!still) nums.forEach(function (el) { show(el, 0); });
+    var ticking = false;
     window.aboutSync = function () {
       ticking = false;
-      if (reduce && reduce.matches) { stage.style.transform = ''; cards.forEach(function (c) { c.style.removeProperty('--p'); }); if (!counted) { counted = true; nums.forEach(function (el) { show(el, el.getAttribute('data-count')); }); } return; }
+      if (reduce && reduce.matches) { stage.style.transform = ''; cards.forEach(function (c) { c.style.removeProperty('--p'); }); return; }
       var r = about.getBoundingClientRect(), vh = innerHeight / z, top = r.top / z, PIN = about.offsetHeight - STAGE_H;
       var navB = navLayer ? NAV_TOP + NAV_H : 0, T = navB + Math.max(0, (vh - navB - STAGE_H) / 2);
       var off = Math.max(0, Math.min(PIN, T - top));
@@ -116,7 +85,6 @@
       var k = PIN ? Math.min(1, off / PIN / 0.8) : 1;
       var p = bez(k);
       cards.forEach(function (c) { c.style.setProperty('--p', p.toFixed(4)); });
-      if (k >= 1 && !counted) count();
     };
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(window.aboutSync); } }, { passive: true });
     if (reduce && reduce.addEventListener) reduce.addEventListener('change', fit);
