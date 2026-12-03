@@ -38,7 +38,7 @@ label[data-name="row / checkbox"] { cursor: pointer; }
    по прогрессу скролла: секция 632 закреплена по центру экрана на 600 px прокрутки (sticky считаем скриптом), ряд встаёт к 80% этого пути и держится · standard;
    когда ряд собрался · число · 0 → значение · 1100 мс · soft, один раз */
 .about {
-  --surface-page: #f7fbf9; --surface-dark: #00373c; --tile-green: rgba(193,245,175,.6);
+  --surface-page: #f7fbf9; --surface-dark: #00373c; --glass-soft: rgba(247,251,249,.4);
   --text-primary: #00373c; --text-secondary: #436b6e; --text-heading-muted: #648586; --text-on-dark: #f7fbf9;
   --pin: 600px; position: relative; display: block; width: var(--page-w); height: calc(632px + var(--pin)); overflow: clip; box-sizing: border-box;
   background: var(--surface-page); color: var(--text-primary); font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500;
@@ -49,7 +49,7 @@ label[data-name="row / checkbox"] { cursor: pointer; }
 .about__title { margin: 0; width: 640px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--text-primary); }
 .about__title-muted { color: var(--text-heading-muted); }
 .about__row { position: absolute; left: 100px; top: 352px; width: 1240px; display: flex; gap: 16px; z-index: 2; }
-.stat-card { flex: 1 1 0; box-sizing: border-box; min-height: 180px; padding: 24px; border-radius: 12px; background: var(--tile-green);
+.stat-card { flex: 1 1 0; box-sizing: border-box; min-height: 180px; padding: 24px; border-radius: 12px; background: var(--glass-soft); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
   --p: 1; transform: translate(calc(var(--dx) * (1 - var(--p))), calc(var(--dy) * (1 - var(--p)))) rotate(calc(var(--r) * (1 - var(--p)))); will-change: transform; }
 .stat-card p { margin: 0; }
