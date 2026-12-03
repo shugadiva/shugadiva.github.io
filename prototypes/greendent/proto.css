@@ -84,7 +84,6 @@ html.lenis, html.lenis body { height: auto; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%); mask-image: linear-gradient(to bottom, transparent 0, #000 45%); }
 
 /* отзыв 3 (2050:728): в Figma текст 10 строк при рамке на 9 (216), строка выходит за рамку и карточка не растёт; повторяем */
-[data-node-id="2041:1346"] > :nth-child(3) [data-node-id="2050:812"] { margin-bottom: -24px; }
 /* рамка знака G 2032:445 в Figma 97×96 (обрезка), а сетка браузера считает её по маске с запасом 107×105 и сдвигает текст CTA */
 [data-node-id="2032:445"] { width: 97px; height: 96px; }
 
@@ -122,17 +121,14 @@ a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset
 
 /* Отзывы 2041:1207 по рефу nonlinear: лента Review card едет сама.
    загрузка · translateX ленты · 0 → −ширина набора · 30 px/с, бесконечно · linear; наведение на ленту · пауза.
-   Набор: 5 × 368 + 5 × 20 = 1940 px, 1940 / 30 = 64.7 с; копия набора дописывается скриптом */
-[data-node-id="2206:914"] { animation: reviews-run 64.67s linear infinite; will-change: transform; }
+   Набор: 5 × 320 + 5 × 8 = 1640 px, 1640 / 30 = 54.7 с; копия набора дописывается скриптом */
+[data-node-id="2206:914"] { animation: reviews-run 54.67s linear infinite; will-change: transform; }
 [data-node-id="2234:989"]:hover [data-node-id="2206:914"] { animation-play-state: paused; }
-@keyframes reviews-run { to { transform: translateX(-1940px); } }
+@keyframes reviews-run { to { transform: translateX(-1640px); } }
 /* лента во всю ширину (правка 03.12): первая карточка с поля x 100, справа уходит за край окна; обрезка только у .page (overflow hidden) */
 [data-node-id="2234:989"], [data-node-id="2041:1346"], [data-node-id="2041:1207"] { overflow: visible !important; }
 /* низ карточки уходит в прозрачность: mask/card-fade, затухание на нижних 21% (маска по границам карточки, тень за краем срезана, как в макете) */
 [data-name="Review card"] { -webkit-mask-image: linear-gradient(to bottom, #000 79%, transparent 100%); mask-image: linear-gradient(to bottom, #000 79%, transparent 100%); }
-/* цитата Text/Quote 18/28, максимум 5 строк с многоточием (в макете текст обрезан рамкой 140 с многоточием) */
-/* min-height 140: в макете все цитаты по 5 строк, а короткая цитата Марии Б. в Chrome ложится в 4 (переносы чуть уже), без запаса лента ниже на 20 */
-.review-quote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; max-height: 140px; min-height: 140px; }
 a[data-name="rating / yandex"] { text-decoration: none; color: inherit; transition: opacity .15s ease-out; }
 a[data-name="rating / yandex"]:hover { opacity: .8; }
 @media (prefers-reduced-motion: reduce) { [data-node-id="2206:914"] { animation: none; } }
@@ -146,5 +142,14 @@ a[data-name="rating / yandex"]:hover { opacity: .8; }
 .blog-seg:focus-visible { outline: 2px solid #27de2e; outline-offset: 0; }
 .blog-panel[hidden] { display: none !important; }
 
-/* низ волны: свечения Контактов привязаны к низу секции, чтобы ехать вместе с Контактами при смене вкладки блога */
-.wave-glows { position: absolute; left: 0; bottom: 0; width: 1440px; height: 2188px; pointer-events: none; }
+
+
+/* Форма заявки 2037:467, Theme=Dark: surface/cta 20% + эффект Glass (размытие подложки), без обводки */
+.lead-glass { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+/* Подвал: Subscribe field sm 2227:1042. Капсула surface/on-dark-hover, плейсхолдер и значение text/on-dark.
+   hover · fill · surface/on-dark-hover → surface/on-dark-pressed · 150ms · ease-out; focus · stroke · 0 → 2 px · 150ms · ease-out */
+.subscribe-capsule { transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+.subscribe-capsule:hover { background-color: rgba(247, 251, 249, .2); }
+.subscribe-capsule:focus-within { box-shadow: inset 0 0 0 2px #f7fbf9; }
+.subscribe-input { border: 0; margin: 0; padding: 0; background: transparent; outline: none; color: #f7fbf9; text-overflow: ellipsis; }
+.subscribe-input::placeholder { color: #f7fbf9; opacity: 1; }

@@ -192,6 +192,10 @@
     });
   });
 
+  // подписка в подвале 2227:1042: прототип, отправки нет
+  var sub = document.querySelector('form.subscribe-form');
+  if (sub) sub.addEventListener('submit', function (e) { e.preventDefault(); });
+
   // форма заявки 2037:467: пустое поле или нет согласия = состояние Error (2037:611), иначе Success (2037:600)
   var form = document.querySelector('form.lead-form');
   if (form) {
