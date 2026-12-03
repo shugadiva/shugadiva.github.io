@@ -4,7 +4,7 @@
   // страница макета 1440 масштабируется под ширину окна целиком, и вверх, и вниз
   var z = 1;
 
-  // плавный скролл: Lenis двигает обычный скролл окна, поэтому scroll-события, sticky «О нас»
+  // плавный скролл: Lenis двигает обычный скролл окна, поэтому scroll-события, сборка ряда «О нас»
   // и IntersectionObserver работают как есть; при reduced motion не включаем
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   if (window.Lenis && !(rm && rm.matches)) {
@@ -56,49 +56,55 @@
   fit(); addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
-  // «О нас»: заголовок по центру экрана, пока карточки проезжают мимо (sticky считаем сами:
-  // .page масштабирована transform и обрезана overflow, CSS sticky внутри неё не работает)
+  // «О нас» 2041:1200: карточки из разброса (About / scroll start 2181:703) собираются в ряд по прогрессу скролла.
+  // Секция 632 закрепляется по центру экрана на PIN px прокрутки (CSS sticky в масштабированной .page не работает, считаем сами);
+  // за этот путь карточки собираются, ряд встаёт к 80% и держится, потом секция уезжает.
+  // Кривая standard cubic-bezier(.2,0,0,1). Счётчик 0 → значение за 1100 мс (soft), один раз, когда ряд собрался.
   var about = document.querySelector('.about');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   if (about) {
-    var head = about.querySelector('.about__head'), glow = about.querySelector('.about__glow');
-    var HEAD_TOP = 344; // как в макете: рамка россыпи y 100 + шапка y 244
-    var ticking = false;
+    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 632;
+    var nums = [].slice.call(about.querySelectorAll('[data-count]'));
+    var show = function (el, v) { el.textContent = v + (el.getAttribute('data-suffix') || ''); };
+    // cubic-bezier(.2,0,0,1): x(t) решаем Ньютоном, отдаём y
+    var bez = function (x) {
+      var x1 = .2, y1 = 0, x2 = 0, y2 = 1, t = x;
+      for (var i = 0; i < 8; i++) {
+        var cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t - x;
+        var dx = 3 * x1 * (1 - t) * (1 - 3 * t) + 3 * x2 * t * (2 - 3 * t) + 3 * t * t;
+        if (Math.abs(cx) < 1e-5 || !dx) break; t -= cx / dx; t = Math.max(0, Math.min(1, t));
+      }
+      return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
+    };
+    var counted = false, ticking = false;
+    var count = function () {
+      counted = true;
+      nums.forEach(function (el) {
+        var to = +el.getAttribute('data-count'), t0 = performance.now();
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 4);
+          show(el, Math.round(to * e));
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    };
+    var still = reduce && reduce.matches;
+    if (!still) nums.forEach(function (el) { show(el, 0); });
     window.aboutSync = function () {
       ticking = false;
-      if (reduce && reduce.matches) { head.style.transform = glow.style.transform = ''; return; }
-      var vh = innerHeight / z, top = scrollY / z - about.offsetTop;
-      // центр по свободной высоте под закреплённой шапкой
-      var navB = navLayer ? NAV_TOP + NAV_H : 0;
-      var want = top + navB + (vh - navB) / 2 - head.offsetHeight / 2;
-      // как у eviadental: заголовок держится, пока низ секции не дойдёт до низа экрана, потом уезжает вместе с ней
-      var HEAD_MAX = (about.offsetHeight - vh) + navB + (vh - navB) / 2 - head.offsetHeight / 2;
-      var off = Math.max(0, Math.min(HEAD_MAX - HEAD_TOP, want - HEAD_TOP));
-      head.style.transform = glow.style.transform = 'translateY(' + off + 'px)';
+      if (reduce && reduce.matches) { stage.style.transform = ''; cards.forEach(function (c) { c.style.removeProperty('--p'); }); if (!counted) { counted = true; nums.forEach(function (el) { show(el, el.getAttribute('data-count')); }); } return; }
+      var r = about.getBoundingClientRect(), vh = innerHeight / z, top = r.top / z, PIN = about.offsetHeight - STAGE_H;
+      var navB = navLayer ? NAV_TOP + NAV_H : 0, T = navB + Math.max(0, (vh - navB - STAGE_H) / 2);
+      var off = Math.max(0, Math.min(PIN, T - top));
+      stage.style.transform = 'translateY(' + off + 'px)';
+      var k = PIN ? Math.min(1, off / PIN / 0.8) : 1;
+      var p = bez(k);
+      cards.forEach(function (c) { c.style.setProperty('--p', p.toFixed(4)); });
+      if (k >= 1 && !counted) count();
     };
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(window.aboutSync); } }, { passive: true });
     if (reduce && reduce.addEventListener) reduce.addEventListener('change', fit);
     window.aboutSync();
-
-    // счётчик: 0 → значение за 1100 мс, кривая soft (ease-out), когда карточка входит в кадр
-    var nums = [].slice.call(about.querySelectorAll('[data-count]'));
-    if (!(reduce && reduce.matches) && 'IntersectionObserver' in window) {
-      var show = function (el, v) { el.textContent = v + (el.getAttribute('data-suffix') || '').replace(/&nbsp;/g, ' '); };
-      nums.forEach(function (el) { show(el, 0); });
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          var el = e.target.querySelector('[data-count]'), to = +el.getAttribute('data-count'), t0 = performance.now();
-          (function step(t) {
-            var k = Math.min(1, (t - t0) / 1100), ease = 1 - Math.pow(1 - k, 4); // easeOutQuart: 72% к 300 мс, как на рефе
-            show(el, Math.round(to * ease));
-            if (k < 1) requestAnimationFrame(step);
-          })(t0);
-        });
-      }, { threshold: 0 });
-      [].slice.call(about.querySelectorAll('.stat-card')).forEach(function (c) { io.observe(c); });
-    }
   }
 
   // Каталог 2032:259: плитки сетки 2032:267 съезжаются к её центру на 40 px и проявляются (реф althea-template.framer.website,

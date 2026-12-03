@@ -33,44 +33,39 @@ label[data-name="row / checkbox"] { cursor: pointer; }
 .check-input:checked + .check-box { background: #27de2e; border-color: #27de2e; }
 .check-input:checked + .check-box::after { content: ''; width: 10px; height: 5px; border: solid #00373c; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
 .check-input:focus-visible + .check-box { box-shadow: 0 0 0 2px #27de2e; }
-/* ===== О нас (Figma 2041:1200): россыпь доказательств, sticky заголовок, счётчики ===== */
+/* ===== О нас (Figma 2041:1200, 1440×632): шапка по центру, ряд из 4 Stat card lg (2070:70) =====
+   scroll · position, rotate · разброс (About / scroll start 2181:703) → ровный ряд row / Stat cards 2181:768 ·
+   по прогрессу скролла: секция 632 закреплена по центру экрана на 600 px прокрутки (sticky считаем скриптом), ряд встаёт к 80% этого пути и держится · standard;
+   когда ряд собрался · число · 0 → значение · 1100 мс · soft, один раз */
 .about {
-  --surface-page: #f7fbf9; --surface-muted: #e8ecea; --surface-dark: #00373c; --surface-glass-soft: rgba(247,251,249,.4);
-  --text-primary: #00373c; --text-heading-muted: #648586; --text-on-dark: #f7fbf9; --border-subtle: rgba(0,55,60,.15);
-  --about-h: 4430px; --head-top: 344px;
-  position: relative; display: block; width: var(--page-w); height: var(--about-h); overflow: hidden;
-  background: linear-gradient(180deg, var(--surface-page) 0%, var(--surface-muted) 20%, var(--surface-muted) 80%, var(--surface-page) 100%);
-  color: var(--text-primary); font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500;
+  --surface-page: #f7fbf9; --surface-dark: #00373c; --tile-green: rgba(193,245,175,.6);
+  --text-primary: #00373c; --text-secondary: #436b6e; --text-heading-muted: #648586; --text-on-dark: #f7fbf9;
+  --pin: 600px; position: relative; display: block; width: var(--page-w); height: calc(632px + var(--pin)); overflow: clip; box-sizing: border-box;
+  background: var(--surface-page); color: var(--text-primary); font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500;
 }
-.about__glow { position: absolute; left: -100px; top: 0; width: 1720px; height: 1120px; pointer-events: none; will-change: transform; 
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 96%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 62%, transparent 96%); }
-.about__glow img { display: block; width: 1720px; height: 1120px; max-width: none; }
-.about__head { position: absolute; left: 100px; top: var(--head-top); width: 1240px; display: flex; flex-direction: column; align-items: center; gap: 24px; z-index: 1; will-change: transform; }
-.about__title { margin: 0; width: 1240px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 60px; line-height: 56px; letter-spacing: -3px; color: var(--text-primary); }
+.about__stage { position: absolute; left: 0; top: 0; width: var(--page-w); height: 632px; will-change: transform; }
+.about__glow { position: absolute; left: 0; top: 0; width: 1440px; height: 632px; max-width: none; pointer-events: none; }
+.about__head { position: absolute; left: 100px; top: 100px; width: 1240px; display: flex; flex-direction: column; align-items: center; gap: 24px; z-index: 1; }
+.about__title { margin: 0; width: 640px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--text-primary); }
 .about__title-muted { color: var(--text-heading-muted); }
-.stat-card { position: absolute; left: var(--x); top: var(--y); z-index: 2; box-sizing: border-box; width: 200px; min-height: 180px; padding: 20px; border-radius: 8px;
-  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
-  background: var(--surface-glass-soft); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-.graphic { position: relative; width: 64px; height: 64px; flex: none; }
-.graphic img { display: block; width: 64px; height: 64px; max-width: none; }
-.graphic--gradient .graphic__ring { transform: scaleY(-1); }
-.graphic--gradient .graphic__tip { position: absolute; top: 41.07%; right: 0; bottom: 39.29%; left: 80.36%; width: auto; height: auto; }
-.stat-card__text { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 154px; overflow: clip; }
-.stat-card__text p { margin: 0; }
-.stat-card__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 32px; line-height: 36px; letter-spacing: -1.6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stat-card__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -.8px; }
+.about__row { position: absolute; left: 100px; top: 352px; width: 1240px; display: flex; gap: 16px; z-index: 2; }
+.stat-card { flex: 1 1 0; box-sizing: border-box; min-height: 180px; padding: 24px; border-radius: 12px; background: var(--tile-green);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
+  --p: 1; transform: translate(calc(var(--dx) * (1 - var(--p))), calc(var(--dy) * (1 - var(--p)))) rotate(calc(var(--r) * (1 - var(--p)))); will-change: transform; }
+.stat-card p { margin: 0; }
+/* зазор 4 как в макете + 3: CSS отнимает трекинг −3 и после последней цифры, Figma нет */
+.stat-card__top { display: flex; align-items: flex-start; gap: 7px; }
+.stat-card__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 60px; line-height: 56px; letter-spacing: -3px; color: var(--text-primary); white-space: nowrap; }
+.stat-card__unit { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--text-secondary); }
+.stat-card__label { font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: var(--text-secondary); }
 .about__button { display: flex; align-items: center; justify-content: center; gap: 12px; height: 40px; padding: 0 20px; box-sizing: border-box;
   border: 0; cursor: pointer; border-radius: 1000px; background: var(--surface-dark); color: var(--text-on-dark); text-decoration: none; white-space: nowrap;
   font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; transition: opacity .15s ease-out; }
 .about__button:hover { opacity: .9; }
 .about__button:active { opacity: .8; }
 .about__button:focus-visible { outline: 2px solid var(--text-on-dark); outline-offset: -4px; }
-/* без движения: секция как в макете, 1148, карточки на своих местах, без sticky и счёта */
-@media (prefers-reduced-motion: reduce) {
-  .about { --about-h: 1120px; }
-  .about .stat-card { top: var(--y-static); }
-  .about__head, .about__glow { transform: none !important; }
-}
+/* без движения: сразу ровный ряд */
+@media (prefers-reduced-motion: reduce) { .about { --pin: 0px; } .about .stat-card { --p: 1 !important; } .about__stage { transform: none !important; } }
 
 /* плавный скролл Lenis (как на сайтах Framer), его базовые правила */
 html.lenis, html.lenis body { height: auto; }
