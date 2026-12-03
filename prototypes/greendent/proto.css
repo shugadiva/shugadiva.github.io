@@ -38,7 +38,7 @@ label[data-name="row / checkbox"] { cursor: pointer; }
    по прогрессу скролла: секция 520 закреплена по центру экрана на 600 px прокрутки (sticky считаем скриптом), ряд встаёт к 80% этого пути и держится · standard;
    когда ряд собрался · число · 0 → значение · 1100 мс · soft, один раз */
 .about {
-  --surface-page: #f7fbf9; --surface-dark: #00373c; --surface-muted: #e8ecea; --glass: rgba(247,251,249,.5); --shadow-card: 0 1px 2px rgba(0,55,60,.06), 0 8px 24px rgba(0,55,60,.08);
+  --surface-page: #f7fbf9; --surface-dark: #00373c; --surface-muted: #e8ecea; --glass: rgba(247,251,249,.5); --shadow-card: 0 8px 24px rgba(0,55,60,.02);
   --text-primary: #00373c; --text-secondary: #436b6e; --text-heading-muted: #648586; --text-on-dark: #f7fbf9;
   --pin: 600px; position: relative; display: block; width: var(--page-w); height: calc(520px + var(--pin)); overflow: clip; box-sizing: border-box;
   background: var(--surface-page); color: var(--text-primary); font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500;
