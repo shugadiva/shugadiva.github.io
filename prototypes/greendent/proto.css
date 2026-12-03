@@ -107,15 +107,44 @@ html.lenis, html.lenis body { height: auto; }
    в Promo, Catalog, Services и «О нас» разметка из прошлой выгрузки без подложки, добавляем её здесь */
 .page [data-name="Section label"] { background-color: #f7fbf9; }
 
-/* низ карточки клиники (Clinic card 2135:768, рамка bg / blur 328, top 208 в карточке 536):
-   налёт scrim/photo 20% при прозрачности слоя 95%, альфа-маска прозрачно 0% → непрозрачно 54%;
-   прогрессивное фоновое размытие 0 → 40 (Figma) от 58% высоты рамки до низа: два слоя backdrop-filter с маской, мягкий и сильный.
-   Прозрачность и маску ставим на сами слои, а не на рамку: opacity или mask у предка делает его корнем фона, и размытие пропадает */
-.clinic-blur { pointer-events: none; }
-.clinic-blur > * { position: absolute; inset: 0; border-radius: 0 0 var(--radius-12,12px) var(--radius-12,12px); }
-.clinic-blur__soft { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 45%, #000 75%); mask-image: linear-gradient(to bottom, transparent 45%, #000 75%); }
-.clinic-blur__strong { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); mask-image: linear-gradient(to bottom, transparent 65%, #000 100%); }
-.clinic-blur__tint { background: rgba(15,19,18,.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 54%); mask-image: linear-gradient(to bottom, transparent 0%, #000 54%); }
+/* Проекты 2135:769: карусель из 7 Clinic card (Media=Inset, 304), шаг 312 = карточка + spacing/8, стрелки 2181:883 / 2181:884 */
+[data-node-id="2176:807"] { transition: transform .5s var(--ease); will-change: transform; }
+/* кнопка-иконка: hover обводка border/strong, pressed + surface/tile-neutral, focus 2 px border/focus (описание Icon button) */
+[data-name="Icon button"] { cursor: pointer; transition: border-color .15s ease-out, background-color .15s ease-out, opacity .15s ease-out; }
+[data-name="Icon button"]:hover { border-color: #00373c !important; }
+[data-name="Icon button"]:active { background-color: rgba(225,231,227,.3); }
+[data-name="Icon button"]:focus-visible { outline: 2px solid #00373c; outline-offset: -2px; }
+
+/* Учебный центр 2232:991: миниатюры в покое непрозрачные, как в кадре макета. Пометка движения в описании Venue card
+   (hover · opacity · 0.72 → 1) расходится с кадром, где миниатюры на 1, и клик «меняет большое фото» нечем: исходники миниатюр 236×96 */
+a[data-name="Button"] { text-decoration: none; }
+a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset: -4px; }
+
+/* Отзывы 2041:1207 по рефу nonlinear: лента Review card едет сама.
+   загрузка · translateX ленты · 0 → −ширина набора · 30 px/с, бесконечно · linear; наведение на ленту · пауза.
+   Набор: 5 × 368 + 5 × 20 = 1940 px, 1940 / 30 = 64.7 с; копия набора дописывается скриптом */
+[data-node-id="2206:914"] { animation: reviews-run 64.67s linear infinite; will-change: transform; }
+[data-node-id="2234:989"]:hover [data-node-id="2206:914"] { animation-play-state: paused; }
+@keyframes reviews-run { to { transform: translateX(-1940px); } }
+/* лента во всю ширину (правка 03.12): первая карточка с поля x 100, справа уходит за край окна; обрезка только у .page (overflow hidden) */
+[data-node-id="2234:989"], [data-node-id="2041:1346"], [data-node-id="2041:1207"] { overflow: visible !important; }
+/* низ карточки уходит в прозрачность: mask/card-fade, затухание на нижних 21% (маска по границам карточки, тень за краем срезана, как в макете) */
+[data-name="Review card"] { -webkit-mask-image: linear-gradient(to bottom, #000 79%, transparent 100%); mask-image: linear-gradient(to bottom, #000 79%, transparent 100%); }
+/* цитата Text/Quote 18/28, максимум 5 строк с многоточием (в макете текст обрезан рамкой 140 с многоточием) */
+/* min-height 140: в макете все цитаты по 5 строк, а короткая цитата Марии Б. в Chrome ложится в 4 (переносы чуть уже), без запаса лента ниже на 20 */
+.review-quote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; max-height: 140px; min-height: 140px; }
+a[data-name="rating / yandex"] { text-decoration: none; color: inherit; transition: opacity .15s ease-out; }
+a[data-name="rating / yandex"]:hover { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { [data-node-id="2206:914"] { animation: none; } }
+
+/* Блог 2111:755: Segmented control 2207:938, Новости / Статьи (кадр Blog / Articles 2207:981).
+   Выбранный сегмент surface/dark + text/on-dark, невыбранный без заливки, text/primary; hover невыбранного surface/pressed #d9e2db.
+   hover · fill · none → surface/pressed · 150ms · ease-out; click · fill · surface/dark · 200ms · ease-out */
+.blog-seg { background-color: transparent; color: #00373c; cursor: pointer; transition: background-color .2s ease-out, color .2s ease-out; }
+.blog-seg:hover { background-color: #d9e2db; transition-duration: .15s; }
+.blog-seg[aria-selected="true"] { background-color: #00373c; color: #f7fbf9; cursor: default; }
+.blog-seg:focus-visible { outline: 2px solid #27de2e; outline-offset: 0; }
+.blog-panel[hidden] { display: none !important; }
+
+/* низ волны: свечения Контактов привязаны к низу секции, чтобы ехать вместе с Контактами при смене вкладки блога */
+.wave-glows { position: absolute; left: 0; bottom: 0; width: 1440px; height: 2188px; pointer-events: none; }

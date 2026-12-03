@@ -156,6 +156,42 @@
     go(0);
   }
 
+  // Проекты 2135:769: карусель 7 карточек по 304 + 8, в ряду 1240 видно 4, стрелки 2181:883 / 2181:884
+  var crow = document.querySelector('[data-node-id="2176:807"]');
+  var cprev = document.querySelector('[data-node-id="2181:883"]'), cnext = document.querySelector('[data-node-id="2181:884"]');
+  if (crow && cprev && cnext) {
+    var cmax = Math.max(0, crow.children.length - 4), ci = 0;
+    var cgo = function (to) {
+      ci = Math.max(0, Math.min(cmax, to));
+      crow.style.transform = 'translateX(' + (-crow.children[ci].offsetLeft) + 'px)';
+      cprev.setAttribute('aria-disabled', ci === 0); cnext.setAttribute('aria-disabled', ci === cmax);
+    };
+    [[cprev, 'Назад', -1], [cnext, 'Вперёд', 1]].forEach(function (b) {
+      b[0].setAttribute('role', 'button'); b[0].setAttribute('tabindex', '0'); b[0].setAttribute('aria-label', b[1]);
+      b[0].addEventListener('click', function () { cgo(ci + b[2]); });
+      b[0].addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cgo(ci + b[2]); } });
+    });
+    cgo(0);
+  }
+
+  // Отзывы 2041:1207: лента едет сама (CSS), копия набора карточек, чтобы не было дыры
+  var rtrack = document.querySelector('[data-node-id="2206:914"]');
+  if (rtrack) [].slice.call(rtrack.children).forEach(function (c) {
+    var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); rtrack.appendChild(k);
+  });
+
+  // Блог 2111:755: Новости / Статьи. У статей ряд выше (348 против 316), поэтому после смены пересчитываем высоту страницы
+  var tabs = [].slice.call(document.querySelectorAll('.blog-seg'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on);
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      fit();
+    });
+  });
+
   // форма заявки 2037:467: пустое поле или нет согласия = состояние Error (2037:611), иначе Success (2037:600)
   var form = document.querySelector('form.lead-form');
   if (form) {
