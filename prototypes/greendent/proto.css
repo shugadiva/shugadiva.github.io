@@ -378,6 +378,13 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .contacts__form .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
 .contacts__form label[data-name="row / checkbox"] p { color: #adc0c0 !important; }
 .contacts__form label[data-name="row / checkbox"] p span { color: #f7fbf9; }
+/* поля формы заявки: Input Theme=Dark как в v2 (I2461:5040;2050:749): подложка surface/on-dark-hover (light 15%), плейсхолдер и значение text/on-dark.
+   hover · fill · on-dark-hover → light 20% · 150ms · ease-out; focus · stroke · 0 → 2 px text/on-dark · 150ms · ease-out (как поле подписки в подвале) */
+.contacts__form [data-name="field"] { background: rgba(247,251,249,.15) !important; transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+.contacts__form [data-name="field"]:hover { background: rgba(247,251,249,.2) !important; }
+.contacts__form [data-name="field"]:focus-within { box-shadow: inset 0 0 0 2px #f7fbf9; }
+.contacts__form .field-input { color: #f7fbf9 !important; }
+.contacts__form .field-input::placeholder { color: #f7fbf9; opacity: 1; }
 
 /* закреплённая шапка: Header State=Scrolled 2438:4457. Появляется после 120 px прокрутки: opacity + translateY, 200ms, ease-out.
    Ширина как у обычной шапки: 1328 по центру, на узком экране поле 16. Капсула surface/glass + Glass/card (blur 20, тень 0 8 24 2%) + border/subtle 1.
