@@ -295,3 +295,51 @@ html.is-fluid .page [data-node-id="2241:1016"] .check-input:checked + .check-box
 html.is-fluid .page [data-node-id="2241:1016"] .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
 html.is-fluid .page [data-node-id="2241:1016"] label p { color: #adc0c0 !important; }
 html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
+
+/* ===== Контакты по варианту D «Коронка в начале Контактов» (v2 2436:3724, 07.12). Секция 1660: блок Контактов 1124 (паддинг сверху 368) + block / Tooth 536 (форма на 240).
+   Слои фона снизу вверх: коронка photo / tooth (1600, x −80, видно до 348, гребень около 88), fade / crown 238–348 (fade/white → surface/page),
+   bg / crown cover 348–960 surface/page, bg / gradient от 660 до низа: fade/white → surface/lime 424 → surface/dark 664 → surface/dark (стопы 0.2914 и 0.4564 от 1455) */
+.contacts { --c-page: #f7fbf9; --c-fade-white: rgba(247,251,249,0); --c-lime: #c1f5af; --c-dark: #00373c; --c-light: #f7fbf9; --c-muted: #e8ecea; --c-accent: #27de2e;
+  --c-glass: rgba(247,251,249,.5); --c-border: rgba(0,55,60,.15); --c-text: #00373c; --c-text-2: #436b6e; --c-muted-head: #648586; --c-on-dark: #f7fbf9;
+  position: relative; width: 100%; height: 1660px; overflow: clip; background: var(--c-page); }
+/* шире 1600 края коронки растворяются (на 1440 растушёвка за краем окна, вид как в макете) */
+.contacts__crown { position: absolute; left: calc(50% - 800px); top: 0; width: 1600px; height: 348px; max-width: none; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); }
+.contacts__fade { position: absolute; left: 0; top: 238px; width: 100%; height: 110px; background: linear-gradient(180deg, var(--c-fade-white) 0%, var(--c-page) 100%); pointer-events: none; }
+.contacts__cover { position: absolute; left: 0; top: 348px; width: 100%; height: 612px; background: var(--c-page); pointer-events: none; }
+.contacts__gradient { position: absolute; left: 0; top: 660px; width: 100%; bottom: 0; pointer-events: none;
+  background: linear-gradient(180deg, var(--c-fade-white) 0, var(--c-lime) 424px, var(--c-dark) 664px, var(--c-dark) 100%); }
+.contacts__block { position: relative; box-sizing: border-box; padding: 368px var(--gx, 56px) 0; }
+.contacts__info { display: flex; flex-direction: column; gap: 32px; }
+.contacts__head { display: flex; align-items: flex-end; justify-content: space-between; }
+.contacts__title-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.contacts__title { margin: 0; width: 440px; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--c-text); }
+.contacts__title-muted { color: var(--c-muted-head); }
+/* Button Accent: на белом подложка surface/light сливается с фоном, вариант пока не меняем (ждёт решения) */
+.ct-route { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 8px 0 20px; box-sizing: border-box; border-radius: 1000px; background: var(--c-light); text-decoration: none;
+  transition: background-color .15s ease-out; }
+.ct-route:hover { background: var(--c-muted); }
+.ct-route:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.ct-route__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; color: var(--c-text); white-space: nowrap; }
+.ct-route__circle { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 1000px; background: var(--c-accent); }
+.ct-route__circle img { display: block; transform: rotate(90deg); }
+.contacts__row { display: flex; gap: 24px; align-items: stretch; }
+.ct-info { flex: 1 1 0; min-width: 0; }
+.ct-info__stack { display: flex; flex-direction: column; gap: 4px; }
+.ct-info p { margin: 0; }
+.ct-info__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--c-text-2); }
+.ct-info__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 20px; line-height: 24px; letter-spacing: -1px; color: var(--c-text); }
+.ct-info__note { font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--c-text-2); }
+.ct-divider { flex: 0 0 1px; align-self: stretch; background: var(--c-border); }
+.ct-map { box-sizing: border-box; height: 464px; padding: 4px; border-radius: 12px; overflow: clip; background: var(--c-glass);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 24px rgba(0,55,60,.02); }
+.ct-map__canvas { position: relative; height: 100%; border-radius: 8px; overflow: clip; }
+.ct-map__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ct-map__street { position: absolute; margin: 0; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--c-text); white-space: nowrap; pointer-events: none; }
+.ct-map__pin { position: absolute; left: calc(50% - 218px); top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; }
+.ct-map__pin-label { padding: 12px 16px; border-radius: 1000px; background: var(--c-dark); color: var(--c-on-dark); font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; white-space: nowrap; }
+.ct-map__marker { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 1000px; background: var(--c-dark); }
+.ct-map__marker img { display: block; }
+.ct-map__osm { position: absolute; right: 25px; bottom: 20px; margin: 0; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--c-text); white-space: nowrap; }
+.contacts__tooth { position: relative; height: 536px; }
+.contacts__form { position: absolute; top: 240px; left: var(--gx, 56px); right: var(--gx, 56px); }
