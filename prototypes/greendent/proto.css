@@ -343,3 +343,10 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .ct-map__osm { position: absolute; right: 25px; bottom: 20px; margin: 0; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--c-text); white-space: nowrap; }
 .contacts__tooth { position: relative; height: 536px; }
 .contacts__form { position: absolute; top: 240px; left: var(--gx, 56px); right: var(--gx, 56px); }
+/* согласие в форме Контактов: Checkbox Size=sm (I2436:3758;2050:752) на тёмном, как в подвале. Ящик 14, radius/4, surface/on-dark-hover (light 15%) без обводки, gap 12 */
+.contacts__form .check-input { width: 14px; height: 14px; }
+.contacts__form .check-box { width: 14px !important; height: 14px !important; border: 0 !important; background: rgba(247,251,249,.15) !important; }
+.contacts__form .check-input:checked + .check-box { background: #27de2e !important; }
+.contacts__form .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
+.contacts__form label[data-name="row / checkbox"] p { color: #adc0c0 !important; }
+.contacts__form label[data-name="row / checkbox"] p span { color: #f7fbf9; }
