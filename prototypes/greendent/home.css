@@ -23,3 +23,41 @@
 [class~="mask-size-[102.934px_24.206px]"] { mask-size: 102.934px 24.206px; }
 [class~="mask-position-[10.382px_9.748px,_0.488px_0.517px]"] { mask-position: 10.382px 9.748px, 0.488px 0.517px; }
 [class~="mask-size-[97px_96px,_116.209px_114.457px]"] { mask-size: 97px 96px, 116.209px 114.457px; }
+/* Учебный центр 2359:3935 (Home / 1440 / v2, то же, что 2355:2880): слева шапка секции, справа три плитки курсов.
+   Подложки плиток токенами surface/tile-neutral #E1E7E3 · 0.3 и surface/tile-green #C1F5AF · 0.6, как у плиток Каталога.
+   Ряд space-between, как в макете: под .is-fluid ряд шириной контента, колонки 512 и 616 не растут, растёт промежуток (кадр v2 при 1440: плитки 616). */
+.academy { box-sizing: border-box; width: 100%; height: 100%; padding: 0 100px 88px; }
+.academy__row { display: flex; justify-content: space-between; align-items: flex-start; width: 1240px; }
+.academy__text { display: flex; flex-direction: column; gap: 32px; width: 512px; flex-shrink: 0; }
+.academy__head { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 512px; }
+.academy__copy { display: flex; flex-direction: column; gap: 16px; width: 512px; color: #00373c; }
+.academy__title { margin: 0; width: 400px; font-family: 'Mazzard:H Medium'; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: #00373c; }
+.academy__title-muted { color: #648586; }
+.academy__lead { margin: 0; width: 512px; font-family: 'Mazzard:M Regular'; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -0.32px; }
+.academy__actions { display: flex; align-items: center; gap: 16px; }
+.academy__btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; border-radius: 1000px; background: #00373c; color: #f7fbf9; font-family: 'Mazzard:M Medium'; font-weight: 500; font-size: 16px; line-height: 16px; white-space: nowrap; flex-shrink: 0; }
+.academy__address { margin: 0; font-family: 'Mazzard:M Medium'; font-weight: 500; font-size: 14px; line-height: 16px; color: #436b6e; white-space: nowrap; }
+.academy__media { display: flex; flex-direction: column; gap: 8px; width: 616px; flex-shrink: 0; }
+.academy__zones { display: flex; gap: 8px; width: 616px; }
+.academy__tile { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; width: 304px; height: 260px; padding: 20px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+.academy__tile--neutral { background-color: rgba(225, 231, 227, .3); }
+.academy__tile--green { background-color: rgba(193, 245, 175, .6); }
+.academy__course { position: relative; width: 616px; height: 260px; }
+.academy__tile--wide { position: absolute; inset: 0; width: auto; height: auto; }
+/* фото привязаны к правому краю плитки: при расширении плитки едут вместе с ним */
+.academy__photo { position: absolute; display: block; max-width: none; pointer-events: none; }
+.academy__photo--jaw { top: 42px; right: -50px; width: 291px; height: 240px; }
+.academy__photo--loupes { top: 70px; right: -106.65px; width: 364.65px; height: 249.72px; }
+.academy__photo--hand { top: -30px; right: -180px; width: 614px; height: 410px; }
+.academy__tile-text { position: relative; display: flex; flex-direction: column; gap: 12px; width: 100%; color: #00373c; }
+.academy__tile-text--wide { width: 320px; }
+.academy__tile-title { margin: 0; font-family: 'Mazzard:H Medium'; font-weight: 500; font-size: 20px; line-height: 24px; letter-spacing: -1px; }
+.academy__tile-desc { margin: 0; font-family: 'Mazzard:M Regular'; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -0.32px; }
+/* Catalog more 2355:2137: вырез в правом нижнем углу, подложка surface/page, radius/32 слева сверху, два вогнутых угла 20 */
+.academy__more { position: absolute; right: 0; bottom: 0; box-sizing: border-box; display: flex; padding: 16px 0 16px 16px; background: #f7fbf9; border-top-left-radius: 32px; }
+.academy__corner { position: absolute; display: block; width: 20px; height: 20px; }
+.academy__corner--bl { left: -20px; bottom: 0; }
+.academy__corner--tr { right: 0; top: -20px; }
+/* под .is-fluid фото и вырез держатся правого края сами, сдвиг markFluid (--fx-dx) им не нужен */
+.is-fluid .academy__photo, .is-fluid .academy__more, .is-fluid .academy__corner { translate: none !important; }
+.academy .nowrap { white-space: nowrap; }
