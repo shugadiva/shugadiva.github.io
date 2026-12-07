@@ -198,7 +198,7 @@ a[data-name="rating / yandex"]:hover { opacity: .8; }
 .is-wide .bleed-abs { margin-left: calc(-1 * var(--bleed)) !important; width: calc(var(--pw) + 2 * var(--bleed)) !important; }
 .is-wide .bleed-hero { left: -1000px !important; width: 3440px !important; }
 
-/* «резиновая» раскладка от 1280 (proto.js: fit, markFluid). Уже 1280 правила не действуют */
+/* «резиновая» раскладка (proto.js: fit, markFluid), действует на любой ширине; уже 1220 раскладка 1220 уменьшается масштабом */
 .is-fluid .page, .is-fluid .page > .sec, .is-fluid .nav-layer { width: var(--pw) !important; }
 .is-fluid .fx[style*="--fx-w"] { width: var(--fx-w) !important; max-width: none !important; }
 .is-fluid .fx-ns { flex-shrink: 0 !important; }

@@ -21,14 +21,17 @@
     });
   }
   // высота страницы берётся с самой .page (концепт 3675 плюс блок «О нас»), а не зашита числом
-  // от 1280 и шире страница «резиновая», поля как у aveira.framer.ai (07.12): страница = min(окно, 1440), поле
+  // от 1220 и шире страница «резиновая», поля как у aveira.framer.ai (07.12): страница = min(окно, 1440), поле
   // max(16, (страница − 1360) / 2 + 16): 16 на 1280, 56 на 1440; контент = страница − 2 поля (1248…1328), выше 1440 по центру,
-  // фоны секций до краёв окна (--bleed). Ряды контента тянутся пропорционально (markFluid), без масштаба. Уже 1280 — макет 1440 в масштабе, как был.
-  var root = document.documentElement, FLUID_MIN = 1280;
+  // фоны секций до краёв окна (--bleed). Ряды контента тянутся пропорционально (markFluid), без масштаба. Уже 1220 раскладка 1220 в масштабе.
+  // уже FLUID_MIN раскладка не перестраивается дальше: берётся раскладка ширины FLUID_MIN (поле 16) и уменьшается масштабом,
+  // поэтому поле на стыке не прыгает (16 × масштаб). 1220 найдено замером 07.12: на 1210 заголовок «Собственный диагностический центр»
+  // заходит в паддинг карточки, около 1190 переполняются форма заявки и ряд Услуг (720 + 408)
+  var root = document.documentElement, FLUID_MIN = 1220;
   function fit() {
-    var cw = root.clientWidth, fluid = cw >= FLUID_MIN;
-    var pw = Math.min(cw, W), gx = Math.max(16, Math.round((pw - 1360) / 2 + 16)), off = fluid ? Math.round((cw - pw) / 2) : 0;
-    z = fluid ? 1 : cw / W;
+    var cw = root.clientWidth, small = cw < FLUID_MIN, fluid = true;
+    var pw = small ? FLUID_MIN : Math.min(cw, W), gx = Math.max(16, Math.round((pw - 1360) / 2 + 16)), off = small ? 0 : Math.round((cw - pw) / 2);
+    z = small ? cw / FLUID_MIN : 1;
     root.classList.toggle('is-wide', fluid);
     root.classList.toggle('is-fluid', fluid);
     root.style.setProperty('--bleed', off + 'px');
@@ -39,9 +42,9 @@
     root.style.setProperty('--P', (pw - W) + 'px');
     var hb = 'assets/home/hero-bg' + (fluid ? '-wide' : '') + '.svg';
     if (heroBg && heroBg.getAttribute('src') !== hb) heroBg.setAttribute('src', hb);
-    page.style.transform = fluid ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
+    page.style.transform = small ? 'scale(' + z + ')' : 'translateX(' + off + 'px)';
     document.body.style.height = (page.offsetHeight * z) + 'px';
-    if (navLayer) navLayer.style.transform = fluid ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
+    if (navLayer) navLayer.style.transform = small ? 'scale(' + z + ')' : 'translateX(' + off + 'px)';
     if (window.fluidSync) window.fluidSync();
     navSync();
     if (window.aboutSync) window.aboutSync();
