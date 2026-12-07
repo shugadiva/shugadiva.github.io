@@ -21,11 +21,18 @@
     });
   }
   // высота страницы берётся с самой .page (концепт 3675 плюс блок «О нас»), а не зашита числом
+  // шире 1440 страница не растёт: масштаб 1, контент по центру, фоны секций тянутся до краёв окна (класс is-wide, отступ --bleed)
+  var root = document.documentElement;
   function fit() {
-    z = document.documentElement.clientWidth / W;
-    page.style.transform = 'scale(' + z + ')';
+    var cw = root.clientWidth, wide = cw > W, off = wide ? Math.round((cw - W) / 2) : 0;
+    z = wide ? 1 : cw / W;
+    root.classList.toggle('is-wide', wide);
+    root.style.setProperty('--bleed', off + 'px');
+    var hb = 'assets/home/hero-bg' + (wide ? '-wide' : '') + '.svg';
+    if (heroBg && heroBg.getAttribute('src') !== hb) heroBg.setAttribute('src', hb);
+    page.style.transform = wide ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
     document.body.style.height = (page.offsetHeight * z) + 'px';
-    if (navLayer) navLayer.style.transform = 'scale(' + z + ')';
+    if (navLayer) navLayer.style.transform = wide ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
     navSync();
     if (window.aboutSync) window.aboutSync();
   }
@@ -53,6 +60,23 @@
   window.navSync = navSync;
   addEventListener('scroll', navSync, { passive: true });
 
+  // слои во всю ширину макета (x 0, ширина 1440): фон получает продолжение ::before, обрезка по x снимается, картинка растягивается
+  var heroBg = null;
+  (function markBleed() {
+    var pr = page.getBoundingClientRect(), k = pr.width / W;
+    [page].concat([].slice.call(page.querySelectorAll('*'))).forEach(function (el) {
+      if (el.closest('.nav-layer')) return;
+      var r = el.getBoundingClientRect(), L = (r.left - pr.left) / k, w = r.width / k;
+      if (Math.abs(L) > 1 || Math.abs(w - W) > 1) return;
+      var cs = getComputedStyle(el);
+      // картинки во всю ширину не тянем (у свечения «О нас» прозрачные края); фон героя меняется на версию без обрезки по 1440
+      if (el.tagName === 'IMG') { if (/hero-bg\.svg/.test(el.src)) { el.classList.add('bleed-hero'); heroBg = el; } return; }
+      if (cs.backgroundImage !== 'none' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)')
+        // пустой абсолютный слой (затемнение героя с размытием) расширяем сам, у секции с контентом фон продолжает ::before
+        el.classList.add(cs.position === 'absolute' && !el.children.length ? 'bleed-abs' : 'bleed');
+      if (cs.overflowX !== 'visible') el.classList.add('bleed-clip');
+    });
+  })();
   fit(); addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 

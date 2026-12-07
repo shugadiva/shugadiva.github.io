@@ -190,3 +190,10 @@ a[data-name="rating / yandex"]:hover { opacity: .8; }
 .mc.is-error .mc-err { display: flex; }
 .mc .check-input:checked + .check-box { background: #00373c; border-color: #00373c; }
 .mc .check-input:checked + .check-box::after { border-color: #f7fbf9; }
+
+/* шире 1440: контент стоит как на 1440 по центру, фоны и свечения секций до краёв окна (proto.js ставит is-wide и --bleed) */
+.is-wide .bleed { isolation: isolate; }
+.is-wide .bleed::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed)); background: inherit; border-radius: inherit; z-index: -1; pointer-events: none; }
+.is-wide .bleed-clip { overflow-x: visible !important; overflow-y: clip !important; }
+.is-wide .bleed-abs { margin-left: calc(-1 * var(--bleed)) !important; width: calc(1440px + 2 * var(--bleed)) !important; }
+.is-wide .bleed-hero { left: -1000px !important; width: 3440px !important; }
