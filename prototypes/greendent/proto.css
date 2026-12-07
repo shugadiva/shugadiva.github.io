@@ -160,6 +160,31 @@ a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset
 .rating-badge__stars img { display: block; width: 16px; height: 16px; }
 .rating-badge__caption { font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; }
 
+/* Отзывы: бесконечная лента колонок (07.12, Диана: «ряды 1 и 3 медленно плывут вверх и исчезают, ряд 2 вниз, сменяются новыми»).
+   загрузка · translateY колонок 1 и 3 · 0 → −набор · 24 px/с, бесконечно · linear; колонка 2 · −набор → 0 · то же; наведение на колонку · пауза.
+   Сетка 640 по высоте, сверху и снизу маска исчезновения 120. Набор колонки дублируется в proto.js, сдвиг ровно на −50% трека.
+   prefers-reduced-motion: без движения, видны первые две карточки колонки, как в макете 2408:3247. */
+.rv-card__ava--initials { display: flex; align-items: center; justify-content: center; background: #c1f5af; color: var(--text-primary);
+  font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; flex-shrink: 0; }
+.reviews__track { display: flex; flex-direction: column; }
+@media (prefers-reduced-motion: no-preference) {
+  .reviews.is-marquee .reviews__grid { height: 640px; align-items: flex-start; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%); }
+  .reviews.is-marquee .reviews__col { gap: 0; padding-top: 0; }
+  .reviews.is-marquee .reviews__track { will-change: transform; animation: rv-up var(--rv-dur, 60s) linear infinite; }
+  .reviews.is-marquee .reviews__col:nth-child(2) .reviews__track { animation-name: rv-down; }
+  .reviews.is-marquee .reviews__track > .rv-card { margin-bottom: 24px; flex: none; }
+  .reviews.is-marquee .reviews__col:hover .reviews__track { animation-play-state: paused; }
+}
+@keyframes rv-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+@keyframes rv-down { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .reviews .rv-card--more, .reviews .rv-card--clone { display: none; }
+  .reviews .reviews__track { flex: 1 1 auto; gap: 24px; }
+  .reviews .reviews__col:nth-child(n+2) .reviews__track > .rv-card:nth-child(2) { flex: 1 0 auto; }
+}
+
 /* подвал: соцсети бейджами Social badge 2417:3310 (Size=md). 44, radius/full, surface/light + обводка border/subtle 1 inside, иконка Tabler 18/24 icon/primary;
    hover · fill и обводка · surface/light → accent/primary · 150ms · ease-out */
 .footer-socials { display: flex; gap: 12px; }

@@ -364,3 +364,27 @@
     });
   }
 })();
+
+// reviews marquee: колонки отзывов 2408:3247 едут по кругу (1 и 3 вверх, 2 вниз), 24 px/с; набор дублируется для бесшовного цикла
+(function () {
+  var sec = document.querySelector('.reviews'); if (!sec) return;
+  var SPEED = 24;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols = [].slice.call(sec.querySelectorAll('.reviews__col'));
+  cols.forEach(function (col) {
+    var track = document.createElement('div'); track.className = 'reviews__track';
+    while (col.firstChild) track.appendChild(col.firstChild);
+    col.appendChild(track);
+    if (reduce) return;
+    [].slice.call(track.children).forEach(function (c) {
+      var k = c.cloneNode(true); k.classList.add('rv-card--clone'); k.setAttribute('aria-hidden', 'true'); k.setAttribute('inert', '');
+      k.removeAttribute('data-node-id'); [].slice.call(k.querySelectorAll('[data-node-id]')).forEach(function (n) { n.removeAttribute('data-node-id'); });
+      track.appendChild(k);
+    });
+  });
+  if (reduce) return;
+  sec.classList.add('is-marquee');
+  function dur() { cols.forEach(function (col) { var t = col.firstElementChild; t.style.setProperty('--rv-dur', (t.offsetHeight / 2 / SPEED).toFixed(1) + 's'); }); }
+  dur(); window.addEventListener('resize', dur);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
+})();
