@@ -141,8 +141,8 @@ a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset
 .rv-card { margin: 0; box-sizing: border-box; padding: 32px; border-radius: 12px; overflow: clip; display: flex; flex-direction: column; justify-content: space-between;
   background: var(--surface-glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-card); }
 .rv-card__review { display: flex; flex-direction: column; gap: 24px; padding-bottom: 64px; }
-.rv-card__quote { position: relative; display: block; width: 20px; height: 13px; overflow: hidden; }
-.rv-card__quote span { position: absolute; left: -2.4px; top: 0; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 60px; line-height: 56px; letter-spacing: -3px; color: var(--accent); white-space: nowrap; }
+.rv-card__quote { display: block; width: 32px; height: 24px; background: var(--accent); -webkit-mask: url(assets/home/quote-square.svg) no-repeat 0 0 / 31.9px 23.4px; mask: url(assets/home/quote-square.svg) no-repeat 0 0 / 31.9px 23.4px; }
+.rv-card__quote span { display: none; }
 .rv-card__text { margin: 0; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: var(--text-primary); }
 .rv-card__author { display: flex; align-items: center; gap: 12px; }
 .rv-card__pair { display: flex; flex-shrink: 0; }
