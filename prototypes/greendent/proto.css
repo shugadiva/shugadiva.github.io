@@ -272,7 +272,6 @@ a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset
 
 /* подвал по компоненту кита Footer 2034:465 (v2, 07.12): ряд колонок SPACE_BETWEEN, колонки фиксированной ширины:
    контакты 216, Компания 328 (ссылки 152 + 16 + 160), Услуги 128, Помощь 136, подписка 240; зазоры делит ряд; перебивает ширины markFluid (.is-fluid .fx) */
-html.is-fluid .page [data-node-id="2034:467"] { justify-content: space-between !important; }
 html.is-fluid .page [data-node-id="2034:468"], html.is-fluid .page [data-node-id="2034:499"], html.is-fluid .page [data-node-id="2034:514"], html.is-fluid .page [data-node-id="2034:524"], html.is-fluid .page [data-node-id="2034:531"] { flex: 0 0 auto !important; }
 html.is-fluid .page [data-node-id="2034:468"] { width: 216px !important; }
 html.is-fluid .page [data-node-id="2034:499"] { width: 328px !important; }
@@ -404,3 +403,10 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 body .nav-layer [data-node-id="2026:76"] { transition: background-color .25s ease-out, opacity .2s ease-out; }
 body .nav-layer.is-away [data-node-id="2026:76"] { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .sticky-header, .sticky-header.is-visible, body .nav-layer [data-node-id="2026:76"] { transition: none; transform: none; } }
+
+/* О нас: Stat card Size=lg, Description=True (v2 2359:3931..3934), 07.12.2026 */
+.about__row { align-items: flex-start; }
+.about .stat-card { gap: 16px; justify-content: flex-start; }
+.stat-card__labels { display: flex; flex-direction: column; gap: 4px; }
+.stat-card__labels .stat-card__label { color: var(--text-primary); }
+.stat-card__desc { margin: 0; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--text-secondary); }
