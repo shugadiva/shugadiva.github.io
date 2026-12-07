@@ -296,20 +296,20 @@ html.is-fluid .page [data-node-id="2241:1016"] .check-input:checked + .check-box
 html.is-fluid .page [data-node-id="2241:1016"] label p { color: #adc0c0 !important; }
 html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 
-/* ===== Контакты по варианту G (v2 2461:4996, 07.12). Секция 1688: block / Contacts 1504 (паддинг сверху 368; кнопку «Построить маршрут» Диана убрала 07.12) + block / Tooth (форма заявки на 88 ниже карты).
-   Фон снизу вверх: surface/page; коронка photo / tooth 1600×460 (x −80, кадр с y −133), растушёвка зашита в альфу WebP:
-   fade / crown soft 160–380 (50%) и fade / crown 240–460 (100%) до surface/page; bg / dark panel surface/dark от 1268 до низа (на 228 ниже верха карты), radius/40 сверху.
+/* ===== Контакты по варианту G (v2 2461:4996, 07.12). Секция 1624 (07.12 вся секция поднята на 64 к кнопке «Все новости» Блога, по просьбе Дианы: видимое начало коронки под кнопкой ~90 вместо ~154): block / Contacts 1440 (паддинг сверху 304; кнопку «Построить маршрут» Диана убрала 07.12) + block / Tooth (форма заявки на 88 ниже карты).
+   Фон снизу вверх: surface/page; коронка photo / tooth 1600×460 (x −80, кадр с y −197, в CSS top −64: верхние 98 строк WebP прозрачные), растушёвка зашита в альфу WebP:
+   fade / crown soft 96–316 (50%) и fade / crown 176–396 (100%) до surface/page; bg / dark panel surface/dark от 1204 до низа (на 228 ниже верха карты), radius/40 сверху.
    Шире 1440 фон страницы и тёмная панель до краёв окна (--bleed), края коронки растворяются маской (80, шире 1760 окна 320). Альфа WebP = своя прозрачность фото над коронкой × растушёвка. */
 .contacts { --c-page: #f7fbf9; --c-dark: #00373c; --c-light: #f7fbf9; --c-muted: #e8ecea; --c-accent: #27de2e;
   --c-glass: rgba(247,251,249,.5); --c-border: rgba(0,55,60,.15); --c-text: #00373c; --c-text-2: #436b6e; --c-muted-head: #648586; --c-on-dark: #f7fbf9; --c-on-dark-2: #adc0c0;
-  position: relative; width: 100%; height: 1688px; overflow-x: visible; overflow-y: clip; background: var(--c-page); }
-.contacts__crown { position: absolute; left: calc(50% - 800px); top: 0; width: 1600px; height: 460px; max-width: none; pointer-events: none;
+  position: relative; width: 100%; height: 1624px; overflow-x: visible; overflow-y: clip; background: var(--c-page); }
+.contacts__crown { position: absolute; left: calc(50% - 800px); top: -64px; width: 1600px; height: 460px; max-width: none; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); }
 /* окно шире картинки: бока коронки видны целиком, растворяем их мягче */
 @media (min-width: 1760px) { .contacts__crown { -webkit-mask-image: linear-gradient(90deg, transparent, #000 320px, #000 calc(100% - 320px), transparent); mask-image: linear-gradient(90deg, transparent, #000 320px, #000 calc(100% - 320px), transparent); } }
 /* до краёв окна слой растягивает proto.js классом bleed-abs (margin −bleed, ширина pw + 2 × bleed) */
-.contacts__panel { position: absolute; top: 1268px; bottom: 0; left: 0; width: 100%; background: var(--c-dark); border-radius: 40px 40px 0 0; pointer-events: none; }
-.contacts__block { position: relative; box-sizing: border-box; padding: 368px var(--gx, 56px) 0; }
+.contacts__panel { position: absolute; top: 1204px; bottom: 0; left: 0; width: 100%; background: var(--c-dark); border-radius: 40px 40px 0 0; pointer-events: none; }
+.contacts__block { position: relative; box-sizing: border-box; padding: 304px var(--gx, 56px) 0; }
 .contacts__info { display: flex; flex-direction: column; gap: 40px; }
 .contacts__head { display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .contacts__title-stack { display: flex; flex-direction: column; align-items: center; gap: 24px; }
