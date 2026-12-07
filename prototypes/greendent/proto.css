@@ -296,26 +296,24 @@ html.is-fluid .page [data-node-id="2241:1016"] .check-input:checked + .check-box
 html.is-fluid .page [data-node-id="2241:1016"] label p { color: #adc0c0 !important; }
 html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 
-/* ===== Контакты по варианту D «Коронка в начале Контактов» (v2 2436:3724, 07.12). Секция 1660: блок Контактов 1124 (паддинг сверху 368) + block / Tooth 536 (форма на 240).
-   Слои фона снизу вверх: коронка photo / tooth (1600, x −80, видно до 348, гребень около 88), fade / crown 238–348 (fade/white → surface/page),
-   bg / crown cover 348–960 surface/page, bg / gradient от 660 до низа: fade/white → surface/lime 424 → surface/dark 664 → surface/dark (стопы 0.2914 и 0.4564 от 1455) */
-.contacts { --c-page: #f7fbf9; --c-fade-white: rgba(247,251,249,0); --c-lime: #c1f5af; --c-dark: #00373c; --c-light: #f7fbf9; --c-muted: #e8ecea; --c-accent: #27de2e;
-  --c-glass: rgba(247,251,249,.5); --c-border: rgba(0,55,60,.15); --c-text: #00373c; --c-text-2: #436b6e; --c-muted-head: #648586; --c-on-dark: #f7fbf9;
-  position: relative; width: 100%; height: 1660px; overflow: clip; background: var(--c-page); }
-/* шире 1600 края коронки растворяются (на 1440 растушёвка за краем окна, вид как в макете) */
-.contacts__crown { position: absolute; left: calc(50% - 800px); top: 0; width: 1600px; height: 348px; max-width: none; pointer-events: none;
+/* ===== Контакты по варианту G (v2 2461:4996, 07.12). Секция 1960: block / Contacts 1576 (паддинг сверху 368) + block / Tooth (форма заявки на 88 ниже карты).
+   Фон снизу вверх: surface/page; коронка photo / tooth 1600×460 (x −80, кадр с y −133), растушёвка зашита в альфу WebP:
+   fade / crown soft 160–380 (50%) и fade / crown 240–460 (100%) до surface/page; bg / dark panel surface/dark от 1340 до низа, radius/40 сверху.
+   Шире 1440 фон страницы и тёмная панель до краёв окна (--bleed), края коронки растворяются маской. */
+.contacts { --c-page: #f7fbf9; --c-dark: #00373c; --c-light: #f7fbf9; --c-muted: #e8ecea; --c-accent: #27de2e;
+  --c-glass: rgba(247,251,249,.5); --c-border: rgba(0,55,60,.15); --c-text: #00373c; --c-text-2: #436b6e; --c-muted-head: #648586; --c-on-dark: #f7fbf9; --c-on-dark-2: #adc0c0;
+  position: relative; width: 100%; height: 1960px; overflow-x: visible; overflow-y: clip; background: var(--c-page); }
+.contacts__crown { position: absolute; left: calc(50% - 800px); top: 0; width: 1600px; height: 460px; max-width: none; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); }
-.contacts__fade { position: absolute; left: 0; top: 238px; width: 100%; height: 110px; background: linear-gradient(180deg, var(--c-fade-white) 0%, var(--c-page) 100%); pointer-events: none; }
-.contacts__cover { position: absolute; left: 0; top: 348px; width: 100%; height: 612px; background: var(--c-page); pointer-events: none; }
-.contacts__gradient { position: absolute; left: 0; top: 660px; width: 100%; bottom: 0; pointer-events: none;
-  background: linear-gradient(180deg, var(--c-fade-white) 0, var(--c-lime) 424px, var(--c-dark) 664px, var(--c-dark) 100%); }
+/* до краёв окна слой растягивает proto.js классом bleed-abs (margin −bleed, ширина pw + 2 × bleed) */
+.contacts__panel { position: absolute; top: 1340px; bottom: 0; left: 0; width: 100%; background: var(--c-dark); border-radius: 40px 40px 0 0; pointer-events: none; }
 .contacts__block { position: relative; box-sizing: border-box; padding: 368px var(--gx, 56px) 0; }
-.contacts__info { display: flex; flex-direction: column; gap: 32px; }
-.contacts__head { display: flex; align-items: flex-end; justify-content: space-between; }
-.contacts__title-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.contacts__title { margin: 0; width: 440px; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--c-text); }
+.contacts__info { display: flex; flex-direction: column; gap: 40px; }
+.contacts__head { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.contacts__title-stack { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.contacts__title { margin: 0; width: 440px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--c-text); }
 .contacts__title-muted { color: var(--c-muted-head); }
-/* Button Accent: на белом подложка surface/light сливается с фоном, вариант пока не меняем (ждёт решения) */
+/* Button lg Accent как в макете: подложка surface/light на светлом фоне */
 .ct-route { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 8px 0 20px; box-sizing: border-box; border-radius: 1000px; background: var(--c-light); text-decoration: none;
   transition: background-color .15s ease-out; }
 .ct-route:hover { background: var(--c-muted); }
@@ -323,14 +321,47 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .ct-route__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; color: var(--c-text); white-space: nowrap; }
 .ct-route__circle { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 1000px; background: var(--c-accent); }
 .ct-route__circle img { display: block; transform: rotate(90deg); }
-.contacts__row { display: flex; gap: 24px; align-items: stretch; }
-.ct-info { flex: 1 1 0; min-width: 0; }
+.contacts__stack { display: flex; flex-direction: column; gap: 32px; }
+.contacts__cards { display: flex; gap: 32px; align-items: stretch; }
+/* card / Contacts 432: surface/muted, radius/12, паддинг 32, между строками 32, разделители border/subtle */
+.ct-card { flex: 0 0 432px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; padding: 32px; border-radius: 12px; background: var(--c-muted); }
 .ct-info__stack { display: flex; flex-direction: column; gap: 4px; }
 .ct-info p { margin: 0; }
 .ct-info__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--c-text-2); }
 .ct-info__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 20px; line-height: 24px; letter-spacing: -1px; color: var(--c-text); }
 .ct-info__note { font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--c-text-2); }
-.ct-divider { flex: 0 0 1px; align-self: stretch; background: var(--c-border); }
+.ct-divider { flex: 0 0 1px; height: 1px; background: var(--c-border); }
+/* card / Subscribe: surface/dark, radius/12, паддинг 48, всё по центру, gap 24 */
+.ct-sub { flex: 1 1 0; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 48px; border-radius: 12px; background: var(--c-dark); }
+/* bg / glow 2464:4843 в карточке рассылки, вариант «A / Свечение как в Promo card» 2461:5464: decor из accent/soft 70% (blur/glow-300) и surface/glow-promo (blur/glow-200).
+   В CSS одно размытое пятно accent/soft 67%, подобрано по рендеру макета: центр на 91.9% ширины и −24.1% высоты карточки, оси 1175 и 244 (гаусс), поворот 46.8° */
+.ct-sub { position: relative; overflow: clip; isolation: isolate; }
+.ct-sub > :not(.ct-sub__glow) { position: relative; }
+.ct-sub__glow { position: absolute; left: 91.9%; top: -24.1%; width: 4700px; height: 976px; transform: translate(-50%, -50%) rotate(46.8deg); pointer-events: none; z-index: -1;
+  background: radial-gradient(closest-side, rgb(93 223 116 / 0.670) 0%, rgb(93 223 116 / 0.644) 10%, rgb(93 223 116 / 0.571) 20%, rgb(93 223 116 / 0.467) 30%, rgb(93 223 116 / 0.353) 40%, rgb(93 223 116 / 0.246) 50%, rgb(93 223 116 / 0.159) 60%, rgb(93 223 116 / 0.094) 70%, rgb(93 223 116 / 0.052) 80%, rgb(93 223 116 / 0.026) 90%, rgb(93 223 116 / 0.000) 100%); }
+.ct-sub__header { width: 448px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.ct-sub__titles { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.ct-sub__title { margin: 0; width: 320px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--c-on-dark); }
+.ct-sub__title-muted { color: var(--c-on-dark-2); }
+.ct-sub__text { margin: 0; width: 448px; text-align: center; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: var(--c-on-dark-2); }
+/* Subscribe field lg 448: капсула h56, паддинг 4 4 4 20, surface/on-dark-hover; Button lg Accent «Подписаться»; согласия Checkbox sm как в подвале */
+.ct-sub__form { width: 448px; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.ct-sub__capsule { box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 56px; padding: 4px 4px 4px 20px; border-radius: 1000px; background: rgba(247,251,249,.15); }
+.ct-sub__input { flex: 1 1 0; min-width: 0; height: 20px; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
+.ct-sub__btn { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 8px 0 20px; box-sizing: border-box; border-radius: 1000px; background: var(--c-light); cursor: pointer; transition: background-color .15s ease-out; }
+.ct-sub__btn:hover { background: var(--c-muted); }
+.ct-sub__btn:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.ct-sub__btn-label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; color: var(--c-text); white-space: nowrap; }
+.ct-sub__circle { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 1000px; background: var(--c-accent); }
+.ct-sub__circle img { display: block; transform: rotate(90deg); }
+.ct-sub__consents { display: flex; flex-direction: column; gap: 12px; }
+.ct-consent { position: relative; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.ct-consent .check-input { width: 14px; height: 14px; }
+.ct-consent__box { position: relative; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 4px; background: rgba(247,251,249,.15); }
+.ct-consent .check-input:checked + .check-box { background: var(--c-accent); }
+.ct-consent .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
+.ct-consent__text { flex: 1 1 0; min-width: 0; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--c-on-dark-2); }
+.ct-consent__link { color: var(--c-on-dark); text-decoration: underline; text-underline-position: from-font; }
 .ct-map { box-sizing: border-box; height: 464px; padding: 4px; border-radius: 12px; overflow: clip; background: var(--c-glass);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 24px rgba(0,55,60,.02); }
 .ct-map__canvas { position: relative; height: 100%; border-radius: 8px; overflow: clip; }
@@ -341,9 +372,10 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .ct-map__marker { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 1000px; background: var(--c-dark); }
 .ct-map__marker img { display: block; }
 .ct-map__osm { position: absolute; right: 25px; bottom: 20px; margin: 0; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--c-text); white-space: nowrap; }
-.contacts__tooth { position: relative; height: 536px; }
-.contacts__form { position: absolute; top: 240px; left: var(--gx, 56px); right: var(--gx, 56px); }
-/* согласие в форме Контактов: Checkbox Size=sm (I2436:3758;2050:752) на тёмном, как в подвале. Ящик 14, radius/4, surface/on-dark-hover (light 15%) без обводки, gap 12 */
+/* block / Tooth: форма заявки на 88 ниже карты (spacing/88) */
+.contacts__tooth { position: relative; height: 384px; }
+.contacts__form { position: absolute; top: 88px; left: var(--gx, 56px); right: var(--gx, 56px); }
+/* согласие в форме заявки: Checkbox Size=sm на тёмном, как в подвале. Ящик 14, radius/4, surface/on-dark-hover (light 15%) без обводки, gap 12 */
 .contacts__form .check-input { width: 14px; height: 14px; }
 .contacts__form .check-box { width: 14px !important; height: 14px !important; border: 0 !important; background: rgba(247,251,249,.15) !important; }
 .contacts__form .check-input:checked + .check-box { background: #27de2e !important; }

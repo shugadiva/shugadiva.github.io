@@ -96,7 +96,7 @@
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     var box = function (el) { var r = el.getBoundingClientRect(); return { l: (r.left - pr.left) / k, w: r.width / k }; };
     var near = function (a, b) { return Math.abs(a - b) < 1.5; };
-    var skip = function (el) { return el.closest('.about') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
+    var skip = function (el) { return el.closest('.about') || el.closest('.contacts__block') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
     var all = [page].concat([].slice.call(page.querySelectorAll('*'))).concat(nav ? [nav].concat([].slice.call(nav.querySelectorAll('*'))) : []);
     var B = new Map(); all.forEach(function (el) { if (!(el instanceof SVGElement)) B.set(el, box(el)); });
     if (nav) B.set(nav, { l: NAV_X, w: parseFloat(nav.style.width) });
@@ -281,6 +281,9 @@
   // подписка в подвале 2227:1042: прототип, отправки нет
   var sub = document.querySelector('form.subscribe-form');
   if (sub) sub.addEventListener('submit', function (e) { e.preventDefault(); });
+  // подписка в карточке Контактов 2461:5025: прототип, отправки нет
+  var ctSub = document.querySelector('form.ct-sub__form');
+  if (ctSub) ctSub.addEventListener('submit', function (e) { e.preventDefault(); });
 
   // модалка заявки 2257:1229: «Обсудить проект» в CTA (2032:460). Пустое имя, телефон короче 11 цифр или нет согласия = Error, иначе Success.
   // Закрытие: крестик, Esc, клик по затемнению; Lenis на паузе, фокус удерживается внутри.
