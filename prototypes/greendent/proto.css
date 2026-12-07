@@ -296,15 +296,17 @@ html.is-fluid .page [data-node-id="2241:1016"] .check-input:checked + .check-box
 html.is-fluid .page [data-node-id="2241:1016"] label p { color: #adc0c0 !important; }
 html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 
-/* ===== Контакты по варианту G (v2 2461:4996, 07.12). Секция 1888: block / Contacts 1504 (паддинг сверху 368; кнопку «Построить маршрут» Диана убрала 07.12) + block / Tooth (форма заявки на 88 ниже карты).
+/* ===== Контакты по варианту G (v2 2461:4996, 07.12). Секция 1688: block / Contacts 1504 (паддинг сверху 368; кнопку «Построить маршрут» Диана убрала 07.12) + block / Tooth (форма заявки на 88 ниже карты).
    Фон снизу вверх: surface/page; коронка photo / tooth 1600×460 (x −80, кадр с y −133), растушёвка зашита в альфу WebP:
    fade / crown soft 160–380 (50%) и fade / crown 240–460 (100%) до surface/page; bg / dark panel surface/dark от 1268 до низа (на 228 ниже верха карты), radius/40 сверху.
-   Шире 1440 фон страницы и тёмная панель до краёв окна (--bleed), края коронки растворяются маской. */
+   Шире 1440 фон страницы и тёмная панель до краёв окна (--bleed), края коронки растворяются маской (80, шире 1760 окна 320). Альфа WebP = своя прозрачность фото над коронкой × растушёвка. */
 .contacts { --c-page: #f7fbf9; --c-dark: #00373c; --c-light: #f7fbf9; --c-muted: #e8ecea; --c-accent: #27de2e;
   --c-glass: rgba(247,251,249,.5); --c-border: rgba(0,55,60,.15); --c-text: #00373c; --c-text-2: #436b6e; --c-muted-head: #648586; --c-on-dark: #f7fbf9; --c-on-dark-2: #adc0c0;
-  position: relative; width: 100%; height: 1888px; overflow-x: visible; overflow-y: clip; background: var(--c-page); }
+  position: relative; width: 100%; height: 1688px; overflow-x: visible; overflow-y: clip; background: var(--c-page); }
 .contacts__crown { position: absolute; left: calc(50% - 800px); top: 0; width: 1600px; height: 460px; max-width: none; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); }
+/* окно шире картинки: бока коронки видны целиком, растворяем их мягче */
+@media (min-width: 1760px) { .contacts__crown { -webkit-mask-image: linear-gradient(90deg, transparent, #000 320px, #000 calc(100% - 320px), transparent); mask-image: linear-gradient(90deg, transparent, #000 320px, #000 calc(100% - 320px), transparent); } }
 /* до краёв окна слой растягивает proto.js классом bleed-abs (margin −bleed, ширина pw + 2 × bleed) */
 .contacts__panel { position: absolute; top: 1268px; bottom: 0; left: 0; width: 100%; background: var(--c-dark); border-radius: 40px 40px 0 0; pointer-events: none; }
 .contacts__block { position: relative; box-sizing: border-box; padding: 368px var(--gx, 56px) 0; }
@@ -364,9 +366,11 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .ct-map__marker { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 1000px; background: var(--c-dark); }
 .ct-map__marker img { display: block; }
 .ct-map__osm { position: absolute; right: 25px; bottom: 20px; margin: 0; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--c-text); white-space: nowrap; }
-/* block / Tooth: форма заявки на 88 ниже карты (spacing/88) */
-.contacts__tooth { position: relative; height: 384px; }
-.contacts__form { position: absolute; top: 88px; left: var(--gx, 56px); right: var(--gx, 56px); }
+/* block / Tooth: видимые зазоры (Диана 07.12): карта → форма 64, согласие формы → контент подвала 88 (паддинг подвала 64 внутри Footer, значит секция кончается на 24 ниже формы).
+   У экземпляра Lead form в v2 вертикальный паддинг 0 и высота по содержимому: подложка surface/cta на тёмном не видна, а стекло у обреза секции давало светлую кромку */
+.contacts__form .lead-glass { padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }
+.contacts__tooth { position: relative; height: 184px; }
+.contacts__form { position: absolute; top: 64px; left: var(--gx, 56px); right: var(--gx, 56px); }
 /* согласие в форме заявки: Checkbox Size=sm на тёмном, как в подвале. Ящик 14, radius/4, surface/on-dark-hover (light 15%) без обводки, gap 12 */
 .contacts__form .check-input { width: 14px; height: 14px; }
 .contacts__form .check-box { width: 14px !important; height: 14px !important; border: 0 !important; background: rgba(247,251,249,.15) !important; }
