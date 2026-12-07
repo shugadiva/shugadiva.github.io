@@ -269,3 +269,29 @@ a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset
 /* «О нас»: шапка и ряд карточек шириной контента, свечение по центру */
 .is-fluid .about, .is-fluid .about__stage { width: var(--pw); }
 .is-fluid .about__head, .is-fluid .about__row { left: var(--gx); width: var(--cw); }
+
+/* подвал по компоненту кита Footer 2034:465 (v2, 07.12): ряд колонок SPACE_BETWEEN, колонки фиксированной ширины:
+   контакты 216, Компания 328 (ссылки 152 + 16 + 160), Услуги 128, Помощь 136, подписка 240; зазоры делит ряд; перебивает ширины markFluid (.is-fluid .fx) */
+html.is-fluid .page [data-node-id="2034:467"] { justify-content: space-between !important; }
+html.is-fluid .page [data-node-id="2034:468"], html.is-fluid .page [data-node-id="2034:499"], html.is-fluid .page [data-node-id="2034:514"], html.is-fluid .page [data-node-id="2034:524"], html.is-fluid .page [data-node-id="2034:531"] { flex: 0 0 auto !important; }
+html.is-fluid .page [data-node-id="2034:468"] { width: 216px !important; }
+html.is-fluid .page [data-node-id="2034:499"] { width: 328px !important; }
+html.is-fluid .page [data-node-id="2034:514"] { width: 128px !important; }
+html.is-fluid .page [data-node-id="2034:524"] { width: 136px !important; }
+html.is-fluid .page [data-node-id="2034:531"] { width: 240px !important; }
+/* дети колонок во всю ширину колонки: markFluid растянул их под старые ширины */
+html.is-fluid .page [data-node-id="2034:531"] .fx, html.is-fluid .page [data-node-id="2034:514"] .fx, html.is-fluid .page [data-node-id="2034:524"] .fx { width: 100% !important; }
+html.is-fluid .page [data-node-id="2050:915"] { width: 100% !important; }
+html.is-fluid .page [data-node-id="2050:915"] > :first-child { flex: 0 0 152px !important; width: 152px !important; }
+html.is-fluid .page [data-node-id="2050:915"] > :last-child { flex: 1 1 0 !important; width: auto !important; min-width: 0; }
+html.is-fluid .page [data-node-id="2034:491"] { width: auto !important; }
+/* согласия подписки в подвале: Checkbox Size=sm 2241:1016 на тёмном. Ящик 14, radius/4, surface/light 15% без обводки,
+   строка gap spacing/8, между согласиями spacing/12, подпись Text/S text/on-dark-secondary, ссылка text/on-dark */
+html.is-fluid .page [data-node-id="2241:1016"] { gap: 12px !important; }
+html.is-fluid .page [data-node-id="2241:1016"] label[data-name="row / checkbox"] { gap: 8px !important; }
+html.is-fluid .page [data-node-id="2241:1016"] .check-input { width: 14px; height: 14px; }
+html.is-fluid .page [data-node-id="2241:1016"] .check-box { width: 14px !important; height: 14px !important; border: 0 !important; background: rgba(247,251,249,.15) !important; }
+html.is-fluid .page [data-node-id="2241:1016"] .check-input:checked + .check-box { background: #27de2e !important; }
+html.is-fluid .page [data-node-id="2241:1016"] .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
+html.is-fluid .page [data-node-id="2241:1016"] label p { color: #adc0c0 !important; }
+html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
