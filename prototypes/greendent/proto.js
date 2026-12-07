@@ -101,7 +101,8 @@
     // 1) слои шириной страницы
     all.forEach(function (el) {
       var b = B.get(el); if (!b || skip(el)) return;
-      if (near(b.l, 0) && near(b.w, W) && el.tagName !== 'IMG') mark(el, 'w', 'var(--pw)');
+      // слой с продолжением фона (bleed-abs) уже шириной страница + 2 × bleed, второй ширины ему не даём
+      if (near(b.l, 0) && near(b.w, W) && el.tagName !== 'IMG' && !el.classList.contains('bleed-abs')) mark(el, 'w', 'var(--pw)');
       var cs = getComputedStyle(el);
       if (near(b.w, W) && near(parseFloat(cs.paddingLeft), 100) && near(parseFloat(cs.paddingRight), 100)) el.classList.add('fx-px');
     });
