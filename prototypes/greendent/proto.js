@@ -21,18 +21,28 @@
     });
   }
   // высота страницы берётся с самой .page (концепт 3675 плюс блок «О нас»), а не зашита числом
-  // шире 1440 страница не растёт: масштаб 1, контент по центру, фоны секций тянутся до краёв окна (класс is-wide, отступ --bleed)
-  var root = document.documentElement;
+  // от 1280 и шире страница «резиновая», поля как у aveira.framer.ai (07.12): страница = min(окно, 1440), поле
+  // max(16, (страница − 1360) / 2 + 16): 16 на 1280, 56 на 1440; контент = страница − 2 поля (1248…1328), выше 1440 по центру,
+  // фоны секций до краёв окна (--bleed). Ряды контента тянутся пропорционально (markFluid), без масштаба. Уже 1280 — макет 1440 в масштабе, как был.
+  var root = document.documentElement, FLUID_MIN = 1280;
   function fit() {
-    var cw = root.clientWidth, wide = cw > W, off = wide ? Math.round((cw - W) / 2) : 0;
-    z = wide ? 1 : cw / W;
-    root.classList.toggle('is-wide', wide);
+    var cw = root.clientWidth, fluid = cw >= FLUID_MIN;
+    var pw = Math.min(cw, W), gx = Math.max(16, Math.round((pw - 1360) / 2 + 16)), off = fluid ? Math.round((cw - pw) / 2) : 0;
+    z = fluid ? 1 : cw / W;
+    root.classList.toggle('is-wide', fluid);
+    root.classList.toggle('is-fluid', fluid);
     root.style.setProperty('--bleed', off + 'px');
-    var hb = 'assets/home/hero-bg' + (wide ? '-wide' : '') + '.svg';
+    root.style.setProperty('--pw', pw + 'px');
+    root.style.setProperty('--gx', gx + 'px');
+    root.style.setProperty('--cw', (pw - 2 * gx) + 'px');
+    root.style.setProperty('--D', (pw - 2 * gx - 1240) + 'px');
+    root.style.setProperty('--P', (pw - W) + 'px');
+    var hb = 'assets/home/hero-bg' + (fluid ? '-wide' : '') + '.svg';
     if (heroBg && heroBg.getAttribute('src') !== hb) heroBg.setAttribute('src', hb);
-    page.style.transform = wide ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
+    page.style.transform = fluid ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
     document.body.style.height = (page.offsetHeight * z) + 'px';
-    if (navLayer) navLayer.style.transform = wide ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
+    if (navLayer) navLayer.style.transform = fluid ? 'translateX(' + off + 'px)' : 'scale(' + z + ')';
+    if (window.fluidSync) window.fluidSync();
     navSync();
     if (window.aboutSync) window.aboutSync();
   }
@@ -75,6 +85,60 @@
         // пустой абсолютный слой (затемнение героя с размытием) расширяем сам, у секции с контентом фон продолжает ::before
         el.classList.add(cs.position === 'absolute' && !el.children.length ? 'bleed-abs' : 'bleed');
       if (cs.overflowX !== 'visible') el.classList.add('bleed-clip');
+    });
+  })();
+  // «резиновая» раскладка: один раз меряем макет 1440 и метим узлы CSS-переменными; правила действуют только под .is-fluid,
+  // поэтому уже 1280 вёрстка остаётся байт в байт прежней. Доля ширины узла в прибавке контента D хранится в --fs.
+  (function markFluid() {
+    var pr = page.getBoundingClientRect(), k = pr.width / W;
+    var box = function (el) { var r = el.getBoundingClientRect(); return { l: (r.left - pr.left) / k, w: r.width / k }; };
+    var near = function (a, b) { return Math.abs(a - b) < 1.5; };
+    var skip = function (el) { return el.closest('.about') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
+    var all = [page].concat([].slice.call(page.querySelectorAll('*'))).concat(nav ? [nav].concat([].slice.call(nav.querySelectorAll('*'))) : []);
+    var B = new Map(); all.forEach(function (el) { if (!(el instanceof SVGElement)) B.set(el, box(el)); });
+    if (nav) B.set(nav, { l: NAV_X, w: parseFloat(nav.style.width) });
+    var mark = function (el, prop, val) { el.classList.add('fx'); el.style.setProperty('--fx-' + prop, val); };
+    // 1) слои шириной страницы
+    all.forEach(function (el) {
+      var b = B.get(el); if (!b || skip(el)) return;
+      if (near(b.l, 0) && near(b.w, W) && el.tagName !== 'IMG') mark(el, 'w', 'var(--pw)');
+      var cs = getComputedStyle(el);
+      if (near(b.w, W) && near(parseFloat(cs.paddingLeft), 100) && near(parseFloat(cs.paddingRight), 100)) el.classList.add('fx-px');
+    });
+    // 2) от узлов шириной контента вниз: доля s от D
+    var grow = function (el, s) {
+      var cs = getComputedStyle(el), b = B.get(el); if (!b) return;
+      var kids = [].slice.call(el.children).filter(function (c) { return B.has(c) && !skip(c) && getComputedStyle(c).display !== 'none'; });
+      var flow = kids.filter(function (c) { var p = getComputedStyle(c).position; return p !== 'absolute' && p !== 'fixed'; });
+      var abs = kids.filter(function (c) { return flow.indexOf(c) < 0; });
+      var inner = b.w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+      var isRow = /flex/.test(cs.display) && /^row/.test(cs.flexDirection) && cs.flexWrap === 'nowrap';
+      if (isRow && flow.length) {
+        var gap = parseFloat(cs.columnGap) || 0, sum = 0, grows = flow.filter(function (c) { return parseFloat(getComputedStyle(c).flexGrow) > 0; });
+        flow.forEach(function (c) { sum += B.get(c).w; });
+        var used = sum + gap * (flow.length - 1);
+        if (used > inner + 1.5) return; // карусель или лента: ряд шире себя, не трогаем
+        if (grows.length) { // прибавку забирают растущие
+          var g = 0; grows.forEach(function (c) { g += parseFloat(getComputedStyle(c).flexGrow); });
+          grows.forEach(function (c) { grow(c, s * parseFloat(getComputedStyle(c).flexGrow) / g); });
+        } else if (near(used, inner) || cs.justifyContent === 'space-between' && flow.length === 1) { // ряд заполнен: делим пропорционально ширинам
+          flow.forEach(function (c) { var w = B.get(c).w, sh = s * w / sum; mark(c, 'w', 'calc(' + w + 'px + var(--D) * ' + sh.toFixed(5) + ')'); c.classList.add('fx-ns'); grow(c, sh); });
+        }
+      } else if (flow.length) { // колонка или блок: дети во всю ширину тянутся вместе с родителем
+        flow.forEach(function (c) { var w = B.get(c).w; if (near(w, inner)) { mark(c, 'w', 'calc(' + w + 'px + var(--D) * ' + s.toFixed(5) + ')'); grow(c, s); } });
+      }
+      abs.forEach(function (c) { // абсолютные: во всю ширину тянутся, остальные сдвигаются пропорционально своему центру
+        var cb = B.get(c), w = cb.w, cx = (cb.l - b.l + w / 2) / b.w;
+        if (near(w, b.w) || near(w, inner)) { mark(c, 'w', 'calc(' + w + 'px + var(--D) * ' + s.toFixed(5) + ')'); grow(c, s); }
+        else if (s > 0) mark(c, 'dx', 'calc(var(--D) * ' + (s * cx).toFixed(5) + ')');
+      });
+    };
+    // карусель «Проекты» 2176:807: на экране всегда 4 карточки, ширина карточки = (контент − 3 × 8) / 4
+    var crow0 = document.querySelector('[data-node-id="2176:807"]');
+    if (crow0) [].slice.call(crow0.children).forEach(function (c) { mark(c, 'w', 'calc(' + B.get(c).w + 'px + var(--D) * 0.25)'); c.classList.add('fx-ns'); grow(c, 0.25); });
+    all.forEach(function (el) {
+      var b = B.get(el); if (!b || skip(el) || el.closest('.fx-c')) return;
+      if (near(b.w, 1240) && near(b.l, 100)) { el.classList.add('fx-c'); mark(el, 'w', 'var(--cw)'); grow(el, 1); }
     });
   })();
   fit(); addEventListener('resize', fit);

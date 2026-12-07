@@ -195,5 +195,18 @@ a[data-name="rating / yandex"]:hover { opacity: .8; }
 .is-wide .bleed { isolation: isolate; }
 .is-wide .bleed::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed)); background: inherit; border-radius: inherit; z-index: -1; pointer-events: none; }
 .is-wide .bleed-clip { overflow-x: visible !important; overflow-y: clip !important; }
-.is-wide .bleed-abs { margin-left: calc(-1 * var(--bleed)) !important; width: calc(1440px + 2 * var(--bleed)) !important; }
+.is-wide .bleed-abs { margin-left: calc(-1 * var(--bleed)) !important; width: calc(var(--pw) + 2 * var(--bleed)) !important; }
 .is-wide .bleed-hero { left: -1000px !important; width: 3440px !important; }
+
+/* «резиновая» раскладка от 1280 (proto.js: fit, markFluid). Уже 1280 правила не действуют */
+.is-fluid .page, .is-fluid .page > .sec, .is-fluid .nav-layer { width: var(--pw) !important; }
+.is-fluid .fx[style*="--fx-w"] { width: var(--fx-w) !important; max-width: none !important; }
+.is-fluid .fx-ns { flex-shrink: 0 !important; }
+.is-fluid .fx[style*="--fx-dx"] { translate: var(--fx-dx) 0; }
+.is-fluid .fx-px { padding-left: var(--gx) !important; padding-right: var(--gx) !important; }
+.is-fluid .nav-layer [data-node-id="2026:76"] { left: var(--gx) !important; }
+.is-fluid .nav-slot { width: var(--cw) !important; }
+/* «О нас»: шапка и ряд карточек шириной контента, свечение по центру */
+.is-fluid .about, .is-fluid .about__stage { width: var(--pw); }
+.is-fluid .about__head, .is-fluid .about__row { left: var(--gx); width: var(--cw); }
+.is-fluid .about__glow { left: calc((var(--pw) - 1440px) / 2); }
