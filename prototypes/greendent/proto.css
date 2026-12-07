@@ -350,3 +350,22 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .contacts__form .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
 .contacts__form label[data-name="row / checkbox"] p { color: #adc0c0 !important; }
 .contacts__form label[data-name="row / checkbox"] p span { color: #f7fbf9; }
+
+/* закреплённая шапка: Header State=Scrolled 2438:4457. Появляется после 120 px прокрутки: opacity + translateY, 200ms, ease-out.
+   Ширина как у обычной шапки: 1328 по центру, на узком экране поле 16. Капсула surface/glass + Glass/card (blur 20, тень 0 8 24 2%) + border/subtle 1.
+   Кнопка «Консультация» Button md Primary открывает модалку заявки 2257:1229. */
+.sticky-header { position: fixed; top: 16px; left: 0; right: 0; margin: 0 auto; width: min(1328px, calc(100% - 32px)); z-index: 9000;
+  opacity: 0; transform: translateY(-12px); visibility: hidden; pointer-events: none;
+  transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s linear .2s; }
+.sticky-header.is-visible { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s; }
+.sticky-header__menu { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: 100%; height: 56px; padding: 8px;
+  border-radius: 1000px; background: rgba(247,251,249,.5); box-shadow: inset 0 0 0 1px rgba(0,55,60,.15), 0 8px 24px rgba(0,55,60,.02);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.sticky-header p { color: #00373c; }
+.sticky-header [data-name="divider"] { background: rgba(0,55,60,.15) !important; }
+.sticky-header__actions { display: flex; align-items: center; gap: 24px; }
+.sticky-header__cta { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 20px; border-radius: 1000px; background: #00373c; color: #f7fbf9; }
+/* обычная пилюля 2026:76 из .nav-layer уступает место Scrolled: гаснет тем же движением */
+body .nav-layer [data-node-id="2026:76"] { transition: background-color .25s ease-out, opacity .2s ease-out; }
+body .nav-layer.is-away [data-node-id="2026:76"] { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sticky-header, .sticky-header.is-visible, body .nav-layer [data-node-id="2026:76"] { transition: none; transform: none; } }

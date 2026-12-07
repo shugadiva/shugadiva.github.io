@@ -310,6 +310,8 @@
     };
     window.__modal = { open: openM, close: closeM };
     opener.addEventListener('click', function (e) { e.preventDefault(); openM(); });
+    // кнопка «Консультация» в закреплённой шапке 2438:4457
+    document.querySelectorAll('.js-lead-open').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openM(); }); });
     opener.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openM(); } });
     modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.modal-close')) closeM(); });
     document.addEventListener('keydown', function (e) {
@@ -387,4 +389,15 @@
   function dur() { cols.forEach(function (col) { var t = col.firstElementChild; t.style.setProperty('--rv-dur', (t.offsetHeight / 2 / SPEED).toFixed(1) + 's'); }); }
   dur(); window.addEventListener('resize', dur);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
+})();
+
+// закреплённая шапка Header State=Scrolled 2438:4457: после 120 px прокрутки сменяет обычную пилюлю 2026:76 (та гаснет)
+(function () {
+  var bar = document.querySelector('.sticky-header'); if (!bar) return;
+  var on = false, Y = 120;
+  function set(v) { if (v === on) return; on = v; bar.classList.toggle('is-visible', v); var nl = document.querySelector('.nav-layer'); if (nl) nl.classList.toggle('is-away', v); if (v) bar.removeAttribute('inert'); else bar.setAttribute('inert', ''); }
+  function tick() { set((window.scrollY || document.documentElement.scrollTop) > Y); }
+  window.addEventListener('scroll', tick, { passive: true });
+  if (window.lenis) window.lenis.on('scroll', tick);
+  tick();
 })();
