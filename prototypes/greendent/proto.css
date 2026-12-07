@@ -40,17 +40,24 @@ label[data-name="row / checkbox"] { cursor: pointer; }
 .about {
   --surface-page: #f7fbf9; --surface-dark: #00373c; --surface-muted: #e8ecea; --glass: rgba(247,251,249,.5); --shadow-card: 0 8px 24px rgba(0,55,60,.02);
   --text-primary: #00373c; --text-secondary: #436b6e; --text-heading-muted: #648586; --text-on-dark: #f7fbf9;
-  --pin: 600px; position: relative; display: block; width: var(--page-w); height: calc(500px + var(--pin)); overflow: clip; box-sizing: border-box;
+  --pin: 600px; position: relative; display: block; width: var(--page-w); height: calc(632px + var(--pin)); overflow: clip; box-sizing: border-box;
   background: var(--surface-page); color: var(--text-primary); font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500;
 }
-.about__stage { position: absolute; left: 0; top: 0; width: var(--page-w); height: 500px; will-change: transform; }
-.about__glow { position: absolute; left: 0; top: 0; width: 1440px; height: 500px; max-width: none; pointer-events: none; }
-.about__head { position: absolute; left: 100px; top: 0; width: 1240px; height: 412px; display: flex; flex-direction: column; align-items: center; gap: 24px; z-index: 1; }
-/* правка Дианы 03.12: кнопка под рядом карточек; ритм: метка → заголовок 24, шапка → ряд 48, ряд → кнопка 24, низ 88 */
-.about__head .about__button { position: absolute; left: 50%; top: 372px; transform: translateX(-50%); }
-.about__title { margin: 0; width: 640px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--text-primary); }
+.about__stage { position: absolute; left: 0; top: 0; width: var(--page-w); height: 632px; will-change: transform; }
+/* свечение bg / glow 2359:3920: эллипсы surface/glow-green 50% и surface/glow-lime 30%, blur 200, центр на 17 левее середины */
+.about__glow { position: absolute; inset: 0; pointer-events: none; }
+.glow { position: absolute; left: 50%; max-width: none; pointer-events: none; }
+.glow--green { width: 1400px; height: 620px; transform: translateX(-50%); }
+.glow--lime { width: 1040px; height: 560px; transform: translateX(-50%); }
+.about__glow .glow { left: calc(50% - 17px); } .about__glow .glow--green { top: -126px; } .about__glow .glow--lime { top: -46px; }
+.about__head { position: absolute; left: 100px; top: 0; width: 1240px; height: 312px; display: flex; flex-direction: column; align-items: center; gap: 24px; z-index: 1; }
+/* v2 2359:3919 (07.12): метка → заголовок 24, заголовок и подводка 16, → кнопка 24, шапка 312 → ряд 40, низ 88; секция 632 */
+.about__heading { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+/* Display 60/56, трекинг −5%: интерлиньяж меньше кегля, у обёрток без overflow hidden, иначе срежет верх букв */
+.about__title { margin: 0; width: 1040px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 60px; line-height: 56px; letter-spacing: -3px; color: var(--text-primary); }
+.about__lead { margin: 0; width: 560px; text-align: center; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: var(--text-primary); }
 .about__title-muted { color: var(--text-heading-muted); }
-.about__row { position: absolute; left: 100px; top: 172px; width: 1240px; display: flex; gap: 8px; z-index: 2; }
+.about__row { position: absolute; left: 100px; top: 352px; width: 1240px; display: flex; gap: 8px; z-index: 2; }
 .stat-card { flex: 1 1 0; box-sizing: border-box; min-height: 180px; padding: 24px; border-radius: 12px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-card);
   display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
   --p: 1; transform: translate(calc(var(--dx) * (1 - var(--p))), calc(var(--dy) * (1 - var(--p)))) rotate(calc(var(--r) * (1 - var(--p)))); will-change: transform; }
@@ -114,24 +121,52 @@ html.lenis, html.lenis body { height: auto; }
 [data-name="Icon button"]:active { background-color: rgba(225,231,227,.3); }
 [data-name="Icon button"]:focus-visible { outline: 2px solid #00373c; outline-offset: -2px; }
 
-/* Учебный центр 2232:991: миниатюры в покое непрозрачные, как в кадре макета. Пометка движения в описании Venue card
-   (hover · opacity · 0.72 → 1) расходится с кадром, где миниатюры на 1, и клик «меняет большое фото» нечем: исходники миниатюр 236×96 */
 a[data-name="Button"] { text-decoration: none; }
 a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset: -4px; }
 
-/* Отзывы 2041:1207 по рефу nonlinear: лента Review card едет сама.
-   загрузка · translateX ленты · 0 → −ширина набора · 30 px/с, бесконечно · linear; наведение на ленту · пауза.
-   Набор: 5 × 320 + 5 × 8 = 1640 px, 1640 / 30 = 54.7 с; копия набора дописывается скриптом */
-[data-node-id="2206:914"] { animation: reviews-run 54.67s linear infinite; will-change: transform; }
-[data-node-id="2234:989"]:hover [data-node-id="2206:914"] { animation-play-state: paused; }
-@keyframes reviews-run { to { transform: translateX(-1640px); } }
-/* лента во всю ширину (правка 03.12): первая карточка с поля x 100, справа уходит за край окна; обрезка только у .page (overflow hidden) */
-[data-node-id="2234:989"], [data-node-id="2041:1346"], [data-node-id="2041:1207"] { overflow: visible !important; }
-/* низ карточки уходит в прозрачность: mask/card-fade, затухание на нижних 21% (маска по границам карточки, тень за краем срезана, как в макете) */
-[data-name="Review card"] { -webkit-mask-image: linear-gradient(to bottom, #000 79%, transparent 100%); mask-image: linear-gradient(to bottom, #000 79%, transparent 100%); }
-a[data-name="rating / yandex"] { text-decoration: none; color: inherit; transition: opacity .15s ease-out; }
-a[data-name="rating / yandex"]:hover { opacity: .8; }
-@media (prefers-reduced-motion: reduce) { [data-node-id="2206:914"] { animation: none; } }
+/* Отзывы 2408:3247 (v2, 07.12): шапка по центру, сетка masonry 3 колонки (средняя ниже на 12, низы выровнены), Review card Layout=Masonry
+   стекло surface/glass 50% + Glass/card (blur 20, тень 0 8 24 2%), radius/12, паддинги spacing/32; под сеткой кнопка и Rating badge 2417:4027 */
+.reviews { --surface-glass: rgba(247,251,249,.5); --shadow-card: 0 8px 24px rgba(0,55,60,.02); --accent: #27de2e;
+  --text-primary: #00373c; --text-secondary: #436b6e; --text-heading-muted: #648586;
+  position: relative; box-sizing: border-box; width: 100%; padding: 0 var(--gx, 56px) 40px; display: flex; flex-direction: column; gap: 40px; }
+.reviews__glow { position: absolute; inset: 111px -144px 115px -144px; pointer-events: none; }
+.reviews__glow .glow--green { top: 56px; } .reviews__glow .glow--lime { top: 86px; }
+.reviews__head { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.reviews__title { margin: 0; width: 343px; text-align: center; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--text-primary); }
+.reviews__title-muted { color: var(--text-heading-muted); }
+.reviews__grid { position: relative; display: flex; gap: 24px; align-items: stretch; }
+.reviews__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.reviews__col:nth-child(2) { padding-top: 12px; }
+.reviews__col:nth-child(n+2) > .rv-card:last-child { flex: 1 0 auto; }
+.rv-card { margin: 0; box-sizing: border-box; padding: 32px; border-radius: 12px; overflow: clip; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface-glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-card); }
+.rv-card__review { display: flex; flex-direction: column; gap: 24px; padding-bottom: 64px; }
+.rv-card__quote { position: relative; display: block; width: 20px; height: 13px; overflow: hidden; }
+.rv-card__quote span { position: absolute; left: -2.4px; top: 0; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 60px; line-height: 56px; letter-spacing: -3px; color: var(--accent); white-space: nowrap; }
+.rv-card__text { margin: 0; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: var(--text-primary); }
+.rv-card__author { display: flex; align-items: center; gap: 12px; }
+.rv-card__pair { display: flex; flex-shrink: 0; }
+.rv-card__ava { display: block; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: #f7fbf9; }
+/* нахлёст кругов −8: исключение из шкалы, как в описании Review card */
+.rv-card__ava--logo { margin-right: -8px; }
+.rv-card__who { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; }
+.rv-card__name { font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: var(--text-primary); }
+.rv-card__meta { font-size: 14px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; }
+.reviews__foot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.rating-badge { display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit; }
+.rating-badge__score { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: var(--text-primary); white-space: nowrap; }
+.rating-badge__side { display: flex; flex-direction: column; gap: 8px; }
+.rating-badge__stars { display: flex; gap: 4px; }
+.rating-badge__stars img { display: block; width: 16px; height: 16px; }
+.rating-badge__caption { font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; }
+
+/* подвал: соцсети бейджами Social badge 2417:3310 (Size=md). 44, radius/full, surface/light + обводка border/subtle 1 inside, иконка Tabler 18/24 icon/primary;
+   hover · fill и обводка · surface/light → accent/primary · 150ms · ease-out */
+.footer-socials { display: flex; gap: 12px; }
+.social-badge { display: block; width: 44px; height: 44px; border-radius: 1000px; box-sizing: border-box; color: #00373c; background: #f7fbf9;
+  box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); cursor: pointer; transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+.social-badge svg { display: block; }
+.social-badge:hover { background: #27de2e; box-shadow: inset 0 0 0 1px #27de2e; }
 
 /* Блог 2111:755: Segmented control 2207:938, Новости / Статьи (кадр Blog / Articles 2207:981).
    Выбранный сегмент surface/dark + text/on-dark, невыбранный без заливки, text/primary; hover невыбранного surface/pressed #d9e2db.
@@ -209,4 +244,3 @@ a[data-name="rating / yandex"]:hover { opacity: .8; }
 /* «О нас»: шапка и ряд карточек шириной контента, свечение по центру */
 .is-fluid .about, .is-fluid .about__stage { width: var(--pw); }
 .is-fluid .about__head, .is-fluid .about__row { left: var(--gx); width: var(--cw); }
-.is-fluid .about__glow { left: calc((var(--pw) - 1440px) / 2); }

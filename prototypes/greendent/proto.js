@@ -149,13 +149,13 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   // «О нас» 2041:1200: карточки из разброса (About / scroll start 2181:703) собираются в ряд по прогрессу скролла.
-  // Секция 500 закрепляется по центру экрана на PIN px прокрутки (CSS sticky в масштабированной .page не работает, считаем сами);
+  // Секция 632 закрепляется по центру экрана на PIN px прокрутки (CSS sticky в масштабированной .page не работает, считаем сами);
   // за этот путь карточки собираются, ряд встаёт к 80% и держится, потом секция уезжает.
   // Кривая standard cubic-bezier(.2,0,0,1). Цифры готовые с самого начала, как в кадре About / scroll start (счётчик снят по аудиту 03.12).
   var about = document.querySelector('.about');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   if (about) {
-    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 500;
+    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 632;
     // cubic-bezier(.2,0,0,1): x(t) решаем Ньютоном, отдаём y
     var bez = function (x) {
       var x1 = .2, y1 = 0, x2 = 0, y2 = 1, t = x;
@@ -265,12 +265,6 @@
     });
     cgo(0);
   }
-
-  // Отзывы 2041:1207: лента едет сама (CSS), копия набора карточек, чтобы не было дыры
-  var rtrack = document.querySelector('[data-node-id="2206:914"]');
-  if (rtrack) [].slice.call(rtrack.children).forEach(function (c) {
-    var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); rtrack.appendChild(k);
-  });
 
   // Блог 2111:755: Новости / Статьи. У статей ряд выше (348 против 316), поэтому после смены пересчитываем высоту страницы
   var tabs = [].slice.call(document.querySelectorAll('.blog-seg'));
