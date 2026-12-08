@@ -916,3 +916,6 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .page [data-node-id="2045:790"] { display: none !important; }
 /* card / glass 2673:2800: обводка border/subtle 1px INSIDE (вариант D, Бэмби) */
 .ct3-glass { box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); }
+/* Подвал: пункты колонок, почта и «Политика конфиденциальности» ссылками, ховер как у телефона */
+.ft2-link { color: inherit; text-decoration: inherit; transition: opacity .15s ease-out; }
+.ft2-link:hover { opacity: .8; }
