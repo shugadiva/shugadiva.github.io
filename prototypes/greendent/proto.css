@@ -711,3 +711,16 @@ svg.cl2-glow, svg.ct2-glow { border-radius: 0; background: none; overflow: visib
 .rv2-card__text { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
 .rv2-card__name { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
 .rv2-card__meta { font-size: 14px; line-height: 16px; letter-spacing: 0; }
+
+/* 08.12, шапка 2611:2008 после правки Дианы: поле поиска 2611:2065 высотой 48 (FILL по ряду 2611:2064, было 44);
+   ряд меню 2611:2044 шириной 418 как в макете, чтобы иконки 2611:2057 стояли на x 571, а поиск был 431 */
+.gh--hero .gh__search { height: 48px; }
+.gh--hero .gh__nav { width: 418px; box-sizing: border-box; }
+/* пункты меню шириной как в макете (Figma округляет ширину текста Mazzard до целых): Каталог 95, Услуги 48, Компания 71, Проекты 63, Акции 45 */
+.gh--hero .gh__nav > .gh__link { flex: none; }
+.gh--hero .gh__nav > .gh__link--cat { width: 95px; }
+.gh--hero .gh__nav > a[href="#services"] { width: 48px; } .gh--hero .gh__nav > a[href="#about"] { width: 71px; }
+.gh--hero .gh__nav > a[href="#projects"] { width: 63px; } .gh--hero .gh__nav > a[href="#promo"] { width: 45px; }
+/* знак плитки лого 2611:2024: 23.57×23.22 на (5.13, 5.36) от края плитки; обводка INSIDE в Figma детей не сдвигает, в CSS вычитаем .638 */
+.gh__mark { left: 4.49px; right: auto; top: 4.72px; width: 23.57px; height: 23.22px; }
+.gh__tile-sheen { top: -.638px; }
