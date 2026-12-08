@@ -968,3 +968,5 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .page [data-node-id="2032:267"] [data-name="Category tile"] > .absolute.inset-0 > .fx { translate: none !important; }
 /* «Смотреть больше» 2032:341 по Catalog more 2359:3845: блок фиксированной ширины 194 (паддинг слева 16, справа 0, кнопка 167 у левого края), был по кнопке 183 */
 .page [data-node-id="2032:341"] { width: 194px !important; justify-content: flex-start !important; }
+/* Lead form 2461:5040 в section / Consult: без своей подложки, как в макете (подложка только card / glass 2673:2800) */
+.consult .lead-glass { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
