@@ -49,9 +49,9 @@
     navSync();
     if (window.aboutSync) window.aboutSync();
   }
-  // шапка header 2601:1540 (v2, N) закреплена сверху. Внутри .page с transform position: fixed не работает,
+  // шапка header G 2611:2008 (v2) закреплена сверху. Внутри .page с transform position: fixed не работает,
   // поэтому пилюля переезжает в свой фиксированный слой с тем же масштабом, а на её месте остаётся пустая рамка того же размера
-  var navLayer = null, nav = document.querySelector('[data-node-id="2601:1540"]'), NAV_X = 0, NAV_Y = 0, NAV_H = 0, NAV_TOP = 16, HERO_END = 800;
+  var navLayer = null, nav = document.querySelector('header.gh--hero'), NAV_X = 0, NAV_Y = 0, NAV_H = 0, NAV_TOP = 16, HERO_END = 800;
   if (nav) {
     var r0 = nav.getBoundingClientRect(), pr = page.getBoundingClientRect(), z0 = pr.width / W;
     NAV_X = (r0.left - pr.left) / z0; NAV_Y = (r0.top - pr.top) / z0; NAV_H = r0.height / z0;

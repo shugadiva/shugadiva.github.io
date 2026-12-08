@@ -529,7 +529,6 @@ html.is-fluid .contacts__crown { left: calc(50% - 50vw - 80px); width: max(1600p
 /* шапка N header 2601:1540 (08.12): лого · поиск с «Каталогом» одной группой 44 (surface/on-dark-hover 15%, pl 12 pr 16, gap 12; «Каталог» без подложки,
    иконка menu 16 + Label/M on-dark + chevron, разделитель 1×20 border/on-dark-strong 30%) · меню gap 32 (Услуги, Компания, Проекты, Акции) ·
    иконки 32 gap 8 (кабинет, избранное, корзина) · «Консультация» Button Accent 44 (surface/light, pl 20 pr 8, круг 32 accent/primary). Капсула 68, px 20, gap 24 */
-.gh__nav { gap: 32px; }
 .gh__search--cat { padding: 0 16px 0 12px; }
 .gh__cat { display: flex; align-items: center; gap: 4px; flex: none; color: var(--gh-text); white-space: nowrap; }
 .gh__cat img { display: block; flex: none; }
@@ -570,8 +569,16 @@ html.is-fluid .page [data-node-id="2034:531"] { flex: 1 1 0 !important; width: a
 html.is-fluid .page [data-node-id="2241:1016"] label p span.nowrap { color: inherit; }
 /* сверка 08.12: у пунктов меню шапки N текст и шеврон без зазора (gap 0), плейсхолдер поиска M Medium on-dark-secondary;
    stat cards surface/glass 50%; во второй карточке stack / value 44 (как в макете) */
-[data-node-id="2601:1540"] .gh__link { gap: 0; }
-[data-node-id="2601:1540"] .gh__search-input { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; }
-[data-node-id="2601:1540"] .gh__search-input::placeholder { color: #adc0c0; }
+.gh--hero .gh__search-input { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; }
+.gh--hero .gh__search-input::placeholder { color: #adc0c0; }
 .sv2-stat { background: rgba(247,251,249,.5); }
 .sv2-stat--low .sv2-stat__text { min-height: 44px; }
+/* шапка G header 2611:2008 (v2, 08.12, выбор Дианы вместо N): лого · меню gap 24 («Каталог» первым пунктом: иконка меню 16, gap 4, Label 14 и шеврон,
+   цвет text/on-dark-secondary; Услуги, Компания, Проекты, Акции без шевронов) · иконки gap 4 · поиск FILL 44 (surface/on-dark-hover 15%, p 0 12, gap 12)
+   и «Консультация» light 170x48 через gap 8 */
+.gh--hero .gh__link { gap: 0; }
+.gh--hero .gh__link--cat { gap: 4px; font-size: 14px; }
+.gh__cat-label { display: flex; align-items: center; }
+.gh--hero .gh__icons { gap: 4px; }
+.gh__tail { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.gh--hero .gh__search-input { letter-spacing: 0; line-height: 16px; }
