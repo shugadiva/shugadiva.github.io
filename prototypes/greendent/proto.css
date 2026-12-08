@@ -577,8 +577,73 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span.nowrap { color: inhe
    цвет text/on-dark-secondary; Услуги, Компания, Проекты, Акции без шевронов) · иконки gap 4 · поиск FILL 44 (surface/on-dark-hover 15%, p 0 12, gap 12)
    и «Консультация» light 170x48 через gap 8 */
 .gh--hero .gh__link { gap: 0; }
-.gh--hero .gh__link--cat { gap: 4px; font-size: 14px; }
+.gh--hero .gh__link--cat { gap: 4px; }
 .gh__cat-label { display: flex; align-items: center; }
 .gh--hero .gh__icons { gap: 4px; }
 .gh__tail { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; }
 .gh--hero .gh__search-input { letter-spacing: 0; line-height: 16px; }
+/* шапка 2611:2008 (08.12): «Каталог» Label/M 16 как у пунктов меню, иконка меню 18, шеврон 16; поиск FILL (в макете 431) */
+/* Контакты: карточка вариант Y 2616:1831. surface/light, p 32, radius 12, список и кнопка space-between. Строки p 16/0, gap 16,
+   разделители 1 px border/subtle (#00373c 15%); у телефона, почты и адреса справа шеврон 16, строка ссылка (tel:, mailto:, карта).
+   Подпись Label/S 14/16 text/secondary, значение 20/24 M Regular −2% (телефон H Medium −5%), примечание Text/S. «Построить маршрут» Primary lg по ширине текста */
+.ct2-card--y { justify-content: space-between; gap: 0; background: var(--c-page, #f7fbf9); }
+.ct2-card--y .ct2-card__list { flex: none; gap: 0; }
+.ct2-row { display: flex; align-items: center; gap: 16px; padding: 16px 0; color: inherit; text-decoration: none; }
+.ct2-row .ct2-info { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ct2-row__chev { display: block; flex: none; transition: transform .15s ease-out; }
+.ct2-row--link:hover .ct2-row__chev { transform: translateX(2px); }
+.ct2-row--link:focus-visible { outline: 2px solid var(--c-dark); outline-offset: 2px; border-radius: 4px; }
+.ct2-divider { display: block; height: 1px; background: rgba(0,55,60,.15); }
+.ct2-card--y .ct2-info__label { font-size: 14px; line-height: 16px; }
+.ct2-card--y .ct2-info__value { font-size: 20px; line-height: 24px; letter-spacing: -.4px; }
+.ct2-card--y .ct2-info__value--lg { letter-spacing: -1px; }
+.ct2-card--y .ct2-info__note { margin-top: 0; }
+.ct2-card--y .ct2-card__btn { flex: none; align-self: flex-start; height: 48px; padding: 0 20px; }
+/* модалка заявки по правке Дианы 2360:2386 / modal 2615:2002 (08.12): «Закрыть» 68x36 без обводки и заливки,
+   согласие Checkbox 14 (radius 4, обводка 1 px text/primary), gap 8 до текста, ошибка согласия с отступом 22 под текстом */
+.modal-close.btn-reset { border: 0; }
+.modal-close.btn-reset:hover { border: 0; background-color: rgba(0,55,60,.06); }
+.mc label[data-name="row / checkbox"] { gap: 8px; }
+.mc .mc-box { width: 14px; height: 14px; border-width: 1px; }
+.mc .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
+.mc .mc-err { padding-left: 22px; }
+.mc .check-input { width: 14px; height: 14px; }
+.about__title-line, .about__title-muted { display: block; } /* заголовок «О нас» в две строки по переносу в макете 2359:3926 */
+/* шапка: обводка 1 px внутри, как stroke inside в макете (контент на 20 от внешнего края) */
+.gh--hero { padding-left: 19px; padding-right: 19px; }
+/* секция подписки 2619:1902 (08.12): p 64/56, баннер W / Орбита 2615:2031 1328x514: surface/dark, border/subtle, radius 40, py 40, gap 32 по центру.
+   Свечения: размытые эллипсы (blur в CSS = половина layer blur макета). Орбита 1120x300 повёрнута на 8°, обводка градиентом сверху вниз 20%,
+   точка-свет 8 со свечением 28. Знак G как в CTA Услуг. Поле: Subscribe field 448, капсула p 4/4/4/20 surface/on-dark-hover, «Подписаться» light,
+   согласия Checkbox 14, gap 8, между ними 12, текст Text/S on-dark-secondary, ссылка on-dark с подчёркиванием */
+.sub2 { box-sizing: border-box; width: 100%; height: 642px; padding: 64px var(--gx, 56px); display: flex; flex-direction: column; align-items: center; }
+.sub2__banner { position: relative; isolation: isolate; box-sizing: border-box; width: 100%; height: 514px; padding: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 32px;
+  border: 1px solid rgba(0,55,60,.15); border-radius: 40px; background: var(--color-surface-dark, #00373c); overflow: clip; }
+.sub2__glow { position: absolute; left: 50%; border-radius: 50%; pointer-events: none; z-index: -1; }
+.sub2__glow--soft { margin-left: -850px; top: 486px; width: 1700px; height: 420px; background: #5ddf74; opacity: .62; filter: blur(150px); }
+.sub2__glow--lime { margin-left: -360px; top: 546px; width: 720px; height: 220px; background: #b2fd92; opacity: .5; filter: blur(100px); }
+.sub2__glow--logo { margin-left: -180px; top: -70px; width: 360px; height: 220px; background: #5ddf74; opacity: .28; filter: blur(100px); }
+.sub2__orbit { position: absolute; left: calc(50% - 544.5px); top: 87.6px; width: 1120px; height: 300px; transform: rotate(-8deg); transform-origin: 50% 50%; pointer-events: none; z-index: -1; }
+.sub2__orbit img { display: block; }
+.sub2__dot-glow { position: absolute; left: 1004.7px; top: 50px; width: 28px; height: 28px; border-radius: 50%; background: rgba(66,255,0,.3); filter: blur(8px); }
+.sub2__dot { position: absolute; left: 1014.7px; top: 60px; width: 8px; height: 8px; border-radius: 50%; background: #42ff00; }
+.sub2__mark { margin-top: 1px; }
+.sub2__body { width: 448px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.sub2__text { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.sub2__title { margin: 0; width: 320px; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 36px; line-height: 40px; letter-spacing: -1.8px; color: #f7fbf9; }
+.sub2__desc { margin: 0; width: 448px; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: #f7fbf9; }
+.sub2__form { width: 448px; display: flex; flex-direction: column; gap: 12px; }
+.sub2__capsule { box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 56px; padding: 4px 4px 4px 20px; border-radius: 1000px; background: rgba(247,251,249,.15); }
+.sub2__input { flex: 1 1 0; min-width: 0; height: 20px; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
+.sub2__btn { flex: none; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; }
+.sub2__consents { display: flex; flex-direction: column; gap: 12px; }
+.sub2__consents label { gap: 8px; cursor: pointer; }
+.sub2__consents .check-input { width: 14px; height: 14px; }
+.sub2__consents .check-box { width: 14px; height: 14px; border-radius: 4px; background: rgba(247,251,249,.15); }
+.sub2__consents .check-input:checked + .check-box { background: #27de2e; }
+.sub2__consents .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
+.sub2__consent { flex: 1 1 0; min-width: 0; margin: 0; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: #adc0c0; }
+.sub2__link { color: #f7fbf9; text-decoration: underline; text-underline-position: from-font; }
+/* обводка баннера внутренняя, как stroke inside: border не двигает контент и не режет свет по краю */
+.sub2__banner { border: 0; }
+.sub2__banner::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); pointer-events: none; }
+.sub2__mark { margin-top: 1px; }

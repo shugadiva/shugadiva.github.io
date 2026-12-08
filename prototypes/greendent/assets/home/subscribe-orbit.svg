@@ -1,0 +1,4 @@
+<svg width="1120" height="300" viewBox="0 0 1120 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" y1="0.356" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#F7FBF9"/><stop offset="1" stop-color="#F7FBF9" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="560" cy="150" rx="559.5" ry="149.5" stroke="url(#g)" stroke-opacity="0.2"/>
+</svg>
