@@ -49,9 +49,9 @@
     navSync();
     if (window.aboutSync) window.aboutSync();
   }
-  // шапка: стеклянная пилюля навигации 2026:76 закреплена сверху. Внутри .page с transform position: fixed не работает,
+  // шапка Header 2557:1788 (v2) закреплена сверху. Внутри .page с transform position: fixed не работает,
   // поэтому пилюля переезжает в свой фиксированный слой с тем же масштабом, а на её месте остаётся пустая рамка того же размера
-  var navLayer = null, nav = document.querySelector('[data-node-id="2026:76"]'), NAV_X = 0, NAV_Y = 0, NAV_H = 0, NAV_TOP = 16, HERO_END = 800;
+  var navLayer = null, nav = document.querySelector('[data-node-id="2557:1788"]'), NAV_X = 0, NAV_Y = 0, NAV_H = 0, NAV_TOP = 16, HERO_END = 800;
   if (nav) {
     var r0 = nav.getBoundingClientRect(), pr = page.getBoundingClientRect(), z0 = pr.width / W;
     NAV_X = (r0.left - pr.left) / z0; NAV_Y = (r0.top - pr.top) / z0; NAV_H = r0.height / z0;
@@ -96,7 +96,7 @@
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     var box = function (el) { var r = el.getBoundingClientRect(); return { l: (r.left - pr.left) / k, w: r.width / k }; };
     var near = function (a, b) { return Math.abs(a - b) < 1.5; };
-    var skip = function (el) { return el.closest('.about') || el.closest('.contacts__block') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
+    var skip = function (el) { return el.closest('.about, .contacts__block, .sv2, .cl2, .rv2, .gh') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
     var all = [page].concat([].slice.call(page.querySelectorAll('*'))).concat(nav ? [nav].concat([].slice.call(nav.querySelectorAll('*'))) : []);
     var B = new Map(); all.forEach(function (el) { if (!(el instanceof SVGElement)) B.set(el, box(el)); });
     if (nav) B.set(nav, { l: NAV_X, w: parseFloat(nav.style.width) });
@@ -137,9 +137,6 @@
         else if (s > 0) mark(c, 'dx', 'calc(var(--D) * ' + (s * cx).toFixed(5) + ')');
       });
     };
-    // карусель «Проекты» 2176:807: на экране всегда 4 карточки, ширина карточки = (контент − 3 × 8) / 4
-    var crow0 = document.querySelector('[data-node-id="2176:807"]');
-    if (crow0) [].slice.call(crow0.children).forEach(function (c) { mark(c, 'w', 'calc(' + B.get(c).w + 'px + var(--D) * 0.25)'); c.classList.add('fx-ns'); grow(c, 0.25); });
     all.forEach(function (el) {
       var b = B.get(el); if (!b || skip(el) || el.closest('.fx-c')) return;
       if (near(b.w, 1240) && near(b.l, 100)) { el.classList.add('fx-c'); mark(el, 'w', 'var(--cw)'); grow(el, 1); }
@@ -248,24 +245,6 @@
     go(0);
   }
 
-  // Проекты 2135:769: карусель 7 карточек по 304 + 8, в ряду 1240 видно 4, стрелки 2181:883 / 2181:884
-  var crow = document.querySelector('[data-node-id="2176:807"]');
-  var cprev = document.querySelector('[data-node-id="2181:883"]'), cnext = document.querySelector('[data-node-id="2181:884"]');
-  if (crow && cprev && cnext) {
-    var cmax = Math.max(0, crow.children.length - 4), ci = 0;
-    var cgo = function (to) {
-      ci = Math.max(0, Math.min(cmax, to));
-      crow.style.transform = 'translateX(' + (-crow.children[ci].offsetLeft) + 'px)';
-      cprev.setAttribute('aria-disabled', ci === 0); cnext.setAttribute('aria-disabled', ci === cmax);
-    };
-    [[cprev, 'Назад', -1], [cnext, 'Вперёд', 1]].forEach(function (b) {
-      b[0].setAttribute('role', 'button'); b[0].setAttribute('tabindex', '0'); b[0].setAttribute('aria-label', b[1]);
-      b[0].addEventListener('click', function () { cgo(ci + b[2]); });
-      b[0].addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cgo(ci + b[2]); } });
-    });
-    cgo(0);
-  }
-
   // Блог 2111:755: Новости / Статьи. У статей ряд выше (348 против 316), поэтому после смены пересчитываем высоту страницы
   var tabs = [].slice.call(document.querySelectorAll('.blog-seg'));
   tabs.forEach(function (t) {
@@ -285,15 +264,14 @@
   var ctSub = document.querySelector('form.ct-sub__form');
   if (ctSub) ctSub.addEventListener('submit', function (e) { e.preventDefault(); });
 
-  // модалка заявки 2257:1229: «Обсудить проект» в CTA (2032:460). Пустое имя, телефон короче 11 цифр или нет согласия = Error, иначе Success.
+  // модалка заявки 2257:1229: все кнопки .js-lead-open («Консультация» в шапке, «Обсудить проект» в CTA Услуг 2359:3889 и в Promo card Проектов 2570:1872). Пустое имя, телефон короче 11 цифр или нет согласия = Error, иначе Success.
   // Закрытие: крестик, Esc, клик по затемнению; Lenis на паузе, фокус удерживается внутри.
   var modal = document.getElementById('lead-modal');
-  var opener = document.querySelector('[data-node-id="2032:460"]');
-  if (modal && opener) {
+  var openers = [].slice.call(document.querySelectorAll('.js-lead-open'));
+  if (modal && openers.length) {
     var card = modal.querySelector('.modal-card'), mform = modal.querySelector('.modal-form');
     var vForm = modal.querySelector('[data-view="form"]'), vOk = modal.querySelector('[data-view="success"]');
     var lastFocus = null;
-    opener.setAttribute('role', 'button'); opener.setAttribute('tabindex', '0'); opener.style.cursor = 'pointer';
     var focusables = function () { return [].slice.call(card.querySelectorAll('button, input, [href]')).filter(function (el) { return el.offsetParent !== null; }); };
     var openM = function () {
       lastFocus = document.activeElement;
@@ -312,10 +290,12 @@
       if (lastFocus) lastFocus.focus({ preventScroll: true });
     };
     window.__modal = { open: openM, close: closeM };
-    opener.addEventListener('click', function (e) { e.preventDefault(); openM(); });
-    // кнопка «Консультация» в закреплённой шапке 2438:4457
-    document.querySelectorAll('.js-lead-open').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openM(); }); });
-    opener.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openM(); } });
+    openers.forEach(function (b) {
+      // кнопки Accent из выгрузки — div: роль кнопки и фокус с клавиатуры
+      if (b.tagName !== 'BUTTON' && b.tagName !== 'A') { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); }
+      b.addEventListener('click', function (e) { e.preventDefault(); openM(); });
+      b.addEventListener('keydown', function (e) { if (b.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openM(); } });
+    });
     modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.modal-close')) closeM(); });
     document.addEventListener('keydown', function (e) {
       if (modal.hidden) return;
@@ -370,31 +350,26 @@
   }
 })();
 
-// reviews marquee: колонки отзывов 2408:3247 едут по кругу (1 и 3 вверх, 2 вниз), 24 px/с; набор дублируется для бесшовного цикла
+// Отзывы v2 2521:7112: лента Review card Layout=Strip едет влево 30 px/с по кругу, наведение = пауза; набор дублируется для бесшовного цикла
 (function () {
-  var sec = document.querySelector('.reviews'); if (!sec) return;
-  var SPEED = 24;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cols = [].slice.call(sec.querySelectorAll('.reviews__col'));
-  cols.forEach(function (col) {
-    var track = document.createElement('div'); track.className = 'reviews__track';
-    while (col.firstChild) track.appendChild(col.firstChild);
-    col.appendChild(track);
-    if (reduce) return;
-    [].slice.call(track.children).forEach(function (c) {
-      var k = c.cloneNode(true); k.classList.add('rv-card--clone'); k.setAttribute('aria-hidden', 'true'); k.setAttribute('inert', '');
-      k.removeAttribute('data-node-id'); [].slice.call(k.querySelectorAll('[data-node-id]')).forEach(function (n) { n.removeAttribute('data-node-id'); });
-      track.appendChild(k);
-    });
+  var sec = document.querySelector('.rv2'); if (!sec) return;
+  var SPEED = 30, track = sec.querySelector('.rv2__track');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var set = [].slice.call(track.children);
+  set.forEach(function (c) {
+    var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.setAttribute('inert', ''); track.appendChild(k);
   });
-  if (reduce) return;
-  sec.classList.add('is-marquee');
-  function dur() { cols.forEach(function (col) { var t = col.firstElementChild; t.style.setProperty('--rv-dur', (t.offsetHeight / 2 / SPEED).toFixed(1) + 's'); }); }
-  dur(); window.addEventListener('resize', dur);
+  function dur() {
+    // сдвиг ровно на один набор: от первой карточки до её копии
+    var shift = track.children[set.length].offsetLeft - track.children[0].offsetLeft;
+    track.style.setProperty('--rv-shift', -shift + 'px');
+    track.style.setProperty('--rv-dur', (shift / SPEED).toFixed(1) + 's');
+  }
+  dur(); sec.classList.add('is-marquee');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
 })();
 
-// закреплённая шапка Header State=Scrolled 2438:4457: после 120 px прокрутки сменяет обычную пилюлю 2026:76 (та гаснет)
+// закреплённая шапка (Header 2557:1788 в светлом стекле): после 120 px прокрутки сменяет шапку героя (та гаснет)
 (function () {
   var bar = document.querySelector('.sticky-header'); if (!bar) return;
   var on = false, Y = 120;
