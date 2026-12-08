@@ -445,7 +445,7 @@
 (function () {
   var grid = document.querySelector('.cl2__grid'); if (!grid) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SPEED = 24, GAP = 24;
+  var SPEED = 24, GAP = 16; // гэп карточек по сетке #46
   var H = grid.offsetHeight;
   var cols = [].slice.call(grid.querySelectorAll('.cl2__col'));
   cols.forEach(function (col) {

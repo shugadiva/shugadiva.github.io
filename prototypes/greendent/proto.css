@@ -760,3 +760,134 @@ svg.cl2-glow, svg.ct2-glow { border-radius: 0; background: none; overflow: visib
 .gh__search-btn { display: block; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 1000px; background: none; cursor: pointer; transition: opacity .15s ease-out; }
 .gh__search-btn:hover { opacity: .9; } .gh__search-btn:active { opacity: .8; }
 .gh__search-btn img { display: block; }
+
+/* ===== «обнови» по v2 2359:3751, вечер 08.12: сетка #46 (12 кол., поля 56, гаттер 16), габариты (радиусы 12/8, фото 1:1 и 16:10),
+   стили #М6 (Section label Label/S 14/16, Heading/M 28/32, Display 60/60), Service row #41, Контакты #47, подвал по сетке ===== */
+/* Section label 2134:991: текст Label/S */
+.page [data-name="Section label"] > p, .sec-label__text { font-size: 14px !important; line-height: 16px !important; }
+/* Акции 2359:3816: заголовок 656, карусель 544 / 320 / 544 с гэпом 16, фото 220×220 (1:1) радиус 8, текст 280 */
+[data-node-id="2032:177"] { width: 656px; }
+[data-node-id="2032:198"] { gap: 16px !important; }
+[data-node-id="2032:198"] > [data-name="Promo card"]:not([data-node-id="2032:221"]) { width: 544px !important; }
+[data-node-id="2032:198"] > [data-node-id="2032:221"] { width: 320px !important; }
+[data-node-id="2032:198"] [data-name="photo"] { width: 220px !important; border-radius: 8px !important; }
+/* Каталог 2359:3830: плитки 656/320/320 и 320/320/656, гэп 16, радиус 12 (ширины в index.html под рост --D); тексты плиток шириной как в v2 */
+[data-node-id="2032:269"] [data-name="stack / text"] > * { width: 359px !important; max-width: 359px !important; white-space: normal !important; }
+[data-node-id="2032:281"] [data-name="stack / text"] > * { width: 207px !important; max-width: 207px !important; white-space: normal !important; }
+[data-node-id="2032:295"] [data-name="stack / text"] > * { width: 239px !important; max-width: 239px !important; white-space: normal !important; }
+[data-node-id="2032:306"] [data-name="stack / text"] > * { width: 280px !important; max-width: 280px !important; white-space: normal !important; }
+[data-node-id="2032:319"] [data-name="stack / text"] > * { width: 195px !important; max-width: 195px !important; white-space: normal !important; }
+[data-node-id="2032:330"] [data-name="stack / text"] > * { width: 225px !important; max-width: 225px !important; white-space: normal !important; }
+[data-node-id="2032:260"] { width: 656px; }
+/* фото Акций 220: картинка 257 на (−37, −29) как в v2, без просвета справа */
+[data-node-id="2032:198"] [data-name="photo / image"] { left: -37px !important; top: -29px !important; translate: none !important; transform: none !important; --tw-translate-x: 0 !important; --tw-translate-y: 0 !important; }
+/* тёмная карточка 320: тег, через 16 текст (не к низу), как Promo card 2359:3827 */
+[data-node-id="2032:198"] > [data-node-id="2032:221"] { justify-content: flex-start !important; }
+/* стрелки карусели: Icon button Ghost, Surface=Card: заливка surface/light, без обводки */
+[data-node-id="2032:183"], [data-node-id="2032:191"] { background-color: #f7fbf9; border-color: transparent !important; }
+[data-node-id="2032:183"]:hover, [data-node-id="2032:191"]:hover { background-color: #f7fbf9; opacity: .8; }
+/* Услуги 2359:3846 по сетке: строки 768 (6+ кол.), гэп 16, справа колонка 544, плашки цифр 264 + 264; CTA через 64, снизу 40 */
+.sv2 { padding-bottom: 40px !important; }
+.sv2__top { gap: 16px; }
+.sv2__list { flex: 0 0 768px; gap: 16px; }
+.sv2__aside { flex: 0 0 544px; }
+.sv2-stats { gap: 16px; }
+.sv2-stat { width: 264px; }
+/* Service row 2025:60 (#41): без иконки, заголовок и текст сверху, «Подробнее ›» Label/S внизу; фото 256×160 (16:10), радиус 8 */
+.sv2-row > [data-name="photo"] { width: 256px !important; border-radius: 8px !important; }
+.sv2-row > [data-name="photo"] > [data-name="photo / image"] { left: 0 !important; right: auto !important; top: 0 !important; width: 256px !important; height: 191px !important; }
+.sv2-row__icon { display: none !important; }
+.sv2-row__body { justify-content: flex-start; }
+.sv2-row__text { flex: 1 1 auto; }
+.sv2-row__link { margin-top: auto; font-size: 14px; line-height: 16px; }
+/* Проекты 2570:1845: колонки 432 × 3 с гэпом 16, карточки в колонке через 16, фото Clinic card Media=Inset радиус 8 */
+.cl2__grid, .cl2__col, .cl2__track { gap: 16px !important; }
+.cl2-card__photo { border-radius: 8px !important; }
+/* «О нас» 2359:3919: заголовок Heading/L 36/40 (#М6), лид 656, карточки 320 × 4 с гэпом 16 с y 384, секция 640; цифра Display 60/60; «15 лет» как в v2 */
+.about { height: calc(640px + var(--pin)) !important; } .about__stage { height: 640px !important; }
+.about__title { font-size: 36px !important; line-height: 40px !important; letter-spacing: -1.8px !important; }
+.about__lead { width: 656px !important; }
+.about__row { top: 384px !important; gap: 16px !important; }
+.stat-card__value { line-height: 60px !important; }
+/* Учебный центр 2359:3935: текст 544 (абзацы 512), справа 656: плитки 320 + 320 и 656, гэп 16 */
+.is-fluid .page .academy .academy__text { width: 544px !important; }
+.is-fluid .page .academy .academy__media, .is-fluid .page .academy .academy__zones, .is-fluid .page .academy .academy__course { width: 656px !important; gap: 16px; }
+.is-fluid .page .academy .academy__zones > .academy__tile { width: 320px !important; }
+/* Подписка 2619:1902: заголовок Heading/M 28/32 (#М6), карточка 498, секция 626 */
+.sub2 { height: 626px !important; }
+.sub2__title { font-size: 28px !important; line-height: 32px !important; letter-spacing: -1.4px !important; }
+/* Блог 2359:3995: карточки 320 × 4 с гэпом 16, фото Article card 312×195 (16:10) радиус 8; ряд Новостей 316, Статей 348 (Blog / Articles / v2 2360:2515) */
+#blog-news > [data-name="row / Новости cards"], [data-name="row / Статьи cards"] { gap: 16px !important; }
+#blog-news > [data-name="row / Новости cards"] { height: 316px !important; }
+[data-name="Article card"] [data-name="photo"] { height: 195px !important; flex: none !important; border-radius: 8px !important; overflow: hidden; }
+[data-name="Article card"] [data-name="photo"] * { border-radius: 8px; }
+/* Контакты 2461:4996 (#47, раскладка Марины): шапка с y 230, через 40 ряд 432: слева две группы без линий и стрелок (432),
+   через 128 карта 768×432 радиус 12 на светлом фоне без тёмной плашки; снимок Яндекс Карты 2534:7303 (Котя переснимет плоским) */
+.ct2 .contacts__block { padding-top: 230px !important; }
+.ct2__row.ct3 { display: flex; gap: 128px; height: 432px; }
+.ct3-list { flex: 0 0 432px; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.ct3-group { display: flex; flex-direction: column; gap: 16px; width: 432px; }
+.ct3-values { display: flex; flex-direction: column; gap: 4px; }
+.ct3 .ct3-label { margin: 0; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--color-text-secondary, #436b6e); }
+.ct3 .ct3-value { margin: 0; font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 20px; line-height: 24px; letter-spacing: -1px; color: var(--color-text-primary, #00373c); text-decoration: none; }
+a.ct3-value:hover { opacity: .7; }
+.ct3 .ct3-hours { margin: 0; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; color: var(--color-text-primary, #00373c); }
+.ct3-btn { flex: none; height: 48px; padding: 0 20px; }
+.ct3-map { position: relative; flex: 0 0 768px; height: 432px; border-radius: 12px; overflow: hidden; }
+.ct3-map__img { display: block; width: 768px; height: 432px; }
+.ct3-pin { left: 337px !important; top: 156px !important; gap: 8px; }
+.ct3-pin .ct2-map__dot { width: 8px; height: 8px; }
+.ct3-pin .ct2-map__dot img { left: -4px; top: -4px; }
+.ct2 .contacts__tooth { margin-top: -24px !important; }
+/* Lead form 2034:464 по сетке (#46): вступление 544 (5 кол.), форма 656 (6 кол.); заголовок Heading/M 28/32 (#М6) */
+.is-fluid .page [data-node-id="I2037:467;2050:744"], .page [data-node-id="I2037:467;2050:744"] { width: 544px !important; }
+.is-fluid .page [data-node-id="I2037:467;2050:747"], .page [data-node-id="I2037:467;2050:747"] { width: 656px !important; }
+.page [data-node-id="I2037:467;2050:745"] { font-size: 28px !important; line-height: 32px !important; letter-spacing: -1.4px !important; }
+/* подвал Footer 2034:465 по сетке 12/16 (#46): контакты 208, «Компания» 320 (ссылки 152 + 16 + 152), «Услуги» 208, «Помощь» 208,
+   подписка 320 (до края), гэп колонок 16; адрес в две строки; заголовки колонок Heading/XS 16/20 (#М6) */
+html.is-fluid .page [data-node-id="2034:467"] { gap: 16px !important; }
+html.is-fluid .page [data-node-id="2034:468"] { width: 208px !important; }
+html.is-fluid .page [data-node-id="2034:499"] { width: 320px !important; }
+html.is-fluid .page [data-node-id="2034:514"], html.is-fluid .page [data-node-id="2034:524"] { width: 208px !important; }
+html.is-fluid .page [data-node-id="2050:915"] > :last-child { flex: 0 0 152px !important; width: 152px !important; }
+html.is-fluid .page [data-node-id="2034:494"] { width: 208px !important; white-space: normal !important; }
+.page [data-node-id="2034:500"], .page [data-node-id="2034:515"], .page [data-node-id="2034:525"], .page [data-node-id="2034:532"] { font-family: 'Mazzard:H Medium', sans-serif !important; font-size: 16px !important; line-height: 20px !important; letter-spacing: -.8px !important; }
+.page .ft2-coltitle { font-family: 'Mazzard:H Medium', sans-serif !important; font-size: 16px !important; line-height: 20px !important; letter-spacing: -.8px !important; }
+html.is-fluid .page [data-node-id="2034:491"] { width: 208px !important; }
+.page .ft2-address { white-space: normal !important; width: 208px; }
+/* Отзывы 2521:7112 по сетке: Review card 432 (4 кол.), гэп 16 */
+.rv2__track { gap: 16px !important; }
+.rv2-card { width: 432px !important; }
+/* тёмная панель под лид-формой с 932 от верха Контактов (v2: форма на 998, над ней 66 тёмного) */
+.ct2 .contacts__panel { top: 932px !important; }
+/* Контакты v2: корона 2461:4997 1600×1067 с y −295, ниже 396 её закрывает bg / crown cover 2461:5000 (surface/page);
+   под формой panel / Consult 2667:3091 с 934, радиус 40 сверху, внутри свечения 2667:3093–3096 (blur r/2) с обрезкой по панели */
+.ct3-crown { top: -295px !important; height: 1067px !important; }
+html.is-fluid .ct3-crown { height: 1067px !important; }
+.ct3-cover { position: absolute; left: 0; top: 396px; width: 100%; height: 480px; background: var(--color-surface-page, #f7fbf9); pointer-events: none; }
+.ct2 .contacts__panel { top: 906px !important; overflow: hidden; }
+.ct3-glows { position: absolute; inset: 0; pointer-events: none; }
+.ct3-glow { position: absolute; display: block; border-radius: 50%; }
+.ct3-glow--1 { left: calc(50% + 148px); top: 420px; width: 792px; height: 519px; background: #5ddf74; opacity: .4; filter: blur(150px); }
+.ct3-glow--2 { left: calc(50% + 400px); top: -60px; width: 420px; height: 300px; background: #b2fd92; opacity: .35; filter: blur(150px); }
+.ct3-glow--3 { left: calc(50% - 1069px); top: 440px; width: 709px; height: 459px; background: #5ddf74; opacity: .45; filter: blur(150px); }
+.ct3-glow--4 { left: calc(50% - 420px); top: 660px; width: 420px; height: 300px; background: #b2fd92; opacity: .15; filter: blur(100px); }
+/* Затухание короны к фону, как fade / crown soft 2461:4998 и fade / crown 2461:4999 */
+.ct3-cover::before, .ct3-cover::after { content: ""; position: absolute; left: 0; width: 100%; pointer-events: none; }
+.ct3-cover::before { top: -300px; height: 300px; background: linear-gradient(180deg, rgba(247,251,249,0) 0%, #f7fbf9 73.3%); }
+.ct3-cover::after { top: -220px; height: 220px; background: linear-gradient(180deg, rgba(247,251,249,0) 0%, #f7fbf9 100%); }
+/* v2 после правок вечера 08.12: Service row 656, Services низ 64, Contacts 1090 */
+.sv2__list { flex: 0 0 656px !important; }
+.sv2 { padding-bottom: 64px !important; }
+.ct2 { height: 1090px !important; }
+/* Шапка E 2669:3106: лого | поле с каталогом | меню | иконки | кнопка; 1328×68, гэп 24, паддинги 12/20/12/15 */
+.gh--hero.gh--e { gap: 24px; padding: 12px 20px 12px 15px; }
+.gh--e .gh__search { flex: 1 1 0; height: 44px; padding: 0 6px 0 12px; gap: 12px; }
+.gh--e .gh__cat { gap: 4px; font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 16px; color: var(--color-text-on-dark, #f7fbf9); }
+.gh--e .gh__cat .gh__chev { margin-left: 0; }
+.gh--e .gh__nav { width: auto; gap: 16px; flex: none; }
+.gh--e .gh__nav > .gh__link { width: auto !important; gap: 0; }
+.gh--e .gh__icons { gap: 8px; }
+.gh--e .gh__btn { height: 44px; width: 170px; }
+.gh--e .gh__cat .gh__chev { margin-left: -4px; }
+.gh--hero.gh--e { padding: 11px 19px 11px 14px; } /* обводка 1px внутри, как INSIDE в макете */
