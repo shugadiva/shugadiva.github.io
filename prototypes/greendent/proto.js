@@ -369,3 +369,48 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
 })();
 
+
+// Проекты 2359:3890: колонки едут по кругу, как отзывы masonry до ленты (коммит efb3562): 1 и 3 вверх, 2 вниз, 24 px/с, пауза по наведению на колонку.
+// Сетка держит свою высоту из макета (1068), набор колонки дублируется для бесшовного цикла, сдвиг ровно на −50% трека.
+// Копия CTA «Всё в одном» кликабельна: её кнопка передаёт клик настоящей (модалка заявки). prefers-reduced-motion: всё стоит как в макете.
+(function () {
+  var grid = document.querySelector('.cl2__grid'); if (!grid) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPEED = 24, GAP = 24;
+  var H = grid.offsetHeight;
+  var cols = [].slice.call(grid.querySelectorAll('.cl2__col'));
+  cols.forEach(function (col) {
+    var track = document.createElement('div'); track.className = 'cl2__track';
+    while (col.firstChild) track.appendChild(col.firstChild);
+    col.appendChild(track);
+    var set = [].slice.call(track.children);
+    // набор должен быть выше окна сетки, иначе внизу видна дыра: повторяем, пока трек не станет ≥ 2 × H
+    var copies = 1;
+    while (copies < 2 || track.scrollHeight < 2 * H + GAP) {
+      set.forEach(function (c) {
+        var k = c.cloneNode(true); k.classList.add('cl2--clone'); k.setAttribute('aria-hidden', 'true');
+        k.removeAttribute('data-node-id'); [].slice.call(k.querySelectorAll('[data-node-id]')).forEach(function (n) { n.removeAttribute('data-node-id'); });
+        [].slice.call(k.querySelectorAll('a, button')).forEach(function (b) { b.setAttribute('tabindex', '-1'); });
+        var real = c.querySelector('.js-lead-open'), fake = k.querySelector('.js-lead-open');
+        if (real && fake) fake.addEventListener('click', function (e) { e.preventDefault(); real.click(); });
+        track.appendChild(k);
+      });
+      copies++;
+      if (copies > 6) break;
+    }
+    track.dataset.copies = copies;
+  });
+  grid.style.height = H + 'px';
+  grid.classList.add('is-marquee');
+  function dur() {
+    cols.forEach(function (col) {
+      var t = col.firstElementChild, n = +t.dataset.copies, per = t.children.length / n;
+      // длина одного набора: от первой карточки до первой карточки второго набора
+      var shift = t.children[per].offsetTop - t.children[0].offsetTop;
+      t.style.setProperty('--cl-shift', -shift + 'px');
+      t.style.setProperty('--cl-dur', (shift / SPEED).toFixed(1) + 's');
+    });
+  }
+  dur(); window.addEventListener('resize', dur);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
+})();

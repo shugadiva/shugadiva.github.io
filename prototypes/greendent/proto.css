@@ -504,3 +504,17 @@ html.is-fluid .contacts__crown { left: calc(50% - 50vw - 80px); width: max(1600p
    кнопка «Все новости / Все статьи» при смене таба стоит на месте */
 #blog-news > [data-name="row / Новости cards"] { height: 348px !important; }
 #blog-news > [data-name="row / Новости cards"] > * { height: 316px; }
+
+/* Проекты: колонки едут по кругу, как отзывы masonry до ленты (efb3562): 1 и 3 вверх, 2 вниз, 24 px/с, пауза по наведению, маска сверху и снизу 120.
+   Сетка той же высоты, что в макете (1068, ставит proto.js). prefers-reduced-motion: без движения, раскладка как в v2. */
+.cl2__track { display: flex; flex-direction: column; gap: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cl2__grid.is-marquee { overflow: hidden; align-items: flex-start;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%); }
+  .cl2__grid.is-marquee .cl2__track { will-change: transform; animation: cl-up var(--cl-dur, 60s) linear infinite; }
+  .cl2__grid.is-marquee .cl2__col--mid .cl2__track { animation-name: cl-down; }
+  .cl2__grid.is-marquee .cl2__col:hover .cl2__track { animation-play-state: paused; }
+}
+@keyframes cl-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--cl-shift, -50%), 0); } }
+@keyframes cl-down { from { transform: translate3d(0, var(--cl-shift, -50%), 0); } to { transform: translate3d(0, 0, 0); } }
