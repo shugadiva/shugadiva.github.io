@@ -234,10 +234,9 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .contacts { --c-page: #f7fbf9; --c-dark: #00373c; --c-light: #f7fbf9; --c-muted: #e8ecea; --c-accent: #27de2e;
   --c-glass: rgba(247,251,249,.5); --c-border: rgba(0,55,60,.15); --c-text: #00373c; --c-text-2: #436b6e; --c-muted-head: #648586; --c-on-dark: #f7fbf9; --c-on-dark-2: #adc0c0;
   position: relative; width: 100%; height: 1624px; overflow-x: visible; overflow-y: clip; background: var(--c-page); }
-.contacts__crown { position: absolute; left: calc(50% - 800px); top: -64px; width: 1600px; height: 460px; max-width: none; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); mask-image: linear-gradient(90deg, transparent, #000 80px, #000 calc(100% - 80px), transparent); }
-/* окно шире картинки: бока коронки видны целиком, растворяем их мягче */
-@media (min-width: 1760px) { .contacts__crown { -webkit-mask-image: linear-gradient(90deg, transparent, #000 320px, #000 calc(100% - 320px), transparent); mask-image: linear-gradient(90deg, transparent, #000 320px, #000 calc(100% - 320px), transparent); } }
+.contacts__crown { position: absolute; left: calc(50% - 800px); top: -64px; width: 1600px; height: 460px; max-width: none; pointer-events: none; object-fit: fill; }
+/* окно шире 1440: коронка от края до края окна, как в v2 (1600 в кадре 1440, по 80 за краями). Высота 460 и top −64 те же, растягивается только по ширине */
+html.is-fluid .contacts__crown { left: calc(50% - 50vw - 80px); width: max(1600px, calc(100vw + 160px)); }
 /* до краёв окна слой растягивает proto.js классом bleed-abs (margin −bleed, ширина pw + 2 × bleed) */
 .contacts__panel { position: absolute; top: 1204px; bottom: 0; left: 0; width: 100%; background: var(--c-dark); border-radius: 40px 40px 0 0; pointer-events: none; }
 .contacts__block { position: relative; box-sizing: border-box; padding: 304px var(--gx, 56px) 0; }
@@ -500,3 +499,8 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .rating-badge__stars { display: flex; gap: 4px; }
 .rating-badge__stars img { display: block; width: 16px; height: 16px; }
 .rating-badge__caption { font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--text-secondary); white-space: nowrap; }
+
+/* Блог: ряд «Новости» той же высоты, что «Статьи» (348), карточки остаются 316 как в v2 2359:4004:
+   кнопка «Все новости / Все статьи» при смене таба стоит на месте */
+#blog-news > [data-name="row / Новости cards"] { height: 348px !important; }
+#blog-news > [data-name="row / Новости cards"] > * { height: 316px; }
