@@ -944,3 +944,6 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .sub2__body, .sub2__desc, .sub2__form { width: 432px !important; }
 /* Отзывы 2521:7112: оценка 5,0 в Rating badge Heading/M 28/32 −5% (#М6) */
 .rating-badge__score { font-size: 28px; line-height: 32px; letter-spacing: -1.4px; }
+/* 08.12 низ главной: card / glass 2673:2800 и Lead form 2461:5040 подняты на 13 (section / Consult 2685:3863): стекло y 27, высота 138, форма y 51 от panel / Consult 2667:3091 */
+.ct3-glass { top: 27px !important; height: 138px !important; }
+.ct2 .contacts__form { translate: 0 -13px; }
