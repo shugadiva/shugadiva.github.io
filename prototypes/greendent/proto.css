@@ -934,3 +934,7 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .page [data-node-id="2207:938"] .blog-seg { box-sizing: border-box; width: 120px !important; height: 36px !important; flex: none; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
 #blog-news > [data-name="row / Новости cards"] { height: 348px !important; }
 #blog-news > [data-name="row / Новости cards"] > * { height: 348px !important; }
+/* 08.12 (Диана: аппарат слишком перекрывает текст, вернуть как в эталоне 2666:8500): photo / Hero 3D 2359:3769 в v2 ×1.0,
+   фото 485×895 в (486, 205), свечение 435.5×420.5 в (564.4, 243.3). Hero держим 900 (proto.js HERO_FIXED), скрим и Features
+   как были (в v2 их не трогали), поэтому без --hero-k только фото 2031:273 и свечение 2031:274: от точки ×1 сдвиг −44, −18. */
+.hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"] { scale: 1; translate: -44px calc(var(--hero-dy, 0px) - 18px); }

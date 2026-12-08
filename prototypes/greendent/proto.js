@@ -83,10 +83,11 @@
   // Уже FLUID_MIN (масштаб, телефон) hero как в макете и без закрепления. ?hero=peek: вариант B (край Promo 120 px), для сравнения.
   var HERO_MIN = 798, HERO_ZONE = 510, HERO_KMAX = 1.25, HERO_KX = 1.18,
     heroEl = document.querySelector('[data-node-id="2031:176"]'), heroSec = heroEl && heroEl.parentElement, heroH = HERO_MIN,
-    HERO_PEEK = /[?&]hero=peek\b/.test(location.search) ? 120 : 0;
+    HERO_PEEK = /[?&]hero=peek\b/.test(location.search) ? 120 : 0, HERO_FIXED = 900;
   function heroSize(small) {
     if (!heroSec) return;
-    heroH = small ? HERO_MIN : Math.max(HERO_MIN, Math.round(innerHeight) - HERO_PEEK);
+    // 08.12 (Диана, эталон 2666:8500): hero всегда 900, как v2 2359:3752, от высоты окна больше не растёт.
+    heroH = HERO_FIXED;
     var E = heroH - HERO_MIN, k = Math.max(1, Math.min(HERO_KMAX, (HERO_ZONE + E) / HERO_ZONE)), kx = Math.min(k, HERO_KX);
     heroSec.style.setProperty('--hero-h', heroH + 'px');
     heroSec.style.setProperty('--hero-dy', (E / 2) + 'px');
