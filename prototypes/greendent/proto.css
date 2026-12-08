@@ -919,3 +919,12 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 /* Подвал: пункты колонок, почта и «Политика конфиденциальности» ссылками, ховер как у телефона */
 .ft2-link { color: inherit; text-decoration: inherit; transition: opacity .15s ease-out; }
 .ft2-link:hover { opacity: .8; }
+/* #40 ряд цифр Дианы row / Stats 2674:5773: карточки 200×180 r8, #F7FBF9 40%, паддинг 20, графика 64 сверху, под ней цифра и подпись (гэп 8);
+   вторая карточка в stack / Stat offset 2674:5775 высотой 368, прижата к низу; гэп 8, по левому краю aside */
+.sv2-stats.sv3-stats { display: flex; gap: 8px !important; height: 368px; align-items: flex-start; }
+.sv3-offset { display: flex; flex-direction: column; justify-content: flex-end; width: 200px; height: 368px; }
+.sv3-stat { box-sizing: border-box; display: flex; flex-direction: column; width: 200px; height: 180px; padding: 20px; border-radius: 8px; background: rgba(247,251,249,.4); }
+.sv3-stat__graphic { display: block; width: 64px; height: 64px; flex: none; }
+.sv3-stat__text { display: flex; flex-direction: column; gap: 8px; }
+.sv3-stat__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 32px; line-height: 36px; letter-spacing: -1.6px; color: #00373c; white-space: nowrap; }
+.sv3-stat__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -.8px; color: #00373c; }
