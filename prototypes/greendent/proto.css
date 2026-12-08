@@ -944,6 +944,20 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .sub2__body, .sub2__desc, .sub2__form { width: 432px !important; }
 /* Отзывы 2521:7112: оценка 5,0 в Rating badge Heading/M 28/32 −5% (#М6) */
 .rating-badge__score { font-size: 28px; line-height: 32px; letter-spacing: -1.4px; }
-/* 08.12 низ главной: card / glass 2673:2800 и Lead form 2461:5040 подняты на 13 (section / Consult 2685:3863): стекло y 27, высота 138, форма y 51 от panel / Consult 2667:3091 */
+
+/* == Зая: Contacts, Consult, Footer == */
+/* v2 2359:3751, 08.12 вечер: Contacts 2461:4996 (842) + section / Consult 2685:3863 (paddingTop 64 от низа карты до panel / Consult 2667:3091).
+   card / glass 2673:2800 и Lead form 2461:5040 подняты на 13: стекло y 27 h 138, форма y 51 от верха панели.
+   Фон низа одной картинкой bg / glow image 2682:4001 (вариант D) 1440×655: панель берёт верх 184, подвал низ 471. */
 .ct3-glass { top: 27px !important; height: 138px !important; }
-.ct2 .contacts__form { translate: 0 -13px; }
+.page [data-node-id="2034:465"] { background: #00373c url(assets/home/bottom-light-d.webp?v=1) center -184px / 100% 655px no-repeat !important; }
+.ct2 [data-node-id="2461:5007"] { width: 432px !important; }
+/* Подвал 2034:465: пункты колонок переносятся по ширине колонки, как в макете (stack / links 152: «Сертификаты / и лицензии») */
+.page [data-node-id="2034:465"] p:has(> .ft2-link), .is-fluid .page [data-node-id="2034:465"] p.fx:has(> .ft2-link) { white-space: normal !important; width: auto !important; max-width: 100% !important; align-self: stretch; }
+/* section / Consult 2685:3863 отдельной секцией после Контактов: 1440×248, paddingTop 64 (разрыв карта → панель), block / Consult 2685:3864 184.
+   panel / Consult 2667:3091 r40 сверху с картинкой D, card / glass 2673:2800 (24, 27) 1392×138, Lead form 2461:5040 на (56, 51) от верха панели */
+.ct2 { height: 842px !important; }
+.consult { --c-page: #f7fbf9; --c-dark: #00373c; position: relative; width: 100%; height: 248px; padding-top: 64px; box-sizing: border-box; background: var(--c-page); }
+.consult__block { position: relative; height: 184px; }
+.consult .contacts__panel { top: 0; bottom: 0; overflow: hidden; background: #00373c url(assets/home/bottom-light-d.webp?v=1) center top / 100% 655px no-repeat; }
+.consult .contacts__form { top: 51px; }
