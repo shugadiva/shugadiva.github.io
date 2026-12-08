@@ -938,3 +938,9 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
    фото 485×895 в (486, 205), свечение 435.5×420.5 в (564.4, 243.3). Hero держим 900 (proto.js HERO_FIXED), скрим и Features
    как были (в v2 их не трогали), поэтому без --hero-k только фото 2031:273 и свечение 2031:274: от точки ×1 сдвиг −44, −18. */
 .hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"] { scale: 1; translate: -44px calc(var(--hero-dy, 0px) - 18px); }
+
+/* == Котя: Academy, Subscribe, Reviews, Blog == */
+/* Подписка 2619:1902: стек текста и поле 432 (stack / Subscribe body 2615:2052), заголовок рвётся «Акции и новости / раньше всех» */
+.sub2__body, .sub2__desc, .sub2__form { width: 432px !important; }
+/* Отзывы 2521:7112: оценка 5,0 в Rating badge Heading/M 28/32 −5% (#М6) */
+.rating-badge__score { font-size: 28px; line-height: 32px; letter-spacing: -1.4px; }
