@@ -891,3 +891,8 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .gh--e .gh__btn { height: 44px; width: 170px; }
 .gh--e .gh__cat .gh__chev { margin-left: -4px; }
 .gh--hero.gh--e { padding: 11px 19px 11px 14px; } /* обводка 1px внутри, как INSIDE в макете */
+/* Подвал: телефон ссылкой */
+.ft2-tel { color: inherit; text-decoration: none; transition: opacity .15s ease-out; }
+.ft2-tel:hover { opacity: .8; }
+/* H1 2031:261 по Display 60/60 (v2 2359:3763), интерлиньяж равен кеглю при росте */
+.hero-sec [data-node-id="2031:261"] { line-height: 1 !important; }
