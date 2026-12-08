@@ -183,6 +183,10 @@
   // Каталог 2032:259: плитки сетки 2032:267 съезжаются к её центру на 40 px и проявляются (реф althea-template.framer.website,
   // параметры сняты из её кода: tween 1.6 с, ease [.2,0,.2,1], без задержек, порог 0.5, один раз). Без движения: сразу на местах
   var grid = document.querySelector('[data-node-id="2032:267"]');
+  // «Смотреть больше» (2032:341) живёт внутри последней плитки 2032:330: плитки тянутся по ширине сетки,
+  // и вырез с left из выгрузки отставал от правого края (08.12, баг с полоской фото)
+  var moreBlk = document.querySelector('[data-node-id="2032:341"]'), lastTile = document.querySelector('[data-node-id="2032:330"]');
+  if (moreBlk && lastTile) lastTile.appendChild(moreBlk);
   if (grid && !(reduce && reduce.matches) && 'IntersectionObserver' in window) {
     var tiles = [].slice.call(grid.querySelectorAll('[data-name="Category tile"]'));
     var rows = [].slice.call(grid.children);
@@ -195,8 +199,7 @@
       t.style.setProperty('--ry', (r === 0 ? -40 : r === rows.length - 1 ? 40 : 0) + 'px');
     });
     // кнопка «Смотреть больше» лежит поверх последней плитки и едет вместе с ней
-    var more = grid.querySelector('[data-name="block / Catalog more"]'), last = tiles[tiles.length - 1];
-    if (more && last) { more.style.setProperty('--rx', last.style.getPropertyValue('--rx')); more.style.setProperty('--ry', last.style.getPropertyValue('--ry')); movers.push(more); }
+    var last = tiles[tiles.length - 1]; // «Смотреть больше» внутри неё, едет вместе с ней
     // скрытое состояние ставится без перехода (у плиток свой переход opacity/transform из выгрузки)
     movers.forEach(function (t) { t.classList.add('tile-reveal'); });
     grid.classList.add('grid-revealing');

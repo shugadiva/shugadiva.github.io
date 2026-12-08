@@ -652,3 +652,6 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span.nowrap { color: inhe
 .ft2-logo { height: 38px; }
 [data-node-id="2034:466"], [data-node-id="2034:466"] > div, [data-node-id="2034:468"] { overflow: visible; }
 .ct2-map__logo-scale { width: 85px; height: 38px; transform: scale(.73685); transform-origin: 0 0; }
+
+/* «Смотреть больше» в Каталоге (2032:341): вырез прижат к правому и нижнему краю последней плитки при любой ширине сетки, без просвета фото (08.12) */
+[data-node-id="2032:341"] { left: auto !important; top: auto !important; right: 0; bottom: 0; translate: none !important; }
