@@ -328,24 +328,8 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span { color: #f7fbf9; }
 .nav-layer .gh { position: absolute !important; top: 0; pointer-events: auto; will-change: transform; transition: background-color .25s ease-out, opacity .2s ease-out; }
 .nav-layer .gh.is-solid { background-color: rgba(0,55,60,.85); }
 .is-fluid .nav-layer .gh { left: var(--gx) !important; width: var(--cw) !important; }
-body .nav-layer.is-away .gh { opacity: 0; pointer-events: none; }
 
-/* закреплённая шапка: та же Header 2557:1788 в светлом стекле (State=Scrolled в v2 не нарисован, цвета как у прошлого Scrolled 2438:4457):
-   surface/glass 50% + Glass/card (blur 20, тень 0 8 24 2%) + border/subtle; текст text/primary, поиск surface/muted.
-   появление после 120 px прокрутки · opacity, translateY · 0, −12 → 1, 0 · 200ms · ease-out */
-.sticky-header { position: fixed; top: 16px; left: 0; right: 0; margin: 0 auto; width: min(1328px, calc(100% - 32px)); z-index: 9000;
-  opacity: 0; transform: translateY(-12px); visibility: hidden; pointer-events: none;
-  transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s linear .2s; }
-.sticky-header.is-visible { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s; }
-.sticky-header .gh { width: 100%; background: var(--color-surface-glass, rgba(247,251,249,.5)); border-color: var(--color-border-subtle, rgba(0,55,60,.15));
-  box-shadow: 0 8px 24px rgba(0,55,60,.02); --gh-text: var(--color-text-primary, #00373c); --gh-nav: var(--color-text-primary, #00373c); }
-.sticky-header .gh__search { background: var(--color-surface-muted, #e8ecea); }
-.sticky-header .gh__search:hover { background: #d9e2db; }
-.sticky-header .gh__search-input::placeholder { color: var(--color-text-secondary, #436b6e); }
-.sticky-header .gh__icon:hover { background: var(--color-surface-muted, #e8ecea); }
-.sticky-header .gh__btn--outline { border-color: var(--color-border-subtle, rgba(0,55,60,.15)); }
-.sticky-header .gh__btn--light { background: var(--color-surface-dark, #00373c); color: var(--color-text-on-dark, #f7fbf9); }
-@media (prefers-reduced-motion: reduce) { .sticky-header, .sticky-header.is-visible, .nav-layer .gh { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-layer .gh { transition: none; transform: none; } }
 
 /* ===== Услуги v2 2359:3846: паддинги 88 · поле · 48, gap 88, radius/40 сверху, фон page → muted → page ===== */
 .sv2 { --t1: var(--color-text-primary, #00373c); --t2: var(--color-text-secondary, #436b6e); --tm: var(--color-text-heading-muted, #648586); --on: var(--color-text-on-dark, #f7fbf9);

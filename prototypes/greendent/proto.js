@@ -369,13 +369,3 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
 })();
 
-// закреплённая шапка (Header 2557:1788 в светлом стекле): после 120 px прокрутки сменяет шапку героя (та гаснет)
-(function () {
-  var bar = document.querySelector('.sticky-header'); if (!bar) return;
-  var on = false, Y = 120;
-  function set(v) { if (v === on) return; on = v; bar.classList.toggle('is-visible', v); var nl = document.querySelector('.nav-layer'); if (nl) nl.classList.toggle('is-away', v); if (v) bar.removeAttribute('inert'); else bar.setAttribute('inert', ''); }
-  function tick() { set((window.scrollY || document.documentElement.scrollTop) > Y); }
-  window.addEventListener('scroll', tick, { passive: true });
-  if (window.lenis) window.lenis.on('scroll', tick);
-  tick();
-})();
