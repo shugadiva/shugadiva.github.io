@@ -17,7 +17,7 @@
       if (!a) return;
       var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
       if (!el) return;
-      e.preventDefault(); lenis.scrollTo(el);
+      e.preventDefault(); lenis.scrollTo(window.pageYOf ? window.pageYOf(el) : el);
     });
   }
   // высота страницы берётся с самой .page (концепт 3675 плюс блок «О нас»), а не зашита числом
@@ -45,7 +45,7 @@
     heroSize(small);
     page.style.transform = small ? 'scale(' + z + ')' : 'translateX(' + off + 'px)';
     document.body.style.height = (page.offsetHeight * z) + 'px';
-    heroPin();
+    jointsSize(small);
     if (navLayer) navLayer.style.transform = small ? 'scale(' + z + ')' : 'translateX(' + off + 'px)';
     if (window.fluidSync) window.fluidSync();
     navSync();
@@ -75,40 +75,68 @@
   window.navSync = navSync;
   addEventListener('scroll', navSync, { passive: true });
 
-  // #38 (тред Марины 38, 08.12): hero на всю высоту окна, шапка входит в неё; меньше 798 (высота v2 2359:3752) не бывает,
-  // чтобы на низком экране ничего не резалось. Лишняя высота делится поровну над и под row / Hero content (2031:258),
-  // Features (2031:276) и слой с аппаратом (2038:682) едут вместе с ней на половину прибавки, фон 2031:177 тянется.
-  // Уже FLUID_MIN (масштаб, телефон) высота как в макете и без закрепления.
-  // Scroll overlap: hero стоит на месте (translateY = прокрутке), панель Promo 2032:175 (r40) выезжает снизу и накрывает его.
-  // Ниже нижнего края Promo hero обрезается clip-path, чтобы не просвечивать под Каталогом. CSS sticky в .page не работает
-  // (transform и overflow hidden), поэтому считаем сами, как «О нас». prefers-reduced-motion: обычная прокрутка.
-  var HERO_MIN = 798, heroEl = document.querySelector('[data-node-id="2031:176"]'), heroSec = heroEl && heroEl.parentElement,
-    promoSec = document.getElementById('promo'), heroH = HERO_MIN, heroOn = false,
-    // вариант «как на скрине Марины» (?hero=peek): снизу выглядывает край Promo с чипом «Акции», 120 px (~10% окна на её скрине)
+  // #38 (тред Марины 38, 08.12; выбран вариант A «один хиро»): hero на всю высоту окна, шапка входит в неё; меньше 798
+  // (высота v2 2359:3752) не бывает, чтобы на низком экране ничего не резалось. Прибавка E = высота − 798 не уходит в поля:
+  // аппарат (фото 2031:273, свечение 2031:274, скрим 2041:1007) растёт в k раз, k = зона контента / 510 (510 это
+  // row / Hero content 2031:258 в v2), не больше HERO_KMAX; Features 2031:276 расходятся по дуге (по y в k раз, по x не больше
+  // HERO_KX, места справа мало), сами пункты не растут. Всё вместе съезжает на E/2, H1 растёт по --hero-h1-* (proto.css).
+  // Уже FLUID_MIN (масштаб, телефон) hero как в макете и без закрепления. ?hero=peek: вариант B (край Promo 120 px), для сравнения.
+  var HERO_MIN = 798, HERO_ZONE = 510, HERO_KMAX = 1.25, HERO_KX = 1.18,
+    heroEl = document.querySelector('[data-node-id="2031:176"]'), heroSec = heroEl && heroEl.parentElement, heroH = HERO_MIN,
     HERO_PEEK = /[?&]hero=peek\b/.test(location.search) ? 120 : 0;
   function heroSize(small) {
     if (!heroSec) return;
     heroH = small ? HERO_MIN : Math.max(HERO_MIN, Math.round(innerHeight) - HERO_PEEK);
+    var E = heroH - HERO_MIN, k = Math.max(1, Math.min(HERO_KMAX, (HERO_ZONE + E) / HERO_ZONE)), kx = Math.min(k, HERO_KX);
     heroSec.style.setProperty('--hero-h', heroH + 'px');
-    heroSec.style.setProperty('--hero-dy', ((heroH - HERO_MIN) / 2) + 'px');
+    heroSec.style.setProperty('--hero-dy', (E / 2) + 'px');
+    heroSec.style.setProperty('--hero-k', k.toFixed(4));
+    heroSec.style.setProperty('--hero-kx', kx.toFixed(4));
     heroSec.classList.add('hero-sec');
     HERO_END = heroH;
-    heroOn = !small && !(rm && rm.matches) && !!promoSec;
-    heroSec.classList.toggle('hero-pinned', heroOn);
   }
-  function heroPin() {
-    if (!heroSec) return;
-    if (!heroOn) { heroSec.style.transform = ''; heroSec.style.clipPath = ''; heroSec.style.visibility = ''; return; }
-    var y = Math.max(0, scrollY / z), P = promoSec.offsetHeight, stop = heroH + P;
-    var t = Math.min(y, stop);
-    heroSec.style.transform = 'translate3d(0,' + t + 'px,0)';
-    // всё, что ниже нижнего края Promo, срезаем; −100 оставляет фон под скруглениями панели
-    heroSec.style.clipPath = 'inset(0 -3000px ' + Math.max(-100, t - P) + 'px -3000px)';
-    heroSec.style.visibility = y >= stop ? 'hidden' : '';
+
+  // Наезд панелей (Диана 08.12: «такой приём должен быть и на других похожих местах с блоками»). На каждом стыке, где следующая
+  // секция начинается панелью со скруглением 40, предыдущая секция закрепляется, а панель выезжает снизу и накрывает её.
+  // Секция ниже экрана закрепляется хвостом: стоит, пока её низ у низа окна (весь контент уже прочитан); секция ниже окна
+  // закрепляется верхом. Закрепление длится, пока верх панели не дойдёт до верха окна. Ниже нижнего края панели предыдущая
+  // секция срезается clip-path, чтобы не просвечивать под следующими. Длину страницы не меняем: это наезд, а не лишняя прокрутка.
+  // CSS sticky в .page не работает (transform и overflow hidden), считаем сами в том же кадре, что и прокрутка Lenis.
+  // Стыки по v2: Hero → Promo 2359:3816, Каталог → Услуги 2359:3846, Услуги → Проекты 2570:1845, Подписка → Нижняя волна 2359:3969,
+  // Нижняя волна → Подвал 2359:4040. Promo → Каталог не стык (одна подложка), «О нас» не трогаем (своё закрепление).
+  var secOf = function (sel) { var e = document.querySelector(sel); while (e && e.parentElement !== page) e = e.parentElement; return e; };
+  var JOINTS = [['[data-node-id="2031:176"]', '#promo'], ['#catalog', '#services'], ['#services', '#projects'],
+    ['#subscribe', '#reviews'], ['#reviews', '[data-node-id="2046:739"]']].map(function (p) {
+      return { prev: secOf(p[0]), next: secOf(p[1]) };
+    }).filter(function (j) { return j.prev && j.next && j.prev.nextElementSibling === j.next; });
+  [].slice.call(page.children).forEach(function (s, i) { s.style.zIndex = i + 1; });
+  var jointsOn = false;
+  function jointsSize(small) {
+    jointsOn = !small && !(rm && rm.matches);
+    JOINTS.forEach(function (j) { j.prev.classList.toggle('is-pinned-prev', jointsOn); });
+    jointsPin();
   }
-  // в том же кадре, что и прокрутка, без отложенного rAF: иначе hero отстаёт на кадр и дрожит
-  addEventListener('scroll', heroPin, { passive: true });
-  if (window.lenis) window.lenis.on('scroll', heroPin);
+  function jointsPin() {
+    var y = scrollY / z, vh = innerHeight / z;
+    JOINTS.forEach(function (j) {
+      var p = j.prev, t = 0;
+      if (jointsOn) {
+        var top = p.offsetTop, H = p.offsetHeight, start = top + Math.max(0, H - vh), end = top + H;
+        t = Math.max(0, Math.min(end - start, y - start));
+      }
+      p._pin = t;
+      if (!t) { p.style.transform = ''; p.style.clipPath = ''; return; }
+      p.style.transform = 'translate3d(0,' + t + 'px,0)';
+      // −200 оставляет то, что выходит за низ секции (фон hero 840) под скруглениями панели
+      p.style.clipPath = 'inset(-3000px -3000px ' + Math.max(-200, t - j.next.offsetHeight) + 'px -3000px)';
+    });
+  }
+  window.pageYOf = function (el) { // y цели без сдвига закреплённой секции (для якорей)
+    var s = el; while (s && s.parentElement !== page) s = s.parentElement;
+    return el.getBoundingClientRect().top + scrollY - ((s && s._pin) || 0) * z;
+  };
+  addEventListener('scroll', jointsPin, { passive: true });
+  if (window.lenis) window.lenis.on('scroll', jointsPin);
   if (rm && rm.addEventListener) rm.addEventListener('change', fit);
 
   // слои во всю ширину макета (x 0, ширина 1440): фон получает продолжение ::before, обрезка по x снимается, картинка растягивается

@@ -725,16 +725,38 @@ svg.cl2-glow, svg.ct2-glow { border-radius: 0; background: none; overflow: visib
 .gh__mark { left: 4.49px; right: auto; top: 4.72px; width: 23.57px; height: 23.22px; }
 .gh__tile-sheen { top: -.638px; }
 
-/* #38 (тред Марины 38, 08.12): hero на высоту окна (proto.js heroSize, не меньше 798 как v2 2359:3752), лишнее делится над и под контентом;
-   Promo 2032:175 (r40) при прокрутке наезжает на закреплённый hero (heroPin). Вариант ?hero=peek: снизу виден край Promo 120 px */
-.page > .sec.hero-sec { height: var(--hero-h, 798px) !important; z-index: 1; }
-.page > .sec.hero-pinned { will-change: transform; }
-.page > .sec#promo { z-index: 2; }
-.hero-sec [data-node-id="2031:258"] { margin-top: auto; margin-bottom: auto; }
-.hero-sec [data-node-id="2031:276"] { top: calc(172px + var(--hero-dy, 0px)) !important; }
-/* слой с аппаратом 2038:682 (обрезка 840) тянется на всю высоту: аппарат, свечение и скрим едут с контентом на половину прибавки,
-   нижнее затемнение shape / fade 2031:275 привязано к низу hero и едет на всю прибавку */
-.hero-sec [data-node-id="2038:682"] { height: calc(var(--hero-h, 798px) + 42px) !important; }
-.hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"], .hero-sec [data-node-id="2041:1007"] { translate: 0 var(--hero-dy, 0px); }
-.hero-sec [data-node-id="2031:275"] { translate: 0 calc(2 * var(--hero-dy, 0px)); }
+/* #38 (тред Марины 38, 08.12; выбран A «один хиро»): hero на высоту окна (proto.js heroSize, не меньше 798 как v2 2359:3752).
+   Прибавка заполняется: аппарат растёт в --hero-k, Features расходятся по дуге (--hero-kx по x, --hero-k по y), пункты не растут,
+   всё съезжает на --hero-dy = прибавка / 2. Точки масштаба: аппарат x 700 (растёт вправо, от заголовка), дуга x 900, обе y 401 (середина группы в v2). */
+.page > .sec.hero-sec { height: var(--hero-h, 798px) !important; }
+.is-pinned-prev { will-change: transform; }
+/* текст над аппаратом: выросший аппарат заходит под конец первой строки H1, как в v2 «которые» лежит поверх его верха */
+.hero-sec [data-node-id="2031:258"] { margin-top: auto; margin-bottom: auto; z-index: 3; }
 .hero-sec [data-node-id="2031:177"] { height: calc(var(--hero-h, 798px) + 42px) !important; }
+.hero-sec [data-node-id="2038:682"] { height: calc(var(--hero-h, 798px) + 42px) !important; }
+.hero-sec [data-node-id="2031:275"] { translate: 0 calc(2 * var(--hero-dy, 0px)); }
+.hero-sec [data-node-id="2031:273"] { transform-origin: 170px 229px; }   /* 700 − 530, 401 − 172 */
+.hero-sec [data-node-id="2031:274"] { transform-origin: 92px 191px; }   /* 700 − 608, 401 − 210 */
+.hero-sec [data-node-id="2041:1007"] { transform-origin: -120px 361px; }   /* 700 − 820, 401 − 40 */
+.hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"], .hero-sec [data-node-id="2041:1007"] {
+  translate: 0 var(--hero-dy, 0px); scale: var(--hero-k, 1); }
+.hero-sec [data-node-id="2031:276"] { top: calc(172px + var(--hero-dy, 0px)) !important; transform-origin: -141px 229px;   /* 900 − 1041, 401 − 172 */
+  scale: var(--hero-kx, 1) var(--hero-k, 1); }
+.hero-sec [data-node-id="2031:276"] > [data-name="Feature item"] { transform-origin: 0 0; scale: calc(1 / var(--hero-kx, 1)) calc(1 / var(--hero-k, 1)); }
+/* H1 2031:261: на 798 Display 60/56, −3 (v2); растёт с высотой hero. Итоговый кегль решают Котя (#М6) и Диана: меняется одним числом
+   --hero-h1-max (потолок) и --hero-h1-step (px кегля на 1 px прибавки высоты) */
+:root { --hero-h1-max: 72px; --hero-h1-step: .08; }
+.hero-sec [data-node-id="2031:261"] { font-size: clamp(60px, calc(60px + (var(--hero-h, 798px) - 798px) * var(--hero-h1-step)), var(--hero-h1-max)) !important;
+  line-height: .93334 !important; letter-spacing: -.05em !important; width: 9.78334em !important; }
+
+/* шапка B по v2 2611:2008 (Бэмби, 08.12): слева 15, справа 20, между группами 32, меню через 16, поиск и кнопка через 16;
+   поле поиска 48, текст с 16 слева, справа Icon button Size=sm, Hierarchy=Ghost, Surface=Glass 2652:2373 (круг 32, surface/on-dark-hover);
+   лого обычное (Logo 2023:90, #29), плитка-стекляшка снята */
+.gh--hero { padding-left: 15px; padding-right: 20px; gap: 32px; }
+.gh__logo-img { display: block; width: 85px; height: 38px; flex: none; }
+.gh--hero .gh__nav { width: auto; gap: 16px; }
+.gh--hero .gh__tail { gap: 16px; }
+.gh--hero .gh__search { padding: 0 8px 0 16px; gap: 12px; }
+.gh__search-btn { display: block; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 1000px; background: none; cursor: pointer; transition: opacity .15s ease-out; }
+.gh__search-btn:hover { opacity: .9; } .gh__search-btn:active { opacity: .8; }
+.gh__search-btn img { display: block; }
