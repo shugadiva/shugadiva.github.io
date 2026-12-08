@@ -936,3 +936,10 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .hero-sec [data-node-id="2031:264"] { position: relative; z-index: 6; }
 /* H1 по макету: Display 60/60 при любой высоте hero (рост кегля с высотой окна снят, в v2 на 900 кегль 60) */
 :root { --hero-h1-max: 60px; }
+/* Блог по v2 (SYSTEM_CHANGELOG 185): row / Blog actions 80 по центру с заголовком, Segmented control 252×44 (паддинг 4, гэп 4),
+   сегменты 120×36; ряд «Новости» 348 как «Статьи», кнопка «Все новости/статьи» на одном y в обоих состояниях */
+.page [data-node-id="2207:937"] { height: 80px !important; align-items: center !important; }
+.page [data-node-id="2207:938"] { box-sizing: border-box; width: 252px !important; height: 44px !important; padding: 4px !important; gap: 4px !important; }
+.page [data-node-id="2207:938"] .blog-seg { box-sizing: border-box; width: 120px !important; height: 36px !important; flex: none; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+#blog-news > [data-name="row / Новости cards"] { height: 348px !important; }
+#blog-news > [data-name="row / Новости cards"] > * { height: 348px !important; }
