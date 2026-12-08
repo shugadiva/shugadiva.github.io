@@ -961,3 +961,10 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .consult__block { position: relative; height: 184px; }
 .consult .contacts__panel { top: 0; bottom: 0; overflow: hidden; background: #00373c url(assets/home/bottom-light-d.webp?v=1) center top / 100% 655px no-repeat; }
 .consult .contacts__form { top: 51px; }
+
+/* == Бэмби: Catalog, Services, Clinics == */
+/* Каталог по v2 2359:3830: картинки плиток (слой art, у Диагностики «Tile art …») стоят в плитке на своих x, как в макете; markFluid сдвигал их
+   пропорционально центру (--fx-dx) и уводил вправо на 10–45 px при 1440 */
+.page [data-node-id="2032:267"] [data-name="Category tile"] > .absolute.inset-0 > .fx { translate: none !important; }
+/* «Смотреть больше» 2032:341 по Catalog more 2359:3845: блок фиксированной ширины 194 (паддинг слева 16, справа 0, кнопка 167 у левого края), был по кнопке 183 */
+.page [data-node-id="2032:341"] { width: 194px !important; justify-content: flex-start !important; }
