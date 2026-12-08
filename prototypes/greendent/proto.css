@@ -40,11 +40,12 @@ label[data-name="row / checkbox"] { cursor: pointer; }
 .about {
   --surface-page: #f7fbf9; --surface-dark: #00373c; --surface-muted: #e8ecea; --glass: rgba(247,251,249,.5); --shadow-card: 0 8px 24px rgba(0,55,60,.02);
   --text-primary: #00373c; --text-secondary: #436b6e; --text-heading-muted: #648586; --text-on-dark: #f7fbf9;
-  --pin: 600px; position: relative; display: block; width: var(--page-w); height: calc(632px + var(--pin)); overflow: clip; box-sizing: border-box;
+  --pin: 600px; position: relative; display: block; width: var(--page-w); height: calc(632px + var(--pin)); overflow-x: clip; overflow-y: visible; box-sizing: border-box;
   background: var(--surface-page); color: var(--text-primary); font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500;
 }
 .about__stage { position: absolute; left: 0; top: 0; width: var(--page-w); height: 632px; will-change: transform; }
 /* свечение bg / glow 2359:3920: эллипсы surface/glow-green 50% и surface/glow-lime 30%, blur 200, центр на 17 левее середины */
+/* свечение не обрезаем по верху секции: в v2 у section / About нет обрезки, эллипсы с blur 200 заходят на низ Проектов (иначе на стыке прямой край) */
 .about__glow { position: absolute; inset: 0; pointer-events: none; }
 .glow { position: absolute; left: 50%; max-width: none; pointer-events: none; }
 .glow--green { width: 1400px; height: 620px; transform: translateX(-50%); }
@@ -188,6 +189,8 @@ a[data-name="Button"]:focus-visible { outline: 2px solid #f7fbf9; outline-offset
 .is-wide .bleed { isolation: isolate; }
 .is-wide .bleed::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed)); background: inherit; border-radius: inherit; z-index: -1; pointer-events: none; }
 .is-wide .bleed-clip { overflow-x: visible !important; overflow-y: clip !important; }
+/* «О нас»: свечение заходит вверх на низ Проектов, как в v2 (у section / About нет обрезки); без этого bleed-clip режет его прямым краем по верху секции */
+.is-wide .about.bleed-clip { overflow-y: visible !important; }
 .is-wide .bleed-abs { margin-left: calc(-1 * var(--bleed)) !important; width: calc(var(--pw) + 2 * var(--bleed)) !important; }
 .is-wide .bleed-hero { left: -1000px !important; width: 3440px !important; }
 
