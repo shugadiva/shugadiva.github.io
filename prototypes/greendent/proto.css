@@ -668,3 +668,38 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span.nowrap { color: inhe
 .blog-seg { color: var(--color-text-on-dark, #f7fbf9); }
 .blog-seg:hover { background-color: rgba(247,251,249,.15); }
 .blog-seg[aria-selected="true"] { background-color: var(--color-surface-page, #f7fbf9); color: var(--color-text-primary, #00373c); }
+
+/* Свечения нативно (08.12): вместо экспорта блюра растром (зерно, ступеньки, ореол на ретине) эллипсы с filter: blur(r/2) по LAYER_BLUR r из v2.
+   Цвета: accent/soft и surface/glow-green #5ddf74, lime/200 #b2fd92, surface/glow-lime #dffdb5; непрозрачность = opacity слоя × opacity заливки. */
+.sv2-cta__glow, .cl2__glow > span, .rv2__glow > span, .about__glow .glow, .ct2-glow, .cl2-glow { position: absolute; display: block; border-radius: 50%; pointer-events: none; max-width: none; }
+/* block / CTA Услуг 2520:7873–7875 (как W / Орбита) */
+.sv2-cta__glow { left: 50%; transform: none; z-index: -1; }
+.sv2-cta__glow--soft { margin-left: -850px; top: 330px; width: 1700px; height: 420px; background: #5ddf74; opacity: .62; filter: blur(150px); }
+.sv2-cta__glow--lime { margin-left: -360px; top: 390px; width: 720px; height: 220px; background: #b2fd92; opacity: .5; filter: blur(100px); }
+.sv2-cta__glow--logo { margin-left: -180px; top: -70px; width: 360px; height: 220px; background: #5ddf74; opacity: .28; filter: blur(100px); }
+/* обводка CTA внутрь тенью, а не border: border резал свечение и давал светлый ободок по краю */
+.sv2-cta { border: 0; }
+.sv2-cta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--color-border-subtle, rgba(0,55,60,.15)); pointer-events: none; }
+/* bg / glow Проектов 2570:1847–1848 */
+.cl2__glow-green { left: calc(50% - 700px); top: 534px; width: 1400px; height: 600px; background: #5ddf74; opacity: .175; filter: blur(150px); }
+.cl2__glow-lime { left: calc(50% - 450px); top: 644px; width: 900px; height: 380px; background: #dffdb5; opacity: .135; filter: blur(150px); }
+/* bg / glow Отзывов 2521:7114–7115 */
+.rv2__glow-green { left: calc(50% - 472px); top: 220px; width: 1000px; height: 220px; background: #5ddf74; opacity: .25; filter: blur(100px); }
+.rv2__glow-lime { left: calc(50% - 292px); top: 250px; width: 640px; height: 160px; background: #dffdb5; opacity: .3; filter: blur(100px); }
+/* bg / glow «О нас» 2359:3921–3922, центр на 17 левее середины */
+.about__glow .glow { left: calc(50% - 17px); transform: translateX(-50%); }
+.about__glow .glow--green { top: 138px; width: 1000px; height: 220px; background: #5ddf74; opacity: .25; filter: blur(100px); }
+.about__glow .glow--lime { top: 218px; width: 640px; height: 160px; background: #dffdb5; opacity: .3; filter: blur(100px); }
+/* подвал 2050:929, 2050:931: сам div и есть эллипс */
+[data-glow="footer-green"] { border-radius: 50%; background: rgba(93,223,116,.5); filter: blur(150px); }
+[data-glow="footer-soft"] { border-radius: 50%; background: #5ddf74; filter: blur(150px); }
+/* card / Map 2534:7300–7301: матрица слоя относительно карточки, transform-origin 0 0 */
+.ct2-glow { left: 0; top: 0; transform-origin: 0 0; z-index: -1; }
+.ct2-glow--soft { width: 1107.82px; height: 1390.29px; transform: matrix(-0.9959,-0.0906,0.1525,-0.9883,1278.52,955.23); background: #5ddf74; opacity: .7; filter: blur(150px); }
+.ct2-glow--promo { width: 772.26px; height: 881.1px; transform: matrix(0.8963,-0.4434,0.3826,0.9239,708.79,-512.27); background: linear-gradient(5deg, #b2fd92 23%, rgba(247,251,249,0) 98%); filter: blur(100px); }
+/* Promo card Проектов 2570:1867, decor 2550:1530–1531 */
+.cl2-glow { left: 0; top: 0; transform-origin: 0 0; z-index: -1; }
+.cl2-glow--soft { width: 564.42px; height: 582.64px; transform: matrix(-0.9973,-0.0741,0.1857,-0.9826,581.87,563.32); background: #5ddf74; opacity: .7; filter: blur(100px); }
+.cl2-glow--lime { width: 397.61px; height: 384.34px; transform: matrix(0.9334,-0.3589,0.4703,0.8825,216,-87.31); background: linear-gradient(5deg, #bcfa4a 23%, rgba(247,251,249,0) 98%); filter: blur(60px); }
+/* decor Проектов и карты: это не эллипсы, а векторные фигуры (fillGeometry из v2) — инлайн SVG + filter: blur, без растра */
+svg.cl2-glow, svg.ct2-glow { border-radius: 0; background: none; overflow: visible; }
