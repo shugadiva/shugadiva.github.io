@@ -49,9 +49,9 @@
     navSync();
     if (window.aboutSync) window.aboutSync();
   }
-  // шапка Header 2557:1788 (v2) закреплена сверху. Внутри .page с transform position: fixed не работает,
+  // шапка header 2601:1540 (v2, N) закреплена сверху. Внутри .page с transform position: fixed не работает,
   // поэтому пилюля переезжает в свой фиксированный слой с тем же масштабом, а на её месте остаётся пустая рамка того же размера
-  var navLayer = null, nav = document.querySelector('[data-node-id="2557:1788"]'), NAV_X = 0, NAV_Y = 0, NAV_H = 0, NAV_TOP = 16, HERO_END = 800;
+  var navLayer = null, nav = document.querySelector('[data-node-id="2601:1540"]'), NAV_X = 0, NAV_Y = 0, NAV_H = 0, NAV_TOP = 16, HERO_END = 800;
   if (nav) {
     var r0 = nav.getBoundingClientRect(), pr = page.getBoundingClientRect(), z0 = pr.width / W;
     NAV_X = (r0.left - pr.left) / z0; NAV_Y = (r0.top - pr.top) / z0; NAV_H = r0.height / z0;
@@ -146,13 +146,13 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   // «О нас» 2041:1200: карточки из разброса (About / scroll start 2181:703) собираются в ряд по прогрессу скролла.
-  // Секция 632 закрепляется по центру экрана на PIN px прокрутки (CSS sticky в масштабированной .page не работает, считаем сами);
+  // Секция 672 закрепляется по центру экрана на PIN px прокрутки (CSS sticky в масштабированной .page не работает, считаем сами);
   // за этот путь карточки собираются, ряд встаёт к 80% и держится, потом секция уезжает.
   // Кривая standard cubic-bezier(.2,0,0,1). Цифры готовые с самого начала, как в кадре About / scroll start (счётчик снят по аудиту 03.12).
   var about = document.querySelector('.about');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   if (about) {
-    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 632;
+    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 672;
     // cubic-bezier(.2,0,0,1): x(t) решаем Ньютоном, отдаём y
     var bez = function (x) {
       var x1 = .2, y1 = 0, x2 = 0, y2 = 1, t = x;

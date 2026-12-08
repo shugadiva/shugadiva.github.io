@@ -357,13 +357,17 @@ html.is-fluid .contacts__crown { left: calc(50% - 50vw - 80px); width: max(1600p
 .sv2__title-muted { color: var(--tm); }
 .sv2__lead { width: 331px; margin-top: -8px !important; font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -.32px; color: var(--t1); }
 .sv2-stats { display: flex; gap: 8px; height: 368px; }
-.sv2-stat { box-sizing: border-box; width: 200px; min-height: 180px; padding: 20px; border-radius: 8px; align-self: flex-start;
-  display: flex; flex-direction: column; justify-content: flex-start; background: rgba(247,251,249,.4); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.sv2-stat { box-sizing: border-box; width: 200px; height: 180px; padding: 20px; border-radius: 12px; align-self: flex-start;
+  display: flex; flex-direction: column; justify-content: space-between; background: rgba(247,251,249,.4); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 24px rgba(0,55,60,.02); }
 .sv2-stat--low { align-self: flex-end; }
-.sv2-stat__graphic { display: block; }
-.sv2-stat__text { display: flex; flex-direction: column; gap: 8px; min-width: 154px; }
-.sv2-stat__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 32px; line-height: 36px; letter-spacing: -1.6px; color: var(--t1); white-space: nowrap; }
-.sv2-stat__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -.8px; color: var(--t1); }
+.sv2-stat__head { display: flex; align-items: center; gap: 4px; }
+.sv2-stat__head img { display: block; flex: none; }
+.sv2-stat__title { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 14px; line-height: 16px; color: var(--t1); white-space: nowrap; }
+.sv2-stat__row { display: flex; align-items: center; justify-content: space-between; }
+.sv2-stat__graphic { display: block; flex: none; width: 58px; height: 58px; }
+.sv2-stat__text { display: flex; flex-direction: column; }
+.sv2-stat__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 20px; line-height: 24px; letter-spacing: -1px; color: var(--t1); white-space: nowrap; }
+.sv2-stat__unit { font-family: 'Mazzard:M Regular', sans-serif; font-weight: 400; font-size: 14px; line-height: 16px; color: var(--t2); }
 /* CTA: surface/dark, border/subtle, radius/40, py 40, по центру gap 32; свечения растром (как п. 37 FIGMA_TO_HTML), дуги, знак G со свечением soft-light */
 .sv2-cta { position: relative; isolation: isolate; box-sizing: border-box; flex: none; height: 418px; padding: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 32px;
   border: 1px solid var(--color-border-subtle, rgba(0,55,60,.15)); border-radius: 40px; background: var(--color-surface-dark, #00373c); overflow: clip; }
@@ -521,3 +525,53 @@ html.is-fluid .contacts__crown { left: calc(50% - 50vw - 80px); width: max(1600p
 }
 @keyframes cl-up { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--cl-shift, -50%), 0); } }
 @keyframes cl-down { from { transform: translate3d(0, var(--cl-shift, -50%), 0); } to { transform: translate3d(0, 0, 0); } }
+
+/* шапка N header 2601:1540 (08.12): лого · поиск с «Каталогом» одной группой 44 (surface/on-dark-hover 15%, pl 12 pr 16, gap 12; «Каталог» без подложки,
+   иконка menu 16 + Label/M on-dark + chevron, разделитель 1×20 border/on-dark-strong 30%) · меню gap 32 (Услуги, Компания, Проекты, Акции) ·
+   иконки 32 gap 8 (кабинет, избранное, корзина) · «Консультация» Button Accent 44 (surface/light, pl 20 pr 8, круг 32 accent/primary). Капсула 68, px 20, gap 24 */
+.gh__nav { gap: 32px; }
+.gh__search--cat { padding: 0 16px 0 12px; }
+.gh__cat { display: flex; align-items: center; gap: 4px; flex: none; color: var(--gh-text); white-space: nowrap; }
+.gh__cat img { display: block; flex: none; }
+.gh__cat .gh__chev { margin-left: -4px; }
+.gh__divider { display: block; flex: none; width: 1px; height: 20px; background: var(--color-border-on-dark-strong, rgba(247,251,249,.3)); }
+.gh__btn--44 { height: 44px; }
+
+/* ===== Ритм v2 08.12 (qa/Layout/section-rhythm.md): у секций pt 64 и pb 64 (spacing/64), видимый зазор 128;
+   внутри: тег → заголовок 24, заголовок → подзаголовок 16, шапка секции → контент 40 ===== */
+[data-node-id="2031:176"] { padding-bottom: 64px !important; }                                   /* Hero pb 48 → 64, секция 798 */
+[data-node-id="2032:175"] { padding-top: 64px !important; padding-bottom: 64px !important; gap: 40px !important; } /* Promo 88/88 g32 → 64/64 g40, 596 */
+[data-node-id="2032:259"] { padding-top: 64px !important; padding-bottom: 64px !important; gap: 40px !important; } /* Каталог 0/88 g32 → 64/64 g40, 832 */
+.sv2 { padding-top: 64px; padding-bottom: 64px; gap: 64px; }                                      /* Услуги 88/48 g88 → 64/64 g64, 1306 */
+.cl2__body { padding-top: 64px; padding-bottom: 64px; }                                           /* Проекты 88/56 → 64/64, 1432 */
+.cl2__glow-green { top: 84px; } .cl2__glow-lime { top: 194px; }                                  /* bg / glow 2570:1846 на −24 вслед за pt */
+.about { height: calc(672px + var(--pin)); } .about__stage { height: 672px; }                    /* О нас 0/88 → 64/64, 672 */
+.about__head { top: 64px; } .about__row { top: 416px; }
+.about__glow .glow--green { top: -62px; } .about__glow .glow--lime { top: 18px; }                /* bg / glow 2359:3920 на +64 */
+.academy { padding-top: 64px; padding-bottom: 64px; }                                            /* Академия 0/88 → 64/64, 656 */
+[data-node-id="2359:3969"] { padding-top: 64px !important; }                                     /* нижняя волна pt 88 → 64 */
+.rv2 { padding-bottom: 64px; }                                                                   /* Отзывы pb 64, у ленты pb 0 */
+[data-node-id="2111:755"] { padding-top: 64px !important; padding-bottom: 24px !important; gap: 40px !important; } /* Блог 48/0 g32 → 64/24 g40 */
+/* Review card Strip (08.12, как Article card): surface/glass + Glass/card, radius 12, низ и тень видны целиком (маски растворения нет), автор внизу у всех, pb 20 */
+.rv2-card { -webkit-mask-image: none; mask-image: none; justify-content: space-between; padding: 20px 24px; }
+.rv2__strip { padding-top: 16px; margin-top: -16px; padding-bottom: 32px; margin-bottom: -32px; }  /* тень карточек не режется краем ленты */
+/* v2 08.12: подвал Footer 2359:4040: ряд колонок gap 48 от начала, колонка подписки 2034:531 растянута до правого края (FILL);
+   «рекламно-информационных» не рвётся. Lead form 2461:5040: паддинги 0, интро 480 слева, форма 600 у правого края контейнера */
+html.is-fluid .page [data-node-id="2034:467"] { justify-content: flex-start !important; gap: 48px !important; }
+html.is-fluid .page [data-node-id="2034:531"] { flex: 1 1 0 !important; width: auto !important; min-width: 0; }
+.nowrap { white-space: nowrap; }
+.contacts__form .lead-glass { padding: 0 !important; }
+/* Контакты v2 (секция 1216): block / Contacts pt 328, тёмная панель от 1032, block / Tooth +40, форма на 64 ниже края панели */
+.ct2 { height: 1216px; }
+.ct2 .contacts__panel { top: 1032px; }
+.ct2 .contacts__block { padding-top: 328px; }
+.ct2 .contacts__tooth { margin-top: -24px; height: 272px; }
+.ct2 .contacts__form { top: 152px; }
+html.is-fluid .page [data-node-id="2241:1016"] label p span.nowrap { color: inherit; }
+/* сверка 08.12: у пунктов меню шапки N текст и шеврон без зазора (gap 0), плейсхолдер поиска M Medium on-dark-secondary;
+   stat cards surface/glass 50%; во второй карточке stack / value 44 (как в макете) */
+[data-node-id="2601:1540"] .gh__link { gap: 0; }
+[data-node-id="2601:1540"] .gh__search-input { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; }
+[data-node-id="2601:1540"] .gh__search-input::placeholder { color: #adc0c0; }
+.sv2-stat { background: rgba(247,251,249,.5); }
+.sv2-stat--low .sv2-stat__text { min-height: 44px; }
