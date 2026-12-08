@@ -104,10 +104,9 @@
   // секция срезается clip-path, чтобы не просвечивать под следующими. Длину страницы не меняем: это наезд, а не лишняя прокрутка.
   // CSS sticky в .page не работает (transform и overflow hidden), считаем сами в том же кадре, что и прокрутка Lenis.
   // Стыки по v2: Hero → Promo 2359:3816, Каталог → Услуги 2359:3846, Услуги → Проекты 2570:1845, Подписка → Нижняя волна 2359:3969,
-  // Каталог → Услуги снят 08.12 (Диана: Услуги идут обычным потоком, без выезда). Нижняя волна → Подвал 2359:4040 снят 08.12: подвал без скругления, свет панели и подвала одним полем (низ Бэмби). Promo → Каталог не стык (одна подложка), «О нас» не трогаем (своё закрепление).
+  // Каталог → Услуги, Услуги → Проекты и Подписка → Нижняя волна сняты 08.12 (Диана: обычный скролл, без выезда; остался только Hero → Promo). Нижняя волна → Подвал 2359:4040 снят 08.12: подвал без скругления, свет панели и подвала одним полем (низ Бэмби). Promo → Каталог не стык (одна подложка), «О нас» не трогаем (своё закрепление).
   var secOf = function (sel) { var e = document.querySelector(sel); while (e && e.parentElement !== page) e = e.parentElement; return e; };
-  var JOINTS = [['[data-node-id="2031:176"]', '#promo'], ['#services', '#projects'],
-    ['#subscribe', '#reviews']].map(function (p) {
+  var JOINTS = [['[data-node-id="2031:176"]', '#promo']].map(function (p) {
       return { prev: secOf(p[0]), next: secOf(p[1]) };
     }).filter(function (j) { return j.prev && j.next && j.prev.nextElementSibling === j.next; });
   [].slice.call(page.children).forEach(function (s, i) { s.style.zIndex = i + 1; });
