@@ -905,15 +905,6 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
   background: rgba(0,55,60,.2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .page [data-node-id="2034:465"] { border-radius: 0 !important; background: #00373c url(assets/home/bottom-light.webp?v=1) center -184px / 100% 655px no-repeat !important; }
 .page [data-node-id="2045:790"] { display: none !important; }
-/* Низ по v2 (Бэмби, 08.12): panel / Consult 2667:3091 и Footer 2359:4040 одним световым полем через стык.
-   Поле bg / glow 2667:3092 (градиент + 6 пятен с размытием 200–300) снято из макета картинкой 1440×655: панель берёт верх 184, подвал низ 471.
-   Подвал без скругления сверху, Lead form без подложки, под ней card / glass 2673:2800. */
-.ct2 .contacts__panel { background: #00373c url(assets/home/bottom-light.webp?v=1) center top / 100% 655px no-repeat !important; }
-.ct3-glows { display: none !important; }
-.ct3-glass { position: absolute; left: calc(50% - 696px); top: 40px; width: 1392px; height: 136px; border-radius: 12px;
-  background: rgba(0,55,60,.2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-.page [data-node-id="2034:465"] { border-radius: 0 !important; background: #00373c url(assets/home/bottom-light.webp?v=1) center -184px / 100% 655px no-repeat !important; }
-.page [data-node-id="2045:790"] { display: none !important; }
 /* Подвал: пункты колонок, почта и «Политика конфиденциальности» ссылками, ховер как у телефона */
 .ft2-link { color: inherit; text-decoration: inherit; transition: opacity .15s ease-out; }
 .ft2-link:hover { opacity: .8; }
