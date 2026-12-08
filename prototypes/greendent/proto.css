@@ -703,3 +703,11 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span.nowrap { color: inhe
 .cl2-glow--lime { width: 397.61px; height: 384.34px; transform: matrix(0.9334,-0.3589,0.4703,0.8825,216,-87.31); background: linear-gradient(5deg, #bcfa4a 23%, rgba(247,251,249,0) 98%); filter: blur(60px); }
 /* decor Проектов и карты: это не эллипсы, а векторные фигуры (fillGeometry из v2) — инлайн SVG + filter: blur, без растра */
 svg.cl2-glow, svg.ct2-glow { border-radius: 0; background: none; overflow: visible; }
+
+/* 08.12: «Все новости / Все статьи» (2111:760, 2207:951) одной ширины по длинной подписи «Все новости», чтобы кнопка не менялась при переключении */
+[data-node-id="2111:760"], [data-node-id="2207:951"] { width: 129px; box-sizing: border-box; justify-content: center; }
+/* 08.12, решение Дианы: Review card Strip 2521:7124 обратно 437×228, цитата и имя Text/M 16/20, должность Text/S 14/16, автор внизу, секция 568 */
+.rv2-card { width: 437px; height: 228px; }
+.rv2-card__text { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
+.rv2-card__name { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
+.rv2-card__meta { font-size: 14px; line-height: 16px; letter-spacing: 0; }
