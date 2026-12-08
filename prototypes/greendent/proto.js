@@ -42,8 +42,10 @@
     root.style.setProperty('--P', (pw - W) + 'px');
     var hb = 'assets/home/hero-bg' + (fluid ? '-wide' : '') + '.svg';
     if (heroBg && heroBg.getAttribute('src') !== hb) heroBg.setAttribute('src', hb);
+    heroSize(small);
     page.style.transform = small ? 'scale(' + z + ')' : 'translateX(' + off + 'px)';
     document.body.style.height = (page.offsetHeight * z) + 'px';
+    heroPin();
     if (navLayer) navLayer.style.transform = small ? 'scale(' + z + ')' : 'translateX(' + off + 'px)';
     if (window.fluidSync) window.fluidSync();
     navSync();
@@ -72,6 +74,42 @@
   }
   window.navSync = navSync;
   addEventListener('scroll', navSync, { passive: true });
+
+  // #38 (тред Марины 38, 08.12): hero на всю высоту окна, шапка входит в неё; меньше 798 (высота v2 2359:3752) не бывает,
+  // чтобы на низком экране ничего не резалось. Лишняя высота делится поровну над и под row / Hero content (2031:258),
+  // Features (2031:276) и слой с аппаратом (2038:682) едут вместе с ней на половину прибавки, фон 2031:177 тянется.
+  // Уже FLUID_MIN (масштаб, телефон) высота как в макете и без закрепления.
+  // Scroll overlap: hero стоит на месте (translateY = прокрутке), панель Promo 2032:175 (r40) выезжает снизу и накрывает его.
+  // Ниже нижнего края Promo hero обрезается clip-path, чтобы не просвечивать под Каталогом. CSS sticky в .page не работает
+  // (transform и overflow hidden), поэтому считаем сами, как «О нас». prefers-reduced-motion: обычная прокрутка.
+  var HERO_MIN = 798, heroEl = document.querySelector('[data-node-id="2031:176"]'), heroSec = heroEl && heroEl.parentElement,
+    promoSec = document.getElementById('promo'), heroH = HERO_MIN, heroOn = false,
+    // вариант «как на скрине Марины» (?hero=peek): снизу выглядывает край Promo с чипом «Акции», 120 px (~10% окна на её скрине)
+    HERO_PEEK = /[?&]hero=peek\b/.test(location.search) ? 120 : 0;
+  function heroSize(small) {
+    if (!heroSec) return;
+    heroH = small ? HERO_MIN : Math.max(HERO_MIN, Math.round(innerHeight) - HERO_PEEK);
+    heroSec.style.setProperty('--hero-h', heroH + 'px');
+    heroSec.style.setProperty('--hero-dy', ((heroH - HERO_MIN) / 2) + 'px');
+    heroSec.classList.add('hero-sec');
+    HERO_END = heroH;
+    heroOn = !small && !(rm && rm.matches) && !!promoSec;
+    heroSec.classList.toggle('hero-pinned', heroOn);
+  }
+  function heroPin() {
+    if (!heroSec) return;
+    if (!heroOn) { heroSec.style.transform = ''; heroSec.style.clipPath = ''; heroSec.style.visibility = ''; return; }
+    var y = Math.max(0, scrollY / z), P = promoSec.offsetHeight, stop = heroH + P;
+    var t = Math.min(y, stop);
+    heroSec.style.transform = 'translate3d(0,' + t + 'px,0)';
+    // всё, что ниже нижнего края Promo, срезаем; −100 оставляет фон под скруглениями панели
+    heroSec.style.clipPath = 'inset(0 -3000px ' + Math.max(-100, t - P) + 'px -3000px)';
+    heroSec.style.visibility = y >= stop ? 'hidden' : '';
+  }
+  // в том же кадре, что и прокрутка, без отложенного rAF: иначе hero отстаёт на кадр и дрожит
+  addEventListener('scroll', heroPin, { passive: true });
+  if (window.lenis) window.lenis.on('scroll', heroPin);
+  if (rm && rm.addEventListener) rm.addEventListener('change', fit);
 
   // слои во всю ширину макета (x 0, ширина 1440): фон получает продолжение ::before, обрезка по x снимается, картинка растягивается
   var heroBg = null;

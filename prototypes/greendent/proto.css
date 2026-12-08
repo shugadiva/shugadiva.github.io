@@ -724,3 +724,17 @@ svg.cl2-glow, svg.ct2-glow { border-radius: 0; background: none; overflow: visib
 /* знак плитки лого 2611:2024: 23.57×23.22 на (5.13, 5.36) от края плитки; обводка INSIDE в Figma детей не сдвигает, в CSS вычитаем .638 */
 .gh__mark { left: 4.49px; right: auto; top: 4.72px; width: 23.57px; height: 23.22px; }
 .gh__tile-sheen { top: -.638px; }
+
+/* #38 (тред Марины 38, 08.12): hero на высоту окна (proto.js heroSize, не меньше 798 как v2 2359:3752), лишнее делится над и под контентом;
+   Promo 2032:175 (r40) при прокрутке наезжает на закреплённый hero (heroPin). Вариант ?hero=peek: снизу виден край Promo 120 px */
+.page > .sec.hero-sec { height: var(--hero-h, 798px) !important; z-index: 1; }
+.page > .sec.hero-pinned { will-change: transform; }
+.page > .sec#promo { z-index: 2; }
+.hero-sec [data-node-id="2031:258"] { margin-top: auto; margin-bottom: auto; }
+.hero-sec [data-node-id="2031:276"] { top: calc(172px + var(--hero-dy, 0px)) !important; }
+/* слой с аппаратом 2038:682 (обрезка 840) тянется на всю высоту: аппарат, свечение и скрим едут с контентом на половину прибавки,
+   нижнее затемнение shape / fade 2031:275 привязано к низу hero и едет на всю прибавку */
+.hero-sec [data-node-id="2038:682"] { height: calc(var(--hero-h, 798px) + 42px) !important; }
+.hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"], .hero-sec [data-node-id="2041:1007"] { translate: 0 var(--hero-dy, 0px); }
+.hero-sec [data-node-id="2031:275"] { translate: 0 calc(2 * var(--hero-dy, 0px)); }
+.hero-sec [data-node-id="2031:177"] { height: calc(var(--hero-h, 798px) + 42px) !important; }
