@@ -928,3 +928,5 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .sv3-stat__text { display: flex; flex-direction: column; gap: 8px; }
 .sv3-stat__value { font-family: 'Mazzard:H Medium', sans-serif; font-weight: 500; font-size: 32px; line-height: 36px; letter-spacing: -1.6px; color: #00373c; white-space: nowrap; }
 .sv3-stat__label { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -.8px; color: #00373c; }
+/* корона photo / tooth 2461:4997 по v2: 1600×1067 на (−80, −323) от верха Контактов */
+.ct3-crown { top: -323px !important; }
