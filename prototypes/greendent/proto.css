@@ -655,3 +655,16 @@ html.is-fluid .page [data-node-id="2241:1016"] label p span.nowrap { color: inhe
 
 /* «Смотреть больше» в Каталоге (2032:341): вырез прижат к правому и нижнему краю последней плитки при любой ширине сетки, без просвета фото (08.12) */
 [data-node-id="2032:341"] { left: auto !important; top: auto !important; right: 0; bottom: 0; translate: none !important; }
+
+/* v2 08.12: Review card Strip 2521:7124: 437×260, gap 8, цитата и имя Text/L 20/24, должность Text/M 16/20 text/secondary, аватары пары 32 (как в макете), автор прижат к низу (SPACE_BETWEEN) у всех */
+.rv2-card { width: 437px; height: 260px; justify-content: space-between; }
+.rv2-card__text { font-size: 20px; line-height: 24px; letter-spacing: -.4px; }
+.rv2-card__name { font-size: 20px; line-height: 24px; letter-spacing: -.4px; }
+.rv2-card__meta { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
+/* О нас: row / Stat cards 2359:3930, все карточки 192 */
+.about .stat-card { min-height: 192px; height: 192px; }
+/* Блог: Segmented control 2359:4002, тёмный трек: трек surface/dark, активный surface/page + text/primary, неактивный без заливки text/on-dark, hover неактивного surface/on-dark-hover (white 15%) */
+[data-node-id="2207:938"][role="tablist"] { background-color: var(--color-surface-dark, #00373c) !important; }
+.blog-seg { color: var(--color-text-on-dark, #f7fbf9); }
+.blog-seg:hover { background-color: rgba(247,251,249,.15); }
+.blog-seg[aria-selected="true"] { background-color: var(--color-surface-page, #f7fbf9); color: var(--color-text-primary, #00373c); }
