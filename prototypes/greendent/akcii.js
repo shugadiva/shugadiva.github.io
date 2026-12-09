@@ -22,13 +22,14 @@
   items.forEach(function (it, i) { it.n = i; });
 
   function card(it) {
-    var price = '<b class="h-m">' + esc(it.price) + '</b>' + (it.old ? '<s class="t-s">' + esc(it.old) + '</s>' : '') + (it.benefit ? '<span class="ak-benefit l-s">' + it.benefit + '</span>' : '');
+    // карточка N (Figma 2806:6380): срок стеклянным чипом на фото под размытием, без тега категории, цена в две строки
+    var price = '<b class="h-m">' + esc(it.price) + '</b>' + (it.old ? '<span class="ak-price__old"><s class="t-s">' + esc(it.old) + '</s>' + (it.benefit ? '<span class="ak-benefit l-s">' + it.benefit + '</span>' : '') + '</span>' : '');
+    var dl = it.dl ? '<i class="ak-card__blur" aria-hidden="true"></i><span class="ak-dlchip t-s" data-name="badge / Deadline"><img src="' + A + 'akcii-stopwatch-on.svg" alt="" width="16" height="16">' + esc(it.dl) + '</span>' : '';
     return '<article class="ak-card" data-name="card / Promo vertical"' + (it.featured ? '' : ' data-node-id="' + it.id + '"') + '>' +
-      '<div class="ak-card__photo"><img src="' + A + it.img + '.webp" alt="' + esc(it.title).replace(/"/g, '&quot;') + '" width="304" height="240" loading="lazy" style="object-fit: cover"></div>' +
-      '<div class="ak-card__text"><div class="ak-card__title-st"><span class="ak-tag l-s">' + it.tag + '</span>' +
+      '<div class="ak-card__photo"><img src="' + A + it.img + '.webp" alt="' + esc(it.title).replace(/"/g, '&quot;') + '" width="304" height="240" loading="lazy" style="object-fit: cover">' + dl + '</div>' +
+      '<div class="ak-card__text"><div class="ak-card__title-st">' +
       '<h3 class="ak-card__title h-xs">' + esc(it.title) + '</h3><p class="ak-card__desc t-s">' + esc(it.desc) + '</p></div>' +
-      '<div class="ak-card__offer"><div class="ak-price">' + price + '</div>' +
-      '<span class="ak-dl t-s' + (it.hot ? ' ak-dl--hot' : '') + '"><img src="' + A + 'akcii-stopwatch' + (it.hot ? '-urgent' : '') + '.svg" alt="" width="16" height="16">' + esc(it.dl) + '</span>' + actions(it) + '</div></div></article>';
+      '<div class="ak-card__offer"><div class="ak-price">' + price + '</div>' + actions(it) + '</div></div></article>';
   }
   // строка покупки: товар с точной ценой в корзину, «от …» и «по запросу» на «Подробнее» (в кадре так же SilverFOX)
   var DETAILS = { '2768:6322': 1 };

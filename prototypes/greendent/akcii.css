@@ -167,3 +167,20 @@
 @media (prefers-reduced-motion: reduce) { .ak-grid.is-anim > * { animation: none; } .ak-menu { transition: none; } }
 
 /* форма заявки: секция .consult главной как есть (248, отступ 64 внутри неё) */
+
+/* карточка N (Figma 2806:6380), 09.12.2026 */
+.ak-card { padding: 8px 8px 16px; }
+.ak-card__photo { position: relative; border-radius: 4px; }
+.ak-card__blur { position: absolute; left: 0; top: 0; width: 100%; height: 96px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); }
+.ak-card__blur::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,55,60,.3), rgba(0,55,60,0)); -webkit-mask-image: none; }
+.ak-dlchip { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 4px 12px 4px 10px; border-radius: 1000px;
+  background: rgba(0,55,60,.75); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(247,251,249,.4); color: var(--on); white-space: nowrap; }
+.ak-dlchip img { display: block; }
+.ak-card__title, .ak-card__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ak-card__offer { gap: 16px; align-self: stretch; }
+.ak-price { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; row-gap: 4px; }
+.ak-price__old { display: flex; align-items: center; gap: 8px; }
+.ak-act { gap: 8px; }
+.ak-qty { box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); flex: none; }
+.ak-act > .ak-details { flex: 1; }
