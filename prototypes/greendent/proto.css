@@ -973,3 +973,13 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .page [data-node-id="2032:341"] { width: 194px !important; justify-content: flex-start !important; }
 /* Lead form 2461:5040 в section / Consult: без своей подложки, как в макете (подложка только card / glass 2673:2800) */
 .consult .lead-glass { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* F39: появление hero и блоков главной (motion.js). Токены methods/MOTION.md: duration/slow 400 · easing/standard,
+   рендер и свечение duration/soft 600 · easing/soft. При reduced motion motion.js классы не ставит. */
+.page .mo-hide { opacity: 0; transform: translate3d(0, var(--mo-y, 0px), 0); transition: none !important; }
+.page .mo-hide.mo-fade { transform: none; }
+.page .mo-hide.mo-in { opacity: 1; transform: none;
+  transition-property: opacity, transform !important; transition-duration: 400ms !important;
+  transition-timing-function: cubic-bezier(.2, 0, 0, 1) !important; transition-delay: var(--mo-delay, 0ms) !important; }
+.page .mo-hide.mo-in.mo-soft { transition-duration: 600ms !important; transition-timing-function: cubic-bezier(.25, 1, .5, 1) !important; }
+.page .mo-hide.mo-fade.mo-in { transition-property: opacity !important; }
