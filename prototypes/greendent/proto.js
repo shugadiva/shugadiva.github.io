@@ -83,12 +83,15 @@
   // Уже FLUID_MIN (масштаб, телефон) hero как в макете и без закрепления. ?hero=peek: вариант B (край Promo 120 px), для сравнения.
   var HERO_MIN = 798, HERO_ZONE = 510, HERO_KMAX = 1.25, HERO_KX = 1.18,
     heroEl = document.querySelector('[data-node-id="2031:176"]'), heroSec = heroEl && heroEl.parentElement, heroH = HERO_MIN,
-    HERO_PEEK = /[?&]hero=peek\b/.test(location.search) ? 120 : 0, HERO_FIXED = 900;
+    HERO_PEEK = /[?&]hero=peek\b/.test(location.search) ? 120 : 0, HERO_FIXED = 900, HERO_VMIN = 720, HERO_VMAX = 1200,
+    HERO_KMIN = .85; // ниже 798 аппарат и дуга чуть сжимаются, иначе аппарат заходит на заголовок (1280×720)
   function heroSize(small) {
     if (!heroSec) return;
-    // 08.12 (Диана, эталон 2666:8500): hero всегда 900, как v2 2359:3752, от высоты окна больше не растёт.
-    heroH = HERO_FIXED;
-    var E = heroH - HERO_MIN, k = Math.max(1, Math.min(HERO_KMAX, (HERO_ZONE + E) / HERO_ZONE)), kx = Math.min(k, HERO_KX);
+    // 08.12 (Диана, эталон 2666:8500): hero 900, как v2 2359:3752.
+    // 09.12 (правка Марины №5, решение Дианы): hero на всю высоту окна, на первом экране только он, Promo наезжает снизу
+    // (стык Hero → Promo ниже). Не ниже HERO_VMIN (1280×720), не выше HERO_VMAX. Уже FLUID_MIN (масштаб) как раньше, 900.
+    heroH = small ? HERO_FIXED : Math.max(HERO_VMIN, Math.min(HERO_VMAX, Math.round(innerHeight / z)));
+    var E = heroH - HERO_MIN, k = Math.max(HERO_KMIN, Math.min(HERO_KMAX, (HERO_ZONE + E) / HERO_ZONE)), kx = Math.min(k, HERO_KX);
     heroSec.style.setProperty('--hero-h', heroH + 'px');
     heroSec.style.setProperty('--hero-dy', (E / 2) + 'px');
     heroSec.style.setProperty('--hero-k', k.toFixed(4));
