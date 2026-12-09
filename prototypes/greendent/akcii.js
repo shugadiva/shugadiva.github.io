@@ -28,7 +28,14 @@
       '<div class="ak-card__text"><div class="ak-card__title-st"><span class="ak-tag l-s">' + it.tag + '</span>' +
       '<h3 class="ak-card__title h-xs">' + esc(it.title) + '</h3><p class="ak-card__desc t-s">' + esc(it.desc) + '</p></div>' +
       '<div class="ak-card__offer"><div class="ak-price">' + price + '</div>' +
-      '<span class="ak-dl t-s' + (it.hot ? ' ak-dl--hot' : '') + '"><img src="' + A + 'akcii-stopwatch' + (it.hot ? '-urgent' : '') + '.svg" alt="" width="16" height="16">' + esc(it.dl) + '</span></div></div></article>';
+      '<span class="ak-dl t-s' + (it.hot ? ' ak-dl--hot' : '') + '"><img src="' + A + 'akcii-stopwatch' + (it.hot ? '-urgent' : '') + '.svg" alt="" width="16" height="16">' + esc(it.dl) + '</span>' + actions(it) + '</div></div></article>';
+  }
+  // строка покупки: товар с точной ценой в корзину, «от …» и «по запросу» на «Подробнее» (в кадре так же SilverFOX)
+  var DETAILS = { '2768:6322': 1 };
+  function actions(it) {
+    if (DETAILS[it.id] || !/^\d/.test(it.price)) return '<div class="ak-act"><a class="ak-btn ak-btn--dark ak-details l-m" href="#" data-name="Button / Details">Подробнее</a></div>';
+    return '<div class="ak-act" data-name="row / Actions"><div class="ak-qty" data-name="stepper / Quantity"><button type="button" class="ak-qty__btn" data-d="-1" aria-label="Меньше"><img src="' + A + 'akcii-minus.svg" alt="" width="16" height="16"></button><span class="ak-qty__n l-m" aria-live="polite">1</span><button type="button" class="ak-qty__btn" data-d="1" aria-label="Больше"><img src="' + A + 'akcii-plus.svg" alt="" width="16" height="16"></button></div>' +
+      '<button type="button" class="ak-cart" data-name="Icon button / Cart" aria-label="В корзину"><img class="ak-cart__i" src="' + A + 'akcii-cart.svg" alt="" width="18" height="18"><svg class="ak-cart__ok" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#00373C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
   }
 
   function list() {
@@ -141,6 +148,18 @@
   // карточка-заявка рисуется после proto.js, поэтому её кнопка открывает модалку заявки через делегирование
   grid.addEventListener('click', function (e) {
     if (e.target.closest('.js-lead-open') && window.__modal) { e.preventDefault(); window.__modal.open(); }
+    // счётчик и корзина: только отклик в прототипе, настоящей корзины нет
+    var q = e.target.closest('.ak-qty__btn');
+    if (q) {
+      var box = q.parentNode, n = box.querySelector('.ak-qty__n'), v = Math.max(1, Math.min(99, +n.textContent + +q.dataset.d));
+      n.textContent = v; box.querySelector('[data-d="1"]').disabled = v > 98;
+    }
+    var c = e.target.closest('.ak-cart');
+    if (c) {
+      c.classList.add('is-added'); c.setAttribute('aria-label', 'Добавлено в корзину');
+      clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('is-added'); c.setAttribute('aria-label', 'В корзину'); }, 1600);
+    }
+    if (e.target.closest('.ak-details')) e.preventDefault();
   });
 
   state.from = 0;
