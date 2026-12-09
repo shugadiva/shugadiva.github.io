@@ -8,7 +8,7 @@
   var MONTHS = { 'января': 0, 'февраля': 1, 'марта': 2, 'апреля': 3, 'мая': 4, 'июня': 5, 'июля': 6, 'августа': 7, 'сентября': 8, 'октября': 9, 'ноября': 10, 'декабря': 11 };
   var state = { cat: null, sort: 'new', pages: 1 };
   var grid = document.querySelector('.ak-grid'), pag = document.querySelector('.ak-pag');
-  var more = document.querySelector('.ak-more'), pagesRow = document.querySelector('.ak-pages');
+  var prev = document.querySelector('.ak-prev'), next = document.querySelector('.ak-next'), pagesRow = document.querySelector('.ak-pages');
   var reqTpl = document.getElementById('tpl-ak-req');
 
   // висячие короткие слова: пробел после русского слова до трёх букв, между разрядами и перед ₽ неразрывный (латиницу и цифры вроде «23L», «W&H» не клеим)
@@ -58,9 +58,8 @@
     if (anim) { grid.classList.remove('is-anim'); void grid.offsetWidth; grid.classList.add('is-anim'); }
     // пагинация: только у «Всех», в категории до 12 акций
     pag.hidden = total < 2;
-    var rest = total - state.pages;
-    more.hidden = rest < 1;
-    if (rest > 0) more.querySelector('span').textContent = 'Показать ещё ' + (sl[state.pages] || []).length;
+    prev.disabled = first < 1;
+    next.disabled = state.pages >= total;
     pagesRow.innerHTML = sl.map(function (_, i) {
       var on = i >= first && i < state.pages;
       return '<button type="button" class="ak-page l-s' + (on ? ' is-on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' data-page="' + (i + 1) + '">' + (i + 1) + '</button>';
@@ -124,11 +123,13 @@
     closeAll(); sortBtn.focus({ preventScroll: true }); render(true);
   });
 
-  // «Показать ещё 12» дописывает следующую страницу, номер страницы показывает только её
-  more.addEventListener('click', function () { state.pages++; render(false); });
+  // пагинация A: номера и стрелки, на странице одна порция акций
+  function go(p) { state.from = p - 1; state.pages = p; render(true); toList(); }
+  prev.addEventListener('click', function () { if (state.from > 0) go(state.from); });
+  next.addEventListener('click', function () { if (!next.disabled) go(state.pages + 1); });
   pagesRow.addEventListener('click', function (e) {
     var b = e.target.closest('[data-page]'); if (!b || b.classList.contains('is-on') && state.from === +b.dataset.page - 1 && state.pages === +b.dataset.page) return;
-    var p = +b.dataset.page; state.from = p - 1; state.pages = p; render(true); toList();
+    go(+b.dataset.page);
   });
 
   // шапка: на главной она тёмнеет после героя, здесь после тёмной полосы 200 (proto.js считает по герою, переопределяем после него)
