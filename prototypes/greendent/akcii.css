@@ -104,13 +104,13 @@
 .ak-group { display: flex; flex-direction: column; gap: 24px; }
 .ak-group[hidden] { display: none; }
 
-/* баннер акции banner / Kit: фото 200, текст 484, цена 278, кнопка; гэп 32 */
-.ak-banner { position: relative; isolation: isolate; display: flex; align-items: center; gap: 32px; min-height: 184px; padding: 8px 24px 8px 8px; border-radius: 8px; background: var(--dark); overflow: hidden; }
+/* баннер акции banner / Kit (с 10.12 15:01 все три фиксированной высоты 216, текст по центру): фото 200, текст 484, цена 278, кнопка; гэп 32 */
+.ak-banner { position: relative; isolation: isolate; display: flex; align-items: center; gap: 32px; height: 216px; padding: 8px 24px 8px 8px; border-radius: 8px; background: var(--dark); overflow: hidden; }
 .ak-banner__glow { position: absolute; z-index: -1; left: 560px; top: 96px; width: 460px; height: 160px; border-radius: 50%; background: #b2fd92; opacity: .45; filter: blur(88px); pointer-events: none; }
 .ak-banner__link { position: absolute; inset: 0; z-index: 0; }
 .ak-banner > :not(.ak-banner__link):not(.ak-banner__glow) { position: relative; z-index: 1; }
 .ak-banner__text, .ak-banner__photo, .ak-banner__price { pointer-events: none; }
-.ak-banner__photo { align-self: stretch; width: 200px; height: auto; min-height: 168px; flex: none; border-radius: 4px; object-fit: cover; }
+.ak-banner__photo { align-self: stretch; width: 200px; height: auto; flex: none; border-radius: 4px; object-fit: cover; }
 .ak-banner__text { width: 500px; flex: none; padding: 32px 0; display: flex; flex-direction: column; gap: 12px; }
 .ak-banner__title-st { display: flex; flex-direction: column; gap: 4px; }
 .ak-banner__title { color: var(--on); }
@@ -126,11 +126,11 @@
 .ak-feat .ak-btn { pointer-events: auto; }
 
 /* ряд «Товары по акции»: 4 по 316, гэп 16 */
-.ak-row { display: grid; grid-template-columns: repeat(4, 316px); gap: 16px; }
-.ak-card { display: flex; flex-direction: column; gap: 16px; height: 484px; padding: 8px 8px 16px; border-radius: 8px; background: rgba(247,251,249,.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+.ak-row { display: grid; grid-template-columns: repeat(4, 320px); gap: 16px; }
+.ak-card { display: flex; flex-direction: column; gap: 16px; height: 456px; padding: 8px 8px 16px; border-radius: 8px; background: rgba(247,251,249,.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   box-shadow: 0 2px 8px rgba(0,55,60,.06), 0 16px 40px -4px rgba(0,55,60,.12); }
 .ak-card[data-node-id="2933:5532"] { border-radius: 12px; }
-.ak-card__photo { width: 300px; height: 240px; flex: none; border-radius: 4px; overflow: hidden; background: var(--muted); }
+.ak-card__photo { width: 304px; height: 240px; flex: none; border-radius: 4px; overflow: hidden; background: var(--muted); }
 .ak-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ak-card__photo img.is-fit { object-fit: contain; }
 .ak-card__photo img.is-mul { mix-blend-mode: multiply; }
@@ -142,8 +142,9 @@
 .ak-card__offer { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding-top: 16px; }
 .ak-price { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .ak-price b { font-weight: 500; color: var(--t1); white-space: nowrap; }
-.ak-card .ak-old { flex-direction: row; align-items: center; padding: 0; }
-.ak-card .ak-old s { color: var(--t2); }
+/* цена товара (правка 10.12): зачёркнутая старая сверху, ниже цена и плашка выгоды через 8 */
+.ak-price__old { color: var(--t2); white-space: nowrap; }
+.ak-price__row { display: flex; align-items: center; gap: 8px; }
 .ak-card .ak-btn { width: 100%; }
 
 /* «В корзину»: отклик в прототипе, настоящей корзины нет */
@@ -155,7 +156,7 @@
 .ak-tocart.is-added .ak-tocart__l { opacity: 0; }
 
 /* карточка-заявка 2931:6606 */
-.ak-req { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; height: 484px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
+.ak-req { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-start; gap: 24px; height: 456px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
 .ak-req__glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
 .ak-req__glow--soft { left: -690px; top: 337px; width: 1700px; height: 420px; background: #5ddf74; opacity: .645; filter: blur(132px); }
 .ak-req__glow--lime { left: -76px; top: 396px; width: 720px; height: 220px; background: #b2fd92; opacity: .52; filter: blur(88px); }
@@ -189,4 +190,5 @@
 .ak-groups.is-anim > * { animation: ak-in .4s cubic-bezier(.2,0,0,1) both; }
 @media (prefers-reduced-motion: reduce) { .ak-groups.is-anim > * { animation: none; } .ak-menu { transition: none; } }
 
-/* форма заявки: секция .consult главной как есть (248, отступ 64 внутри неё) */
+/* форма заявки: секция .consult главной как есть (248, отступ 64 внутри неё); стекло card / glass 2931:6375 здесь r16 (в proto.css 12) */
+.ak .consult .ct3-glass { border-radius: 16px; }

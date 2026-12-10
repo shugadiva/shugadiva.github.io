@@ -1,4 +1,4 @@
-/* B / Страница акции (Figma 2901:4592): стили только этой страницы. Шапка, форма заявки и подвал берут home.css и proto.css главной */
+/* Акции / Страница акции / 1440 (Figma 2901:4592): стили только этой страницы. Шапка, форма заявки и подвал берут home.css и proto.css главной */
 .ap { --dark: #00373c; --page: #f7fbf9; --muted: #e8ecea; --t1: #00373c; --t2: #436b6e; --t3: #648586; --on: #f7fbf9; --on2: #adc0c0; --accent: #27de2e;
   --glass: rgba(247,251,249,.5); --island: rgba(225,231,227,.3); --border: rgba(0,55,60,.15); --grad: linear-gradient(180deg, #e8ecea 35.94%, #f7fbf9 100%);
   --fh: 'Mazzard:H Medium', sans-serif; --fm: 'Mazzard:M Medium', sans-serif; --fr: 'Mazzard:M Regular', sans-serif; }
@@ -74,9 +74,10 @@
 .ap-sec-title span { color: var(--t3); }
 .ap-sec-title--how { width: 392px; }
 
-/* card / Promo vertical 2901:4784: 320×484, паддинги 8 8 16 8, r12, стекло 50%; фото 304×240 r4; текст 0 16, цена и кнопка прижаты к низу */
+/* card / Promo vertical 2901:4784: 320×456, паддинги 8 8 16 8, r12, surface/glass и эффект Glass/card-raised (размытие 20 и две тени); фото 304×240 r4; текст 0 16, цена и кнопка прижаты к низу */
 .ap-cards { display: flex; gap: 16px; align-items: stretch; }
-.ap-card { width: 320px; height: 484px; flex: none; display: flex; flex-direction: column; gap: 16px; padding: 8px 8px 16px; border-radius: 12px; background: var(--glass); }
+.ap-card { width: 320px; height: 456px; flex: none; display: flex; flex-direction: column; gap: 16px; padding: 8px 8px 16px; border-radius: 12px; background: var(--glass);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 2px 8px rgba(0,55,60,.06), 0 16px 40px -4px rgba(0,55,60,.12); }
 .ap-card__photo { height: 240px; flex: none; border-radius: 4px; overflow: hidden; background: var(--muted); }
 .ap-card__photo img { display: block; width: 100%; height: 100%; }
 .ap-card__text { flex: 1; padding: 0 16px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -86,12 +87,13 @@
 .ap-card__offer { padding-top: 16px; display: flex; flex-direction: column; gap: 16px; }
 .ap-card__price { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .ap-card__price b { font-weight: 500; color: var(--t1); white-space: nowrap; }
-.ap-card__old { display: flex; align-items: center; gap: 8px; }
+/* block / Price: зачёркнутая старая цена сверху, под ней row / Price: цена и бейдж −N% через 8 */
+.ap-card__now { display: flex; align-items: center; gap: 8px; }
 
-/* card / Conditions 2901:4642: на всю ширину, muted r12, паддинг 24, гэп 24; четыре колонки 308 через 16 */
+/* card / Conditions 2901:4642: на всю ширину, muted r12, паддинг 24, гэп 24; три колонки 416 через 16 */
 .ap-cond { padding: 24px; border-radius: 12px; background: var(--muted); display: flex; flex-direction: column; gap: 24px; color: var(--t1); }
 .ap-cond__dl { display: flex; gap: 16px; align-items: flex-start; }
-.ap-cond__row { width: 308px; flex: none; display: flex; flex-direction: column; gap: 4px; }
+.ap-cond__row { width: 416px; flex: none; display: flex; flex-direction: column; gap: 4px; }
 .ap-cond__row dt { color: var(--t2); }
 .ap-cond__note { color: var(--t2); }
 
