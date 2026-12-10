@@ -149,4 +149,4 @@
 .kt-step__in { padding-top: 25px; }
 
 /* 10.12 сверка: у подвала в кадре верхние углы 40 */
-.kt [data-name="section / Footer"] { border-radius: 40px 40px 0 0; overflow: hidden; }
+.kt [data-name="section / Footer"] { clip-path: inset(0 round 40px 40px 0 0); }
