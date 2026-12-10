@@ -63,7 +63,7 @@
     $('.nw-more__label').textContent = inMore ? state.cat : 'Ещё';
     $$('.nw-chips .nw-menu__item').forEach(function (m) { m.setAttribute('aria-checked', m.getAttribute('data-cat') === state.cat); });
     $$('.nw-year .nw-menu__item').forEach(function (m) { m.setAttribute('aria-checked', m.getAttribute('data-year') === state.year); });
-    $('.nw-year__label').textContent = 'Год: ' + (state.year || 'все');
+    $('.nw-year__label').textContent = state.year ? state.year + '\u00a0год' : 'Все\u00a0время';
     $$('.nw-pop').forEach(function (p) { p.classList.toggle('is-on', !!state.q && low(p.getAttribute('data-q')) === low(state.q)); });
     window.dispatchEvent(new Event('resize')); // proto.js пересчитывает высоту страницы
   }
