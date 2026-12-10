@@ -31,7 +31,10 @@
     '.pnav--collapsed{left:8px;bottom:8px;padding:2px;border-radius:50%}' +
     '.pnav--collapsed .pnav__label,.pnav--collapsed .pnav__list{display:none}' +
     '.pnav--collapsed .pnav__toggle{border-radius:50%}' +
-    '.pnav--collapsed .pnav__toggle svg{transform:rotate(180deg)}';
+    '.pnav--collapsed .pnav__toggle svg{transform:rotate(180deg)}' +
+    /* у низа страницы панель уезжает вправо: слева нижняя строка подвала (копирайт, политика), справа она пустая */
+    '.pnav--right{left:auto;right:16px}' +
+    '.pnav--collapsed.pnav--right{right:8px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var nav = document.createElement('nav');
@@ -55,6 +58,16 @@
   btn.addEventListener('click', function () { set(!nav.classList.contains('pnav--collapsed')); });
 
   document.body.appendChild(nav);
+  function dodge() {
+    var f = document.querySelector('footer[data-name="Footer"]') || document.querySelector('[data-name="section / Footer"]');
+    if (!f) return;
+    var r = f.getBoundingClientRect();
+    nav.classList.toggle('pnav--right', r.bottom - 120 < window.innerHeight);
+  }
+  window.addEventListener('scroll', dodge, { passive: true });
+  window.addEventListener('resize', dodge);
+  setInterval(dodge, 400);
+  dodge();
   var cur = nav.querySelector('[aria-current="page"]');
   if (cur && cur.scrollIntoView) { var l = nav.querySelector('.pnav__list'); l.scrollLeft = cur.offsetLeft - l.offsetLeft - 40; }
 })();

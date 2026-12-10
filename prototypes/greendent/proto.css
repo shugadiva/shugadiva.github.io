@@ -983,3 +983,6 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
   transition-timing-function: cubic-bezier(.2, 0, 0, 1) !important; transition-delay: var(--mo-delay, 0ms) !important; }
 .page .mo-hide.mo-in.mo-soft { transition-duration: 600ms !important; transition-timing-function: cubic-bezier(.25, 1, .5, 1) !important; }
 .page .mo-hide.mo-fade.mo-in { transition-property: opacity !important; }
+
+/* 10.12 сверка: в макете nav 307 (x 727..1034); браузер рисует пункты уже, поиск (flex 1) съедал разницу и сдвигал меню на 2-3 px */
+.gh--e .gh__nav { min-width: 307px; justify-content: space-between; }
