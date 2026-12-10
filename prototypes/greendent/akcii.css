@@ -155,16 +155,13 @@
 .ak-tocart.is-added .ak-tocart__ok { opacity: 1; }
 .ak-tocart.is-added .ak-tocart__l { opacity: 0; }
 
-/* карточка-заявка 2931:6606 */
-.ak-req { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-start; gap: 24px; height: 456px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
+/* карточка-заявка 2971:6646 (выбор Дианы 10.12): тёмная, одно мягкое свечение снизу, заголовок сверху, описание и кнопка у низа через 24 */
+.ak-req { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; height: 456px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
 .ak-req__glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
 .ak-req__glow--soft { left: -690px; top: 337px; width: 1700px; height: 420px; background: #5ddf74; opacity: .645; filter: blur(132px); }
-.ak-req__glow--lime { left: -76px; top: 396px; width: 720px; height: 220px; background: #b2fd92; opacity: .52; filter: blur(88px); }
-.ak-req__glow--logo { left: 104px; top: 374px; width: 360px; height: 220px; background: #5ddf74; opacity: .29; filter: blur(88px); }
-.ak-req__text { display: flex; flex-direction: column; gap: 12px; }
 .ak-req__title { color: var(--on); }
+.ak-req__action { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .ak-req__desc { color: var(--on2); }
-.ak-req .ak-btn { align-self: flex-start; }
 
 /* кнопки Button: светлая с зелёным кругом, тёмная; наведение 0.9, нажатие 0.8 */
 .ak-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 48px; border-radius: 1000px; white-space: nowrap; cursor: pointer; transition: opacity .15s ease-out, background-color .2s ease-out, color .2s ease-out; }
