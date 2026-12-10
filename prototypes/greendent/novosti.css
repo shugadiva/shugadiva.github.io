@@ -115,6 +115,10 @@
 .nw-card--rel .nw-card__photo { aspect-ratio: 312 / 195; }
 .nw-card--rel .nw-card__title { -webkit-line-clamp: 3; }
 .nw-card--rel .nw-card__body { justify-content: space-between; }
+.nw-card--rel { height: 351px; }
+.nw-card--rel .nw-card__body { gap: 12px; }
+/* тень карточек «Читайте также» уходит на светлый верх секции консультации: панель статьи выше неё (proto.js ставит секциям z по порядку) */
+.page > .nw-panel--art { z-index: 5 !important; }
 
 .nw-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 0; color: var(--t1); text-align: center; }
 .nw-empty[hidden] { display: none; }
