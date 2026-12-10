@@ -121,3 +121,6 @@
 .pj-prod2 { flex: 1 1 0; min-width: 0; }
 .pj-gal, .pj-sims { grid-template-columns: repeat(3, 1fr); }
 .pj-tile { width: auto; }
+
+/* 10.12 сверка: метка над H1 в макете Medium 500 */
+.ak-tag[data-node-id="2815:20074"] { font-family: 'Mazzard:M Medium', sans-serif; font-weight: 500; }
