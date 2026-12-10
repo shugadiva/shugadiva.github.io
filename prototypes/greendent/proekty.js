@@ -200,6 +200,7 @@
   document.querySelector('.pr-map__cities').innerHTML = CITY_PTS.map(function (p) {
     var dot = p[3] === 36 ? 12 : 9, off = (p[3] - dot) / 2, main = p[4] === 'main';
     return '<a href="#projects" class="pr-city' + (main ? ' pr-city--main' : '') + '" data-map-city="' + p[0] + '" aria-label="Проекты: ' + p[0] + '" style="left:0;top:0">' +
+      (main ? '<span class="pr-city__pulse" style="left:' + (p[1] - 14) + 'px;top:' + (p[2] - 14) + 'px"></span>' : '') +
       '<span class="pr-city__halo" style="left:' + p[1] + 'px;top:' + p[2] + 'px;width:' + p[3] + 'px;height:' + p[3] + 'px"></span>' +
       '<span class="pr-city__dot" style="left:' + (p[1] + off) + 'px;top:' + (p[2] + off) + 'px;width:' + dot + 'px;height:' + dot + 'px"></span>' +
       '<span class="' + (main ? 'pr-city__pill' : 'pr-city__label') + ' l-s" style="left:' + p[5] + 'px;top:' + p[6] + 'px">' + p[0] + '</span></a>';
