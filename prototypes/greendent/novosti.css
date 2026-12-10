@@ -44,7 +44,7 @@
 /* ===== список 2815:17718 ===== */
 .page > .nw-panel--list { margin-top: 100px; padding-bottom: 0; overflow: hidden; }
 .nw-glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-.nw-glow--green { left: 220px; top: 144px; width: 1000px; height: 220px; background: #5ddf74; opacity: .5; filter: blur(100px); }
+.nw-glow--green { left: 220px; top: 144px; width: 1000px; height: 220px; background: #5ddf74; opacity: .25; filter: blur(100px); }
 .nw-glow--lime { left: 400px; top: 224px; width: 640px; height: 160px; background: #dffdb5; opacity: .3; filter: blur(100px); }
 .nw-phead { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .nw-phead h1 { color: var(--t1); }
@@ -96,7 +96,7 @@
 
 /* сетка карточек 2828:7253: 3 колонки, гэп 16, карточки ряда одной высоты */
 .nw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-.nw-card { display: flex; flex-direction: column; gap: 12px; padding: 4px; border-radius: 12px; background: var(--glass); box-shadow: 0 2px 8px rgba(0,55,60,.06), 0 16px 40px -4px rgba(0,55,60,.12); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--t1); min-width: 0; }
+.nw-card { display: flex; flex-direction: column; gap: 12px; padding: 6px; border-radius: 12px; background: var(--glass); box-shadow: 0 2px 8px rgba(0,55,60,.06), 0 16px 40px -4px rgba(0,55,60,.12); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--t1); min-width: 0; }
 .nw-card__photo { display: block; width: 100%; aspect-ratio: 424 / 265; object-fit: cover; border-radius: 8px; background: var(--muted); }
 .nw-card__body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 8px 12px 12px; }
 .nw-card__text { display: flex; flex-direction: column; gap: 8px; }
