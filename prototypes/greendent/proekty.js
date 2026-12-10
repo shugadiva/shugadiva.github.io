@@ -1,0 +1,190 @@
+// Проекты / Список / 1440 (Figma 2815:19191): фильтры (город, тип объекта, год, число установок), сортировка, пагинация по 9 номерами без «Показать ещё».
+// Данные PR_ITEMS в proekty-data.js. Карточка ведёт на proekt.html. Приём тот же, что в akcii.js: состояние в объекте, рендер сетки целиком, перерасчёт высоты через resize.
+(function () {
+  var items = PR_ITEMS, PER = 9, A = 'assets/proekty/';
+  var TYPES = ['Клиники', 'Диагностика', 'Медцентры'];
+  var YEARS = [['2026', 'y', 2026], ['2025', 'y', 2025], ['2024', 'y', 2024], ['2023 и раньше', 'old', 2023]];
+  var INST = [['1-2', 1, 2], ['3-5', 3, 5], ['6 и больше', 6, 99]];
+  var state = { city: null, type: null, year: null, inst: null, sort: 'new', page: 1 };
+  items.forEach(function (it, i) { it.k = i; });
+
+  var nb = function (s) { return String(s).replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 ').replace(/(\d) (?=[а-я])/g, '$1 '); };
+  var esc = function (s) { return nb(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var plural = function (n, one, few, many) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+
+  // проверка одного фильтра; skip = какой фильтр не учитывать (для счётчиков в его же чипах)
+  var tests = {
+    city: function (it, v) { return it.c === v; },
+    type: function (it, v) { return it.type === v; },
+    year: function (it, v) { return v === 2023 ? it.y <= 2023 : it.y === v; },
+    inst: function (it, v) { var r = INST[v]; return it.n >= r[1] && it.n <= r[2]; }
+  };
+  function match(it, skip) {
+    for (var f in tests) if (f !== skip && state[f] !== null && !tests[f](it, state[f])) return false;
+    return true;
+  }
+  function list() {
+    var l = items.filter(function (it) { return match(it); });
+    var by = { new: function (a, b) { return a.k - b.k; }, old: function (a, b) { return a.y - b.y || b.k - a.k; }, inst: function (a, b) { return b.n - a.n || a.k - b.k; } }[state.sort];
+    return l.sort(by);
+  }
+  function count(f, v) { var o = state[f]; state[f] = v; var n = items.filter(function (it) { return match(it); }).length; state[f] = o; return n; }
+
+  function card(it) {
+    var desc = it.c + ', ' + it.y + ', ' + it.n + ' ' + plural(it.n, 'установка', 'установки', 'установок');
+    var photo = it.img
+      ? '<div class="pr-card__photo"><img src="' + A + 'p-' + it.img + '.webp?v=1" alt="" width="312" height="224" loading="lazy"></div>'
+      : '<div class="pr-card__photo pr-card__photo--empty" data-name="photo / placeholder"><img src="' + A + 'icon-clinic.svg" alt="" width="48" height="48"></div>';
+    return '<a class="pr-card" href="proekt.html" data-name="Clinic card"' + (it.id ? ' data-node-id="' + it.id + '"' : '') + '>' + photo +
+      '<div class="pr-card__body"><h3 class="pr-card__title h-s">' + esc(it.t) + '</h3><p class="pr-card__desc t-s">' + esc(desc) + '</p></div></a>';
+  }
+
+  var grid = document.querySelector('.pr-grid'), pages = document.querySelector('.pr-pages'), pag = document.querySelector('.pr-pag');
+  var counter = document.querySelector('.pr-counter'), reset = document.querySelector('.pr-reset');
+
+  // номера страниц: края всегда видны, вокруг текущей по одной, разрывы «…» (в кадре 1 2 3 … N)
+  function pageNums(cur, total) {
+    if (total <= 7) return Array.from({ length: total }, function (_, i) { return i + 1; });
+    var s = Math.max(2, cur - 1), e = Math.min(total - 1, cur + 1);
+    if (cur <= 2) e = 3; if (cur >= total - 1) s = total - 2;
+    var out = [1]; if (s > 2) out.push('…');
+    for (var i = s; i <= e; i++) out.push(i);
+    if (e < total - 1) out.push('…'); out.push(total);
+    return out;
+  }
+
+  function render(anim) {
+    var l = list(), total = Math.max(1, Math.ceil(l.length / PER));
+    state.page = Math.min(state.page, total);
+    var part = l.slice((state.page - 1) * PER, state.page * PER);
+    grid.innerHTML = l.length ? part.map(card).join('') :
+      '<div class="pr-empty"><p class="t-m">По&nbsp;этим фильтрам проектов нет</p><button type="button" class="pr-chip l-s pr-empty-reset">Сбросить фильтры</button></div>';
+    if (anim) { grid.classList.remove('is-anim'); void grid.offsetWidth; grid.classList.add('is-anim'); }
+    counter.textContent = nb('Найдено ' + l.length + ' ' + plural(l.length, 'проект', 'проекта', 'проектов'));
+    pag.hidden = total < 2;
+    pages.innerHTML = pageNums(state.page, total).map(function (p) {
+      if (p === '…') return '<span class="pr-page pr-page--gap l-s" aria-hidden="true">…</span>';
+      var on = p === state.page;
+      return '<button type="button" class="pr-page l-s' + (on ? ' is-on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' data-page="' + p + '" aria-label="Страница ' + p + '">' + p + '</button>';
+    }).join('');
+    chipsSync();
+    relayout();
+  }
+  function relayout() { window.dispatchEvent(new Event('resize')); }
+  function toList() {
+    var t = document.querySelector('.pr-catalog'), y = (window.pageYOf ? window.pageYOf(t) : t.getBoundingClientRect().top + scrollY) - 120;
+    if (window.lenis) window.lenis.scrollTo(y, { duration: .8 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  // чипы: «Все»/«Любой»/«Любое» = null; счётчики пересчитываются с учётом остальных фильтров
+  var rows = {};
+  [].slice.call(document.querySelectorAll('.pr-chips')).forEach(function (r) { rows[r.dataset.f] = r; });
+  function chip(f, v, label, n) {
+    return '<button type="button" class="pr-chip l-s" data-f="' + f + '" data-v="' + (v === null ? '' : v) + '" aria-pressed="false">' + label + (n === undefined ? '' : '<span class="pr-chip__n">' + n + '</span>') + '</button>';
+  }
+  function chipsBuild() {
+    rows.type.innerHTML = chip('type', null, 'Все', 0) + TYPES.map(function (t) { return chip('type', t, t, 0); }).join('');
+    rows.year.innerHTML = chip('year', null, 'Любой') + YEARS.map(function (y) { return chip('year', y[2], y[0]); }).join('');
+    rows.inst.innerHTML = chip('inst', null, 'Любое') + INST.map(function (r, i) { return chip('inst', i, r[0]); }).join('');
+  }
+  function val(b) { var v = b.dataset.v; if (v === '') return null; return b.dataset.f === 'type' ? v : +v; }
+  function chipsSync() {
+    [].slice.call(document.querySelectorAll('.pr-chip[data-f]')).forEach(function (b) {
+      var f = b.dataset.f, v = val(b), on = state[f] === v;
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+      var n = b.querySelector('.pr-chip__n'), c = count(f, v);
+      if (n) n.textContent = c;
+      b.disabled = !on && c === 0;
+    });
+    [].slice.call(document.querySelectorAll('[data-type-tile]')).forEach(function (b) {
+      var v = b.dataset.typeTile || null; b.setAttribute('aria-pressed', state.type === v);
+    });
+    citySync();
+    reset.disabled = state.city === null && state.type === null && state.year === null && state.inst === null;
+  }
+  function set(f, v) { state[f] = v; state.page = 1; render(true); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.pr-chip[data-f]'); if (b && !b.disabled) set(b.dataset.f, val(b));
+    if (e.target.closest('.pr-empty-reset')) resetAll();
+    var t = e.target.closest('[data-type-tile]'); if (t) { set('type', t.dataset.typeTile || null); toList(); }
+    var c = e.target.closest('[data-map-city]'); if (c) { e.preventDefault(); closeAll(); set('city', c.dataset.mapCity); toList(); }
+  });
+  function resetAll() { state.city = state.type = state.year = state.inst = null; state.page = 1; render(true); }
+  reset.addEventListener('click', resetAll);
+
+  // выпадашки: город и сортировка (как «Ещё» и сортировка в акциях)
+  function closeAll(except) {
+    [].slice.call(document.querySelectorAll('.pr-dd.is-open')).forEach(function (d) {
+      if (d === except) return; d.classList.remove('is-open'); d.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
+    });
+  }
+  [].slice.call(document.querySelectorAll('.pr-dd')).forEach(function (d) {
+    var t = d.querySelector('[aria-expanded]');
+    t.addEventListener('click', function (e) {
+      e.stopPropagation(); var open = !d.classList.contains('is-open'); closeAll(d);
+      d.classList.toggle('is-open', open); t.setAttribute('aria-expanded', open);
+      if (open) { var f = d.querySelector('.pr-menu__item.is-on') || d.querySelector('.pr-menu__item'); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
+    });
+    d.addEventListener('keydown', function (e) {
+      var its = [].slice.call(d.querySelectorAll('.pr-menu__item')), i = its.indexOf(document.activeElement);
+      if (e.key === 'Escape') { closeAll(); t.focus(); }
+      else if (e.key === 'ArrowDown' && i >= 0) { e.preventDefault(); its[(i + 1) % its.length].focus(); }
+      else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); its[(i - 1 + its.length) % its.length].focus(); }
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.pr-dd')) closeAll(); });
+
+  // город: меню со всеми городами и числом проектов, по убыванию
+  var cityMenu = document.querySelector('.pr-city-menu'), cityBtn = document.querySelector('.pr-dd--city .pr-select'), cityVal = document.getElementById('pr-city-v');
+  var CITY_LIST = (function () { var m = {}; items.forEach(function (it) { m[it.c] = (m[it.c] || 0) + 1; }); return Object.keys(m).sort(function (a, b) { return m[b] - m[a] || a.localeCompare(b, 'ru'); }); })();
+  function citySync() {
+    cityVal.textContent = state.city || 'Все города';
+    cityBtn.classList.toggle('is-set', state.city !== null);
+    cityMenu.innerHTML = '<button type="button" class="pr-menu__item l-s' + (state.city === null ? ' is-on' : '') + '" role="menuitemradio" aria-checked="' + (state.city === null) + '" data-city="">Все города<span class="pr-chip__n">' + count('city', null) + '</span></button>' +
+      CITY_LIST.map(function (c) {
+        var n = count('city', c), on = state.city === c; if (!n && !on) return '';
+        return '<button type="button" class="pr-menu__item l-s' + (on ? ' is-on' : '') + '" role="menuitemradio" aria-checked="' + on + '" data-city="' + c + '">' + c + '<span class="pr-chip__n">' + n + '</span></button>';
+      }).join('');
+  }
+  cityMenu.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-city]'); if (!b) return;
+    closeAll(); cityBtn.focus({ preventScroll: true }); set('city', b.dataset.city || null);
+  });
+
+  var sortBtn = document.querySelector('.pr-sort');
+  document.querySelector('.pr-sort-menu').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sort]'); if (!b) return;
+    state.sort = b.dataset.sort; state.page = 1;
+    [].slice.call(this.children).forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', on); });
+    sortBtn.querySelector('.pr-sort__label').textContent = b.textContent;
+    closeAll(); sortBtn.focus({ preventScroll: true }); render(true);
+  });
+
+  pages.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-page]'); if (!b || +b.dataset.page === state.page) return;
+    state.page = +b.dataset.page; render(true); toList();
+  });
+
+  // карта: города из карточек проектов (как в кадре 2815:21312), клик ставит фильтр города
+  var CITY_PTS = [
+    ['Москва', 252, 142, 36, 'main', 286, 126],
+    ['Казань', 336, 235, 22, 'R', 360, 238], ['Уфа', 378, 295, 22, 'R', 401, 298], ['Воронеж', 211, 207, 22, 'L', 153, 210],
+    ['Анапа', 99, 264, 22, 'L', 58, 267], ['Заречный', 274, 239, 22, 'L', 210, 242], ['п. Элитный', 629, 413, 22, 'L', 559, 416]
+  ];
+  document.querySelector('.pr-map__cities').innerHTML = CITY_PTS.map(function (p) {
+    var dot = p[3] === 36 ? 12 : 9, off = (p[3] - dot) / 2, main = p[4] === 'main';
+    return '<a href="#projects" class="pr-city' + (main ? ' pr-city--main' : '') + '" data-map-city="' + p[0] + '" aria-label="Проекты: ' + p[0] + '" style="left:0;top:0">' +
+      '<span class="pr-city__halo" style="left:' + p[1] + 'px;top:' + p[2] + 'px;width:' + p[3] + 'px;height:' + p[3] + 'px"></span>' +
+      '<span class="pr-city__dot" style="left:' + (p[1] + off) + 'px;top:' + (p[2] + off) + 'px;width:' + dot + 'px;height:' + dot + 'px"></span>' +
+      '<span class="' + (main ? 'pr-city__pill' : 'pr-city__label') + ' l-s" style="left:' + p[5] + 'px;top:' + p[6] + 'px">' + p[0] + '</span></a>';
+  }).join('');
+
+  // шапка: на главной тёмнеет после героя, здесь после тёмной полосы 200
+  var nav = document.querySelector('.nav-layer .gh');
+  function navSolid() { if (nav) nav.classList.toggle('is-solid', scrollY > 92); }
+  addEventListener('scroll', navSolid, { passive: true }); addEventListener('resize', navSolid); navSolid();
+  if (window.lenis) window.lenis.on('scroll', navSolid);
+
+  chipsBuild(); render(false);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+})();
