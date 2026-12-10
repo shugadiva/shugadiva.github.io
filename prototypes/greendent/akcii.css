@@ -1,4 +1,4 @@
-/* Акции / 1440 (Figma 2762:15073): стили только этой страницы. Шапка, форма заявки и подвал берут home.css и proto.css главной */
+/* Акции / Список / 1440, вариант E (Figma 2931:6040): стили только этой страницы. Шапка, форма заявки и подвал берут home.css и proto.css главной */
 .ak { --dark: #00373c; --page: #f7fbf9; --muted: #e8ecea; --t1: #00373c; --t2: #436b6e; --on: #f7fbf9; --on2: #adc0c0; --accent: #27de2e;
   --glass: rgba(247,251,249,.5); --grad: linear-gradient(180deg, #e8ecea 35.94%, #f7fbf9 100%);
   --fh: 'Mazzard:H Medium', sans-serif; --fm: 'Mazzard:M Medium', sans-serif; --fr: 'Mazzard:M Regular', sans-serif; }
@@ -16,6 +16,7 @@
 .ak .h-xs { font: 500 16px/20px var(--fh); letter-spacing: -.8px; }
 .ak .h-m { font: 500 28px/32px var(--fh); letter-spacing: -1.4px; }
 .ak .h-l { font: 500 36px/40px var(--fh); letter-spacing: -1.8px; }
+.ak .h-s { font: 500 20px/24px var(--fh); letter-spacing: -1px; }
 .ak .d-1 { font: 500 60px/60px var(--fh); letter-spacing: -3px; }
 
 /* верх: тёмная полоса 200 под шапкой, панель страницы r40 с y 100 */
@@ -26,28 +27,27 @@
 .ak-crumbs { display: flex; gap: 8px; color: var(--t2); }
 .ak-crumbs a:hover { color: var(--t1); }
 .ak-crumbs [aria-current] { color: var(--t1); }
-.ak-head { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: 24px; text-align: center; }
+.ak-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 24px; text-align: left; }
 .ak-head__h1 { width: 1100px; color: var(--t1); }
 .ak-head__h1 span { color: #648586; }
 .ak-head__sub { color: var(--t2); }
 
-/* список акций: панель градиентом r40 */
-.ak-list { position: relative; background: var(--grad); border-radius: 40px 40px 0 0; padding: 32px 56px 40px; display: flex; flex-direction: column; gap: 40px; }
-.ak-list__inner { background: var(--grad); border-radius: 40px 40px 0 0; padding: 32px 0 40px; display: flex; flex-direction: column; gap: 40px; }
+/* список акций E (Figma 2931:6050): без подложки, отступ 32 сверху, 40 снизу, гэп 40 */
+.ak-list { position: relative; background: var(--page); padding: 32px 56px 40px; display: flex; flex-direction: column; gap: 40px; }
+.ak-list__inner { padding: 32px 0 40px; display: flex; flex-direction: column; gap: 40px; }
 
+/* свечения: LAYER_BLUR 300 → blur(132px), 200 → blur(88px), коэффициент 0,44 подобран замером против кадра 2931:6040 (при 0,5 было тусклее на 4–9 по каналу); у главного баннера и заявки непрозрачность ×1,04 к макету, тоже по замеру */
 /* главная акция 2762:15113 */
 .ak-feat { position: relative; isolation: isolate; display: flex; gap: 8px; height: 400px; padding: 8px; border-radius: 12px; background: var(--dark); overflow: hidden; }
 .ak-feat__glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-.ak-feat__glow--soft { left: -300px; top: 360px; width: 900px; height: 300px; background: #5ddf74; opacity: .5; filter: blur(150px); }
-.ak-feat__glow--lime { left: -60px; top: 400px; width: 460px; height: 160px; background: #b2fd92; opacity: .45; filter: blur(100px); }
-.ak-feat__text { width: 416px; flex: none; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; }
+.ak-feat__glow--soft { left: -300px; top: 360px; width: 900px; height: 300px; background: #5ddf74; opacity: .52; filter: blur(132px); }
+.ak-feat__glow--lime { left: -60px; top: 400px; width: 460px; height: 160px; background: #b2fd92; opacity: .47; filter: blur(88px); }
+.ak-feat__text { width: 416px; flex: none; padding: 32px; display: flex; flex-direction: column; gap: 40px; }
+.ak-feat__offer { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .ak-feat__head { display: flex; flex-direction: column; gap: 16px; }
+.ak-feat__head > p { margin-top: -8px; }
 .ak .ak-feat__title { color: var(--on); width: 352px; font-size: 28px; line-height: 32px; letter-spacing: -1.4px; }
 .ak-feat__desc { color: var(--on2); }
-.ak-feat__offer { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-.ak-feat__price { display: flex; align-items: center; gap: 12px; }
-.ak .ak-feat__price b { font-weight: 500; color: var(--on); font-size: 28px; line-height: 32px; letter-spacing: -1.4px; }
-.ak-feat__price s { color: var(--on2); text-decoration: line-through; }
 .ak-kit { position: relative; display: flex; gap: 8px; height: 384px; }
 .ak-kit__item { width: 168px; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 8px; background: var(--muted); overflow: hidden; }
 .ak-kit__item--main { width: 360px; }
@@ -69,15 +69,14 @@
 .ak-kit__plus::after { transform: rotate(90deg); }
 .ak-kit__plus:nth-of-type(1) { left: 352px; } .ak-kit__plus:nth-of-type(2) { left: 528px; } .ak-kit__plus:nth-of-type(3) { left: 704px; }
 .ak-tags { display: flex; gap: 8px; }
-.ak-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); color: var(--t1); white-space: nowrap; }
-.ak-tag--dark { box-shadow: inset 0 0 0 1px rgba(247,251,249,.15); color: var(--on); }
+.ak-tag { display: inline-flex; align-items: center; box-sizing: border-box; height: 24px; padding: 0 8px; border: 1px solid rgba(0,55,60,.15); border-radius: 4px; color: var(--t1); white-space: nowrap; }
+.ak-tag--dark { border-color: rgba(247,251,249,.15); color: var(--on); }
 
-/* фильтры 2762:15547: чипы, «Ещё», сортировка */
-.ak-filters { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+/* фильтры 2931:6112: чипы r8 на muted, «Ещё 1», сортировка */
+.ak-filters { position: relative; z-index: 5; display: flex; align-items: center; gap: 16px; }
 .ak-chips { display: flex; gap: 8px; }
-.ak-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 12px 16px; border-radius: 1000px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  color: var(--t1); white-space: nowrap; transition: background-color .15s ease-out; }
-.ak-chip:hover { background: rgba(247,251,249,.85); }
+.ak-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 12px 16px; border-radius: 8px; background: var(--muted); color: var(--t1); white-space: nowrap; transition: background-color .15s ease-out, color .15s ease-out; }
+.ak-chip:hover { background: #dde3e0; }
 .ak-chip__n { font: 400 14px/16px var(--fr); color: var(--t2); }
 .ak-chip.is-on { background: var(--dark); color: var(--on); }
 .ak-chip.is-on .ak-chip__n { color: var(--on2); }
@@ -88,99 +87,106 @@
 .ak-dd { position: relative; }
 .ak-menu { position: absolute; top: 48px; left: 0; min-width: 100%; padding: 8px; border-radius: 20px; background: var(--page); box-shadow: 0 12px 32px rgba(0,55,60,.12), 0 0 0 1px rgba(0,55,60,.06);
   display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .15s ease-out, transform .15s ease-out; }
-.ak-menu--right { left: auto; right: 0; }
 .ak-dd.is-open .ak-menu { opacity: 1; transform: none; pointer-events: auto; }
 .ak-menu__item { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 40px; padding: 0 16px; border-radius: 1000px; color: var(--t1); white-space: nowrap; text-align: left; }
 .ak-menu__item:hover, .ak-menu__item:focus-visible { background: var(--muted); outline: none; }
 .ak-menu__item.is-on { background: var(--dark); color: var(--on); }
 .ak-menu__item.is-on .ak-chip__n { color: var(--on2); }
 
-/* сетка 2762:15576: 4 колонки по 320, гэп 16, карточки ряда одной высоты */
-.ak-grid { display: grid; grid-template-columns: repeat(4, 320px); gap: 16px; align-items: stretch; }
-.ak-card { display: flex; flex-direction: column; gap: 16px; padding: 8px 8px 24px; border-radius: 12px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  transition: transform .3s var(--ease, ease), box-shadow .3s ease-out; }
-.ak-card:hover { box-shadow: 0 12px 32px rgba(0,55,60,.08); }
-.ak-card__photo { width: 304px; height: 240px; border-radius: 8px; overflow: hidden; background: var(--muted); flex: none; }
-.ak-card__photo img { display: block; width: 100%; height: 100%; }
-.ak-card__text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 0 16px; }
-.ak-card__title-st { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+/* старая и новая цена: зелёная плашка выгоды и зачёркнутая цена */
+.ak-benefit { display: inline-flex; padding: 4px 8px; border-radius: 4px; background: var(--accent); color: var(--t1); white-space: nowrap; }
+.ak-old { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 4px; }
+.ak-old s { color: var(--on2); white-space: nowrap; }
+
+/* группы акций 2931:6125: гэп 64 */
+.ak-groups { display: flex; flex-direction: column; gap: 64px; }
+/* block / Promo kit (правка макета 10.12, 14:44): без подложки, баннер на всю ширину 1328, под ним через 24 ряд товаров */
+.ak-group { display: flex; flex-direction: column; gap: 24px; }
+.ak-group[hidden] { display: none; }
+
+/* баннер акции banner / Kit: фото 200, текст 484, цена 278, кнопка; гэп 32 */
+.ak-banner { position: relative; isolation: isolate; display: flex; align-items: center; gap: 32px; min-height: 184px; padding: 8px 24px 8px 8px; border-radius: 8px; background: var(--dark); overflow: hidden; }
+.ak-banner__glow { position: absolute; z-index: -1; left: 560px; top: 96px; width: 460px; height: 160px; border-radius: 50%; background: #b2fd92; opacity: .45; filter: blur(88px); pointer-events: none; }
+.ak-banner__link { position: absolute; inset: 0; z-index: 0; }
+.ak-banner > :not(.ak-banner__link):not(.ak-banner__glow) { position: relative; z-index: 1; }
+.ak-banner__text, .ak-banner__photo, .ak-banner__price { pointer-events: none; }
+.ak-banner__photo { align-self: stretch; width: 200px; height: auto; min-height: 168px; flex: none; border-radius: 4px; object-fit: cover; }
+.ak-banner__text { width: 500px; flex: none; padding: 32px 0; display: flex; flex-direction: column; gap: 12px; }
+.ak-banner__title-st { display: flex; flex-direction: column; gap: 4px; }
+.ak-banner__title { color: var(--on); }
+.ak-banner__comp { color: var(--on2); }
+.ak-banner__price { width: 278px; flex: none; display: flex; flex-direction: column; gap: 4px; }
+.ak-banner__label { color: var(--on2); }
+.ak-bprice, .ak-feat__price { display: flex; align-items: flex-end; gap: 12px; }
+.ak-bprice b, .ak .ak-feat__price b { font-weight: 500; color: var(--on); white-space: nowrap; }
+.ak-banner__btn { flex: none; }
+.ak-group:hover .ak-banner__btn, .ak-feat:hover .ak-feat__offer .ak-btn { opacity: .9; }
+.ak-feat .ak-banner__link { z-index: 0; }
+.ak-feat__text, .ak-kit { position: relative; z-index: 1; pointer-events: none; }
+.ak-feat .ak-btn { pointer-events: auto; }
+
+/* ряд «Товары по акции»: 4 по 316, гэп 16 */
+.ak-row { display: grid; grid-template-columns: repeat(4, 316px); gap: 16px; }
+.ak-card { display: flex; flex-direction: column; gap: 16px; height: 484px; padding: 8px 8px 16px; border-radius: 8px; background: rgba(247,251,249,.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 2px 8px rgba(0,55,60,.06), 0 16px 40px -4px rgba(0,55,60,.12); }
+.ak-card[data-node-id="2933:5532"] { border-radius: 12px; }
+.ak-card__photo { width: 300px; height: 240px; flex: none; border-radius: 4px; overflow: hidden; background: var(--muted); }
+.ak-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ak-card__photo img.is-fit { object-fit: contain; }
+.ak-card__photo img.is-mul { mix-blend-mode: multiply; }
+.ak-card__text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 0 16px; }
+.ak-card__title-st { display: flex; flex-direction: column; gap: 8px; }
 .ak-card__title { color: var(--t1); }
 .ak-card__desc { color: var(--t2); }
-.ak-card__offer { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.ak-act { align-self: stretch; display: flex; justify-content: space-between; align-items: center; height: 40px; }
-.ak-details { flex: 1; justify-content: center; }
-.ak-qty { display: flex; align-items: center; height: 40px; border-radius: 1000px; background: var(--muted); }
-.ak-qty__btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 1000px; transition: background-color .15s ease-out, opacity .15s ease-out; }
-.ak-qty__btn:hover:not(:disabled) { background: rgba(0,55,60,.06); }
-.ak-qty__btn:disabled { opacity: .4; cursor: default; }
-.ak-qty__n { width: 24px; text-align: center; color: var(--t1); font-variant-numeric: tabular-nums; }
-.ak-cart { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 1000px; background: var(--accent); transition: filter .15s ease-out, transform .15s ease-out; }
-.ak-cart:hover { filter: brightness(.95); }
-.ak-cart:active { transform: scale(.96); }
-.ak-cart__ok { position: absolute; opacity: 0; transform: scale(.6); transition: opacity .2s ease-out, transform .2s ease-out; }
-.ak-cart__i { transition: opacity .2s ease-out, transform .2s ease-out; }
-.ak-cart.is-added .ak-cart__ok { opacity: 1; transform: none; }
-.ak-cart.is-added .ak-cart__i { opacity: 0; transform: scale(.6); }
-.ak-qty__btn:focus-visible, .ak-cart:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ak-price { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 4px; }
+.ak-card__title, .ak-card__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ak-card__offer { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding-top: 16px; }
+.ak-price { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .ak-price b { font-weight: 500; color: var(--t1); white-space: nowrap; }
-.ak-price s { color: var(--t2); white-space: nowrap; }
-.ak-benefit { display: inline-flex; padding: 4px 8px; border-radius: 4px; background: var(--accent); color: var(--t1); white-space: nowrap; }
-.ak-dl { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 6px 12px 6px 10px; border-radius: 1000px; background: var(--muted); color: var(--t2); white-space: nowrap; }
-.ak-dl img { display: block; }
-.ak-dl--hot { background: var(--accent); color: var(--t1); font: 500 14px/16px var(--fm); }
-.ak-dl--dark { background: rgba(247,251,249,.15); color: var(--on); }
+.ak-card .ak-old { flex-direction: row; align-items: center; padding: 0; }
+.ak-card .ak-old s { color: var(--t2); }
+.ak-card .ak-btn { width: 100%; }
 
-/* карточка-заявка 2762:15655 */
-.ak-req { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 32px; border-radius: 12px; background: var(--dark); }
+/* «В корзину»: отклик в прототипе, настоящей корзины нет */
+.ak-tocart { position: relative; }
+.ak-tocart__ok { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s ease-out; }
+.ak-tocart__l { transition: opacity .2s ease-out; }
+.ak-tocart.is-added { background: var(--accent); color: var(--t1); }
+.ak-tocart.is-added .ak-tocart__ok { opacity: 1; }
+.ak-tocart.is-added .ak-tocart__l { opacity: 0; }
+
+/* карточка-заявка 2931:6606 */
+.ak-req { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; height: 484px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
+.ak-req__glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+.ak-req__glow--soft { left: -690px; top: 337px; width: 1700px; height: 420px; background: #5ddf74; opacity: .645; filter: blur(132px); }
+.ak-req__glow--lime { left: -76px; top: 396px; width: 720px; height: 220px; background: #b2fd92; opacity: .52; filter: blur(88px); }
+.ak-req__glow--logo { left: 104px; top: 374px; width: 360px; height: 220px; background: #5ddf74; opacity: .29; filter: blur(88px); }
 .ak-req__text { display: flex; flex-direction: column; gap: 12px; }
 .ak-req__title { color: var(--on); }
 .ak-req__desc { color: var(--on2); }
 .ak-req .ak-btn { align-self: flex-start; }
 
 /* кнопки Button: светлая с зелёным кругом, тёмная; наведение 0.9, нажатие 0.8 */
-.ak-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 48px; border-radius: 1000px; white-space: nowrap; cursor: pointer; transition: opacity .15s ease-out; }
+.ak-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 48px; border-radius: 1000px; white-space: nowrap; cursor: pointer; transition: opacity .15s ease-out, background-color .2s ease-out, color .2s ease-out; }
 .ak-btn:hover { opacity: .9; } .ak-btn:active { opacity: .8; }
-.ak-btn:focus-visible, .ak-chip:focus-visible, .ak-page:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ak-btn:focus-visible, .ak-chip:focus-visible, .ak-page:focus-visible, .ak-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ak-btn--light { padding: 0 8px 0 20px; background: var(--page); color: var(--t1); }
 .ak-btn--dark { height: 40px; padding: 0 20px; background: var(--dark); color: var(--on); }
 .ak-btn__circle { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 1000px; background: var(--accent); }
 .ak-btn__circle img { display: block; transform: rotate(90deg); }
 
-/* пагинация 2762:15296 */
+/* пагинация 2931:6369: обводка border/subtle, активная тёмная */
 .ak-pag { display: flex; justify-content: center; align-items: center; gap: 16px; }
 .ak-pages { display: flex; gap: 8px; }
-.ak-page { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 1000px; background: var(--muted); color: var(--t1); transition: background-color .15s ease-out, color .15s ease-out; }
-.ak-page:hover { filter: brightness(.96); }
-.ak-page.is-on { background: var(--dark); color: var(--on); cursor: default; }
-.ak-arrow { display: flex; align-items: center; justify-content: center; width: 68px; height: 36px; border-radius: 1000px; background: var(--muted); transition: background-color .15s ease-out, opacity .15s ease-out; }
-.ak-arrow:hover:not(:disabled) { filter: brightness(.96); }
+.ak-page { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 1000px; box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); color: var(--t1); transition: background-color .15s ease-out, color .15s ease-out; }
+.ak-page:hover { background: var(--muted); }
+.ak-page.is-on { background: var(--dark); box-shadow: none; color: var(--on); cursor: default; }
+.ak-arrow { display: flex; align-items: center; justify-content: center; width: 68px; height: 36px; border-radius: 1000px; box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); transition: background-color .15s ease-out, opacity .15s ease-out; }
+.ak-arrow:hover:not(:disabled) { background: var(--muted); }
 .ak-arrow:disabled { opacity: .4; cursor: default; }
-.ak-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* пусто после фильтра (на случай нулевой категории) */
-.ak-empty { grid-column: 1 / -1; padding: 64px 0; text-align: center; color: var(--t2); }
-
-/* появление карточек при смене фильтра, страницы, сортировки */
+.ak .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @keyframes ak-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.ak-grid.is-anim > * { animation: ak-in .4s cubic-bezier(.2,0,0,1) both; }
-@media (prefers-reduced-motion: reduce) { .ak-grid.is-anim > * { animation: none; } .ak-menu { transition: none; } }
+.ak-groups.is-anim > * { animation: ak-in .4s cubic-bezier(.2,0,0,1) both; }
+@media (prefers-reduced-motion: reduce) { .ak-groups.is-anim > * { animation: none; } .ak-menu { transition: none; } }
 
 /* форма заявки: секция .consult главной как есть (248, отступ 64 внутри неё) */
-
-/* карточка N (Figma 2806:6380), 09.12.2026 */
-.ak-card { padding: 8px 8px 16px; }
-.ak-card__photo { position: relative; border-radius: 4px; }
-.ak-card__blur { position: absolute; left: 0; top: 0; width: 100%; height: 96px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); }
-.ak-card__blur::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,55,60,.3), rgba(0,55,60,0)); -webkit-mask-image: none; }
-.ak-dlchip { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 4px 12px 4px 10px; border-radius: 1000px;
-  background: rgba(0,55,60,.75); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(247,251,249,.4); color: var(--on); white-space: nowrap; }
-.ak-dlchip img { display: block; }
-.ak-card__title, .ak-card__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.ak-card__offer { gap: 16px; align-self: stretch; }
-.ak-price { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; row-gap: 4px; }
-.ak-price__old { display: flex; align-items: center; gap: 8px; }
-.ak-act { gap: 8px; }
-.ak-qty { box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); flex: none; }
-.ak-act > .ak-details { flex: 1; }
