@@ -1,11 +1,16 @@
-// Проекты / Список / 1440 (Figma 2815:19191): фильтры (город, тип объекта, год, число установок), сортировка, пагинация по 9 номерами без «Показать ещё».
+// Проекты / Список / 1440 (Figma 2815:19191): фильтры (город, тип объекта, тип работ, год, число установок), сортировка, пагинация по 9 со стрелками, без «Показать ещё».
 // Данные PR_ITEMS в proekty-data.js. Карточка ведёт на proekt.html. Приём тот же, что в akcii.js: состояние в объекте, рендер сетки целиком, перерасчёт высоты через resize.
 (function () {
   var items = PR_ITEMS, PER = 9, A = 'assets/proekty/';
   var TYPES = ['Клиники', 'Диагностика', 'Медцентры'];
-  var YEARS = [['2026', 'y', 2026], ['2025', 'y', 2025], ['2024', 'y', 2024], ['2023 и раньше', 'old', 2023]];
-  var INST = [['1-2', 1, 2], ['3-5', 3, 5], ['6 и больше', 6, 99]];
-  var state = { city: null, type: null, year: null, inst: null, sort: 'new', page: 1 };
+  var OBJ = { 'Клиники': 'Клиника', 'Диагностика': 'Диагностика', 'Медцентры': 'Медцентр' };
+  var WORK = ['Под ключ', 'Поставка', 'Монтаж', 'Лицензирование'];
+  var OPTS = {
+    year: [['Любой', null], ['2026', 2026], ['2025', 2025], ['2024', 2024], ['2023 и раньше', 2023]],
+    inst: [['Любое', null], ['1-2', 0], ['3-5', 1], ['6 и больше', 2]]
+  };
+  var INST = [[1, 2], [3, 5], [6, 99]];
+  var state = { city: null, type: null, work: null, year: null, inst: null, sort: 'new', page: 1 };
   items.forEach(function (it, i) { it.k = i; });
 
   var nb = function (s) { return String(s).replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 ').replace(/(\d) (?=[а-я])/g, '$1 '); };
@@ -17,7 +22,8 @@
     city: function (it, v) { return it.c === v; },
     type: function (it, v) { return it.type === v; },
     year: function (it, v) { return v === 2023 ? it.y <= 2023 : it.y === v; },
-    inst: function (it, v) { var r = INST[v]; return it.n >= r[1] && it.n <= r[2]; }
+    work: function (it, v) { return it.w.toLowerCase().indexOf(v.toLowerCase()) >= 0; },
+    inst: function (it, v) { var r = INST[v]; return it.n >= r[0] && it.n <= r[1]; }
   };
   function match(it, skip) {
     for (var f in tests) if (f !== skip && state[f] !== null && !tests[f](it, state[f])) return false;
@@ -33,13 +39,16 @@
   function card(it) {
     var desc = it.c + ', ' + it.y + ', ' + it.n + ' ' + plural(it.n, 'установка', 'установки', 'установок');
     var photo = it.img
-      ? '<div class="pr-card__photo"><img src="' + A + 'p-' + it.img + '.webp?v=1" alt="" width="312" height="224" loading="lazy"></div>'
+      ? '<div class="pr-card__photo"><img src="' + A + 'p-' + it.img + '.webp?v=2" alt="" width="312" height="224" loading="lazy"></div>'
       : '<div class="pr-card__photo pr-card__photo--empty" data-name="photo / placeholder"><img src="' + A + 'icon-clinic.svg" alt="" width="48" height="48"></div>';
     return '<a class="pr-card" href="proekt.html" data-name="Clinic card"' + (it.id ? ' data-node-id="' + it.id + '"' : '') + '>' + photo +
-      '<div class="pr-card__body"><h3 class="pr-card__title h-s">' + esc(it.t) + '</h3><p class="pr-card__desc t-s">' + esc(desc) + '</p></div></a>';
+      '<div class="pr-card__body"><div class="pr-card__text"><h3 class="pr-card__title h-s">' + esc(it.t) + '</h3><p class="pr-card__desc t-s">' + esc(desc) + '</p></div>' +
+      '<dl class="pr-card__details" data-name="stack / details"><div class="pr-card__row"><dt>Тип&nbsp;объекта</dt><dd>' + esc(OBJ[it.type]) + '</dd></div>' +
+      '<div class="pr-card__row"><dt>Состав работ</dt><dd>' + esc(it.w) + '</dd></div></dl></div></a>';
   }
 
   var grid = document.querySelector('.pr-grid'), pages = document.querySelector('.pr-pages'), pag = document.querySelector('.pr-pag');
+  var prev = document.querySelector('.pr-prev'), next = document.querySelector('.pr-next');
   var counter = document.querySelector('.pr-counter'), reset = document.querySelector('.pr-reset');
 
   // номера страниц: края всегда видны, вокруг текущей по одной, разрывы «…» (в кадре 1 2 3 … N)
@@ -67,6 +76,7 @@
       var on = p === state.page;
       return '<button type="button" class="pr-page l-s' + (on ? ' is-on' : '') + '"' + (on ? ' aria-current="page"' : '') + ' data-page="' + p + '" aria-label="Страница ' + p + '">' + p + '</button>';
     }).join('');
+    prev.disabled = state.page <= 1; next.disabled = state.page >= total; pag.dataset.total = total;
     chipsSync();
     relayout();
   }
@@ -83,11 +93,26 @@
     return '<button type="button" class="pr-chip l-s" data-f="' + f + '" data-v="' + (v === null ? '' : v) + '" aria-pressed="false">' + label + (n === undefined ? '' : '<span class="pr-chip__n">' + n + '</span>') + '</button>';
   }
   function chipsBuild() {
-    rows.type.innerHTML = chip('type', null, 'Все', 0) + TYPES.map(function (t) { return chip('type', t, t, 0); }).join('');
-    rows.year.innerHTML = chip('year', null, 'Любой') + YEARS.map(function (y) { return chip('year', y[2], y[0]); }).join('');
-    rows.inst.innerHTML = chip('inst', null, 'Любое') + INST.map(function (r, i) { return chip('inst', i, r[0]); }).join('');
+    rows.type.innerHTML = chip('type', null, 'Все') + TYPES.map(function (t) { return chip('type', t, t, 0); }).join('');
+    rows.work.innerHTML = chip('work', null, 'Все') + WORK.map(function (t) { return chip('work', t, nb(t)); }).join('');
+    // год и число установок: выпадашки select / Любой, select / Любое (2898:3686, 2898:3689)
+    [].slice.call(document.querySelectorAll('.pr-dd--opt')).forEach(function (d) {
+      var f = d.dataset.f, lab = d.parentNode.querySelector('.pr-group__title').id;
+      d.innerHTML = '<button type="button" class="pr-select l-s" aria-haspopup="menu" aria-expanded="false" aria-labelledby="' + lab + ' pr-' + f + '-v"><span id="pr-' + f + '-v">' + OPTS[f][0][0] + '</span><img src="assets/proekty/chevron.svg" alt="" width="16" height="16"></button>' +
+        '<div class="pr-menu pr-opt-menu" role="menu">' + OPTS[f].map(function (o) {
+          return '<button type="button" class="pr-menu__item l-s" role="menuitemradio" aria-checked="false" data-of="' + f + '" data-ov="' + (o[1] === null ? '' : o[1]) + '">' + nb(o[0]) + '<span class="pr-chip__n"></span></button>';
+        }).join('') + '</div>';
+    });
   }
-  function val(b) { var v = b.dataset.v; if (v === '') return null; return b.dataset.f === 'type' ? v : +v; }
+  function val(b) { var v = b.dataset.v; if (v === '') return null; return b.dataset.f === 'type' || b.dataset.f === 'work' ? v : +v; }
+  function optSync() {
+    [].slice.call(document.querySelectorAll('[data-of]')).forEach(function (b) {
+      var f = b.dataset.of, v = b.dataset.ov === '' ? null : +b.dataset.ov, on = state[f] === v, c = count(f, v);
+      b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on);
+      b.querySelector('.pr-chip__n').textContent = c; b.hidden = !on && c === 0;
+      if (on) document.getElementById('pr-' + f + '-v').textContent = b.firstChild.textContent;
+    });
+  }
   function chipsSync() {
     [].slice.call(document.querySelectorAll('.pr-chip[data-f]')).forEach(function (b) {
       var f = b.dataset.f, v = val(b), on = state[f] === v;
@@ -96,20 +121,17 @@
       if (n) n.textContent = c;
       b.disabled = !on && c === 0;
     });
-    [].slice.call(document.querySelectorAll('[data-type-tile]')).forEach(function (b) {
-      var v = b.dataset.typeTile || null; b.setAttribute('aria-pressed', state.type === v);
-    });
-    citySync();
-    reset.disabled = state.city === null && state.type === null && state.year === null && state.inst === null;
+    optSync(); citySync();
+    reset.disabled = state.city === null && state.type === null && state.work === null && state.year === null && state.inst === null;
   }
   function set(f, v) { state[f] = v; state.page = 1; render(true); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.pr-chip[data-f]'); if (b && !b.disabled) set(b.dataset.f, val(b));
     if (e.target.closest('.pr-empty-reset')) resetAll();
-    var t = e.target.closest('[data-type-tile]'); if (t) { set('type', t.dataset.typeTile || null); toList(); }
+    var o = e.target.closest('[data-of]'); if (o) { var dd = o.closest('.pr-dd'); closeAll(); dd.querySelector('.pr-select').focus({ preventScroll: true }); set(o.dataset.of, o.dataset.ov === '' ? null : +o.dataset.ov); }
     var c = e.target.closest('[data-map-city]'); if (c) { e.preventDefault(); closeAll(); set('city', c.dataset.mapCity); toList(); }
   });
-  function resetAll() { state.city = state.type = state.year = state.inst = null; state.page = 1; render(true); }
+  function resetAll() { state.city = state.type = state.work = state.year = state.inst = null; state.page = 1; render(true); }
   reset.addEventListener('click', resetAll);
 
   // выпадашки: город и сортировка (как «Ещё» и сортировка в акциях)
@@ -118,6 +140,7 @@
       if (d === except) return; d.classList.remove('is-open'); d.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
     });
   }
+  chipsBuild();
   [].slice.call(document.querySelectorAll('.pr-dd')).forEach(function (d) {
     var t = d.querySelector('[aria-expanded]');
     t.addEventListener('click', function (e) {
@@ -164,12 +187,15 @@
     var b = e.target.closest('[data-page]'); if (!b || +b.dataset.page === state.page) return;
     state.page = +b.dataset.page; render(true); toList();
   });
+  function step(d) { var t = +pag.dataset.total, p = state.page + d; if (p < 1 || p > t) return; state.page = p; render(true); toList(); }
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
 
-  // карта: города из карточек проектов (как в кадре 2815:21312), клик ставит фильтр города
+  // карта: города из карточек проектов (как в кадре 2815:21312, координаты от левого верха card / Map 824×460), клик ставит фильтр города
   var CITY_PTS = [
-    ['Москва', 252, 142, 36, 'main', 286, 126],
-    ['Казань', 336, 235, 22, 'R', 360, 238], ['Уфа', 378, 295, 22, 'R', 401, 298], ['Воронеж', 211, 207, 22, 'L', 153, 210],
-    ['Анапа', 99, 264, 22, 'L', 58, 267], ['Заречный', 274, 239, 22, 'L', 210, 242], ['п. Элитный', 629, 413, 22, 'L', 559, 416]
+    ['Москва', 308, 112, 36, 'main', 342, 96],
+    ['Казань', 392, 205, 22, 'R', 416, 208], ['Уфа', 434, 265, 22, 'R', 457, 268], ['Воронеж', 267, 177, 22, 'L', 209, 180],
+    ['Анапа', 155, 234, 22, 'L', 114, 237], ['Заречный', 330, 209, 22, 'L', 266, 212], ['п. Элитный', 685, 383, 22, 'L', 615, 386]
   ];
   document.querySelector('.pr-map__cities').innerHTML = CITY_PTS.map(function (p) {
     var dot = p[3] === 36 ? 12 : 9, off = (p[3] - dot) / 2, main = p[4] === 'main';
@@ -179,12 +205,12 @@
       '<span class="' + (main ? 'pr-city__pill' : 'pr-city__label') + ' l-s" style="left:' + p[5] + 'px;top:' + p[6] + 'px">' + p[0] + '</span></a>';
   }).join('');
 
-  // шапка: на главной тёмнеет после героя, здесь после тёмной полосы 200
+  // шапка: тёмная подложка, когда низ пилюли (16 + 68) уходит с тёмного hero на светлую секцию с y 672
   var nav = document.querySelector('.nav-layer .gh');
-  function navSolid() { if (nav) nav.classList.toggle('is-solid', scrollY > 92); }
+  function navSolid() { if (nav) nav.classList.toggle('is-solid', scrollY > 672 - 84 - 24); }
   addEventListener('scroll', navSolid, { passive: true }); addEventListener('resize', navSolid); navSolid();
   if (window.lenis) window.lenis.on('scroll', navSolid);
 
-  chipsBuild(); render(false);
+  render(false);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 })();
