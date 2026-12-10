@@ -83,7 +83,7 @@
 .pj-simhead { display: flex; justify-content: space-between; align-items: flex-end; }
 .pj-sims { display: grid; grid-template-columns: repeat(3, 432px); gap: 16px; }
 .pj-clinic { display: flex; flex-direction: column; height: 385px; padding: 4px; border-radius: 12px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  box-shadow: 0 8px 24px rgba(0,55,60,.02); color: var(--t1); text-decoration: none; transition: box-shadow .3s ease-out; }
+  box-shadow: 0 2px 8px rgba(0,55,60,.03), 0 16px 40px -4px rgba(0,55,60,.06); color: var(--t1); text-decoration: none; transition: box-shadow .3s ease-out; }
 .pj-clinic:hover { box-shadow: 0 12px 32px rgba(0,55,60,.08); }
 .pj-clinic__photo { height: 224px; border-radius: 8px; overflow: hidden; }
 .pj-clinic__body { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
