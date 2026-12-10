@@ -94,8 +94,8 @@
 .ak-menu__item.is-on .ak-chip__n { color: var(--on2); }
 
 /* старая и новая цена: зелёная плашка выгоды и зачёркнутая цена */
-.ak-benefit { display: inline-flex; padding: 4px 8px; border-radius: 4px; background: var(--accent); color: var(--t1); white-space: nowrap; }
-.ak-old { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 4px; }
+.ak-benefit { display: inline-flex; padding: 2px 6px; border-radius: 4px; background: var(--accent); color: var(--t1); white-space: nowrap; }
+.ak-old { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 8px; }
 .ak-old s { color: var(--on2); white-space: nowrap; }
 
 /* группы акций 2931:6125: гэп 64 */
@@ -106,7 +106,9 @@
 
 /* баннер акции banner / Kit (с 10.12 15:01 все три фиксированной высоты 216, текст по центру): фото 200, текст 484, цена 278, кнопка; гэп 32 */
 .ak-banner { position: relative; isolation: isolate; display: flex; align-items: center; gap: 32px; height: 216px; padding: 8px 24px 8px 8px; border-radius: 8px; background: var(--dark); overflow: hidden; }
-.ak-banner__glow { position: absolute; z-index: -1; left: 560px; top: 96px; width: 460px; height: 160px; border-radius: 50%; background: #b2fd92; opacity: .45; filter: blur(88px); pointer-events: none; }
+/* свечения баннера по кадру 10.12 (правка 84): мягкое 1400×360 #5ddf74 50% blur 300 и лаймовое 820×240 #b2fd92 45% blur 200 */
+.ak-banner__glow { position: absolute; z-index: -1; left: 420px; top: 130px; width: 820px; height: 240px; border-radius: 50%; background: #b2fd92; opacity: .45; filter: blur(88px); pointer-events: none; }
+.ak-banner__glow--soft { left: -240px; top: 119px; width: 1400px; height: 360px; background: #5ddf74; opacity: .52; filter: blur(132px); }
 .ak-banner__link { position: absolute; inset: 0; z-index: 0; }
 .ak-banner > :not(.ak-banner__link):not(.ak-banner__glow) { position: relative; z-index: 1; }
 .ak-banner__text, .ak-banner__photo, .ak-banner__price { pointer-events: none; }
@@ -118,6 +120,8 @@
 .ak-banner__price { width: 278px; flex: none; display: flex; flex-direction: column; gap: 4px; }
 .ak-banner__label { color: var(--on2); }
 .ak-bprice, .ak-feat__price { display: flex; align-items: flex-end; gap: 12px; }
+.ak-banner .ak-bprice { align-items: center; }
+.ak-banner__old { color: var(--on2); white-space: nowrap; align-self: flex-start; }
 .ak-bprice b, .ak .ak-feat__price b { font-weight: 500; color: var(--on); white-space: nowrap; }
 .ak-banner__btn { flex: none; }
 .ak-group:hover .ak-banner__btn, .ak-feat:hover .ak-feat__offer .ak-btn { opacity: .9; }
@@ -127,10 +131,10 @@
 
 /* ряд «Товары по акции»: 4 по 316, гэп 16 */
 .ak-row { display: grid; grid-template-columns: repeat(4, 320px); gap: 16px; }
-.ak-card { display: flex; flex-direction: column; gap: 16px; height: 456px; padding: 8px 8px 16px; border-radius: 8px; background: rgba(247,251,249,.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  box-shadow: 0 2px 8px rgba(0,55,60,.06), 0 16px 40px -4px rgba(0,55,60,.12); }
+.ak-card { display: flex; flex-direction: column; gap: 16px; height: 420px; padding: 8px 8px 16px; border-radius: 8px; background: rgba(247,251,249,.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 2px 8px rgba(0,55,60,.03), 0 16px 40px -4px rgba(0,55,60,.06); }
 .ak-card[data-node-id="2933:5532"] { border-radius: 12px; }
-.ak-card__photo { width: 304px; height: 240px; flex: none; border-radius: 4px; overflow: hidden; background: var(--muted); }
+.ak-card__photo { width: 304px; height: 208px; flex: none; border-radius: 4px; overflow: hidden; background: var(--muted); }
 .ak-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ak-card__photo img.is-fit { object-fit: contain; }
 .ak-card__photo img.is-mul { mix-blend-mode: multiply; }
@@ -139,7 +143,7 @@
 .ak-card__title { color: var(--t1); }
 .ak-card__desc { color: var(--t2); }
 .ak-card__title, .ak-card__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.ak-card__offer { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding-top: 16px; }
+.ak-card__offer { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding-top: 12px; }
 .ak-price { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .ak-price b { font-weight: 500; color: var(--t1); white-space: nowrap; }
 /* цена товара (правка 10.12): зачёркнутая старая сверху, ниже цена и плашка выгоды через 8 */
@@ -156,7 +160,7 @@
 .ak-tocart.is-added .ak-tocart__l { opacity: 0; }
 
 /* карточка-заявка 2971:6646 (выбор Дианы 10.12): тёмная, одно мягкое свечение снизу, заголовок сверху, описание и кнопка у низа через 24 */
-.ak-req { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; height: 456px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
+.ak-req { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; height: 420px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
 .ak-req__glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
 .ak-req__glow--soft { left: -690px; top: 337px; width: 1700px; height: 420px; background: #5ddf74; opacity: .645; filter: blur(132px); }
 .ak-req__title { color: var(--on); }

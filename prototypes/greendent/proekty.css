@@ -128,9 +128,9 @@
 .pr-results__head { display: flex; justify-content: space-between; align-items: center; height: 40px; position: relative; z-index: 3; }
 .pr-counter { color: var(--t2); }
 .pr-grid { display: grid; grid-template-columns: repeat(3, 320px); gap: 16px; align-items: stretch; }
-.pr-card { display: flex; flex-direction: column; padding: 4px; border-radius: 12px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-card);
+.pr-card { display: flex; flex-direction: column; padding: 4px; border-radius: 12px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-card-raised);
   transition: box-shadow .3s ease-out; }
-.pr-card:hover { box-shadow: 0 12px 32px rgba(0,55,60,.08); }
+.pr-card:hover { box-shadow: 0 2px 8px rgba(0,55,60,.04), 0 20px 48px -4px rgba(0,55,60,.1); }
 .pr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pr-card__photo { position: relative; width: 312px; height: 224px; border-radius: 8px; overflow: hidden; background: var(--photo); flex: none; }
 .pr-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,0,0,1); }
