@@ -986,3 +986,24 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 
 /* 10.12 сверка: в макете nav 307 (x 727..1034); браузер рисует пункты уже, поиск (flex 1) съедал разницу и сдвигал меню на 2-3 px */
 .gh--e .gh__nav { min-width: 307px; justify-content: space-between; }
+
+/* == Hero v3, 11.12 (Енотик): по v2 section / Hero 2359:3752, который Диана поправила сама. Точка отсчёта hero 900 (--hero-dy = 51).
+   Шапка 2669:3106 (56, 16) без изменений. row / Hero content 2359:3760 на y 132 (16 + 68 + 48), выше 900 съезжает на половину прибавки,
+   ниже 900 стоит у шапки. row / Brands 2359:3779 на y 810 = низ hero − 90 (pb 46). Фон bg 2359:3753 новым экспортом (hero-bg-v3*.svg).
+   photo / Hero 3D 2359:3769: фото 2359:3770 544.43×1003.5 в (475.85, 159.45), свечение 2359:3771 419.34×398.04, рамка поворота
+   488.3×471.5 в (563.73, 202.38); выше 900 съезжают с контентом, ниже не поднимаются. Features 2359:3774 совпадают с прежней дугой.
+   shape / scrim features 2041:1007 в v2 нет, снят. */
+.hero-sec [data-node-id="2031:176"], [data-node-id="2031:176"] { padding-bottom: 46px !important; }
+.hero-sec [data-node-id="2031:258"] { margin-top: max(0px, calc(var(--hero-dy, 51px) - 51px)) !important; margin-bottom: auto !important; }
+.hero-sec [data-node-id="2031:273"] { left: 475.85px !important; top: 159.45px !important; width: 544.43px !important; height: 1003.5px !important; }
+.hero-sec [data-node-id="2031:274"] { left: 563.73px !important; top: 202.38px !important; width: 488.3px !important; height: 471.5px !important; }
+.hero-sec [data-node-id="2031:274"] > div > [data-name="shape / glow"] { width: 419.34px !important; height: 398.04px !important; }
+.hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"] { scale: 1 !important; translate: 0 max(0px, calc(var(--hero-dy, 51px) - 51px)) !important; }
+.hero-sec [data-node-id="2041:1007"] { display: none !important; }
+/* ниже ~780 (1440×760, 1280×720) row / Hero content 510 выталкивал ленту брендов за низ hero: ряд сжимается до своего текста 380 */
+.hero-sec [data-node-id="2031:258"] { flex-shrink: 1 !important; min-height: 380px; }
+/* fade 2031:275 (v2 2359:3772): ::before с backdrop-filter видел в подложке градиент самого fade и затемнял его второй раз
+   (сверка 11.12: у ленты брендов на 12–17 темнее макета). Градиент уносим в ::after поверх размытия, у самого слоя фона нет. */
+.hero-sec [data-node-id="2031:275"] { background: none !important; }
+.hero-sec [data-node-id="2031:275"]::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, var(--color-surface-dark, #00373c) 64.255%, var(--color-fade-dark, rgba(0,55,60,0))); }

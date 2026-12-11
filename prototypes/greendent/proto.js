@@ -40,7 +40,7 @@
     root.style.setProperty('--cw', (pw - 2 * gx) + 'px');
     root.style.setProperty('--D', (pw - 2 * gx - 1240) + 'px');
     root.style.setProperty('--P', (pw - W) + 'px');
-    var hb = 'assets/home/hero-bg' + (fluid ? '-wide' : '') + '.svg';
+    var hb = 'assets/home/hero-bg-v3' + (fluid ? '-wide' : '') + '.svg'; // 11.12: фон v2 bg 2359:3753 (1440×942)
     if (heroBg && heroBg.getAttribute('src') !== hb) heroBg.setAttribute('src', hb);
     heroSize(small);
     page.style.transform = small ? 'scale(' + z + ')' : 'translateX(' + off + 'px)';
@@ -152,7 +152,7 @@
       if (Math.abs(L) > 1 || Math.abs(w - W) > 1) return;
       var cs = getComputedStyle(el);
       // картинки во всю ширину не тянем (у свечения «О нас» прозрачные края); фон героя меняется на версию без обрезки по 1440
-      if (el.tagName === 'IMG') { if (/hero-bg\.svg/.test(el.src)) { el.classList.add('bleed-hero'); heroBg = el; } return; }
+      if (el.tagName === 'IMG') { if (/hero-bg-v3\.svg/.test(el.src)) { el.classList.add('bleed-hero'); heroBg = el; } return; }
       if (cs.backgroundImage !== 'none' || cs.backgroundColor !== 'rgba(0, 0, 0, 0)')
         // пустой абсолютный слой (затемнение героя с размытием) расширяем сам, у секции с контентом фон продолжает ::before
         el.classList.add(cs.position === 'absolute' && !el.children.length ? 'bleed-abs' : 'bleed');
