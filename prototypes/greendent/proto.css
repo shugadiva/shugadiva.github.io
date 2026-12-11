@@ -1007,3 +1007,12 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .hero-sec [data-node-id="2031:275"] { background: none !important; }
 .hero-sec [data-node-id="2031:275"]::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, var(--color-surface-dark, #00373c) 64.255%, var(--color-fade-dark, rgba(0,55,60,0))); }
+
+/* == Hero, интервал шапка → H1 = 48 на любой высоте окна (11.12, Совушка; Диана: «это вообще не то»). v2 2359:3752: шапка 16..84,
+   H1 на y 132. Выше 900 row / Hero content 2031:258, фото 2031:273, свечение 2031:274 и дуга Features 2031:276 стоят как на 900
+   (--hero-dyc, --hero-kc, --hero-kxc из proto.js ограничены точкой 900), прибавка высоты уходит вниз: лента брендов прижата к низу hero.
+   Ниже 900 как было (Енотик): контент у шапки, лента не уходит за низ. */
+.hero-sec [data-node-id="2031:258"] { margin-top: 0 !important; }
+.hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"] { translate: 0 0 !important; }
+.hero-sec [data-node-id="2031:276"] { top: calc(172px + var(--hero-dyc, 51px)) !important; scale: var(--hero-kxc, 1) var(--hero-kc, 1); }
+.hero-sec [data-node-id="2031:276"] > [data-name="Feature item"] { scale: calc(1 / var(--hero-kxc, 1)) calc(1 / var(--hero-kc, 1)); }

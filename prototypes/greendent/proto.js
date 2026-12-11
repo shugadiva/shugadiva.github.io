@@ -96,6 +96,12 @@
     heroSec.style.setProperty('--hero-dy', (E / 2) + 'px');
     heroSec.style.setProperty('--hero-k', k.toFixed(4));
     heroSec.style.setProperty('--hero-kx', kx.toFixed(4));
+    // 11.12 (Диана: «интервал шапка → H1 не тот»): выше 900 контент, аппарат и дуга Features стоят как на 900 (v2 2359:3752,
+    // H1 в 48 от шапки), прибавка уходит вниз, к ленте брендов. --hero-*c = значения, ограниченные точкой 900.
+    var Ec = Math.min(E, HERO_FIXED - HERO_MIN), kc = Math.max(HERO_KMIN, Math.min(HERO_KMAX, (HERO_ZONE + Ec) / HERO_ZONE));
+    heroSec.style.setProperty('--hero-dyc', (Ec / 2) + 'px');
+    heroSec.style.setProperty('--hero-kc', kc.toFixed(4));
+    heroSec.style.setProperty('--hero-kxc', Math.min(kc, HERO_KX).toFixed(4));
     heroSec.classList.add('hero-sec');
     HERO_END = heroH;
   }
