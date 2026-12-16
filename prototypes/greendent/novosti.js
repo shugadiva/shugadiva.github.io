@@ -1,32 +1,69 @@
-// Новости и статьи / Список (Figma 2815:17718): тип, темы с «Ещё», год, поиск, «Часто ищут», пагинация по 9.
-// Без фильтров пагинация как в макете «1 2 3 … 191» (страницы 4–191 не ведут никуда), с фильтрами только настоящие страницы.
+// Новости и статьи / Список (Figma 2815:17718): тип, темы с «Ещё», сортировка, период (год или месяц), поиск, «Часто ищут», пагинация по 9.
+// Доступность месяцев, лет и тем считается из novosti-data.js. Главная карточка видна только в исходном виде списка, в остальных она в сетке.
 (function () {
-  var items = NW_ITEMS, PER = 9, TOTAL = 191, A = 'assets/novosti/nw-';
+  var items = NW_ITEMS, PER = 9, A = 'assets/novosti/nw-';
+  var MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
   var q = new URLSearchParams(location.search);
-  var state = { type: q.get('type') || '', cat: '', year: '', q: '', page: 1 };
+  var fresh = function () { return { type: '', cat: '', year: '', month: '', q: '', sort: 'new', page: 1 }; };
+  var state = fresh(); state.type = { news: 'news', article: 'article' }[q.get('type')] || '';
+  var viewYear = '';
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var grid = $('.nw-grid'), empty = $('.nw-empty'), pag = $('.nw-pag'), pages = $('.nw-pages'), prev = $('.nw-prev'), next = $('.nw-next');
-  var input = $('.nw-search input'), yearDd = $('.nw-year'), moreDd = $('.nw-chips .nw-dd');
+  var input = $('.nw-search input'), feat = $('.nw-feat'), periodDd = $('.nw-period'), sortDd = $('.nw-sort'), moreDd = $('.nw-chips .nw-dd');
 
   // висячие короткие слова: пробел после русского слова до трёх букв и между числом и словом неразрывный
   var nb = function (s) { return String(s).replace(/(^|[\s ])([А-Яа-яЁё]{1,3}|\d+) /g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 '); };
   var esc = function (s) { return nb(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var low = function (s) { return String(s).toLowerCase().replace(/ё/g, 'е'); };
 
-  function filtered() {
+  var yearOf = function (it) { return it.date.slice(-4); }, monthOf = function (it) { return it.date.slice(3, 5); };
+  var stamp = function (it) { return it.date.slice(-4) + it.date.slice(3, 5) + it.date.slice(0, 2); };
+
+  // всё, кроме периода: по этому набору считаются доступные месяцы и годы
+  function beforePeriod() {
     var qq = low(state.q.trim());
     return items.filter(function (it) {
       if (state.type && it.type !== state.type) return false;
       if (state.cat && it.cat !== state.cat) return false;
-      if (state.year && state.type !== 'article' && it.date.slice(-4) !== state.year) return false;
       if (qq && low(it.title + ' ' + it.text + ' ' + it.cat).indexOf(qq) < 0) return false;
       return true;
     });
   }
-  var isClean = function () { return !state.type && !state.cat && !state.year && !state.q.trim(); };
+  function filtered() {
+    var dir = state.sort === 'old' ? 1 : -1;
+    return beforePeriod().filter(function (it) {
+      return (!state.year || yearOf(it) === state.year) && (!state.month || monthOf(it) === state.month);
+    }).map(function (it, i) { return { it: it, i: i }; }).sort(function (a, b) {
+      var x = stamp(a.it), y = stamp(b.it); return x === y ? a.i - b.i : (x < y ? -dir : dir);
+    }).map(function (w) { return w.it; });
+  }
+  // исходный вид: без фильтров и сначала новые
+  var isClean = function () { return !state.type && !state.cat && !state.year && !state.q.trim() && state.sort === 'new'; };
+
+  function renderPeriod() {
+    var pool = beforePeriod(), years = pool.map(yearOf).filter(function (y, i, a) { return a.indexOf(y) === i; }).sort();
+    if (!viewYear) viewYear = state.year || years[years.length - 1] || items.map(yearOf).sort().pop();
+    var older = years.filter(function (y) { return y < viewYear; }), newer = years.filter(function (y) { return y > viewYear; });
+    var pv = $('.nw-pp__prev'), nx = $('.nw-pp__next'), all = $('.nw-pp__all');
+    $('.nw-pp__y').textContent = viewYear;
+    pv.disabled = !older.length; pv.setAttribute('data-y', older[older.length - 1] || '');
+    nx.disabled = !newer.length; nx.setAttribute('data-y', newer[0] || '');
+    $$('.nw-month').forEach(function (b) {
+      var m = b.getAttribute('data-m'), on = state.year === viewYear && state.month === m;
+      b.disabled = !on && !pool.some(function (it) { return yearOf(it) === viewYear && monthOf(it) === m; });
+      b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
+    });
+    var onYear = state.year === viewYear && !state.month;
+    all.textContent = 'Весь\u00a0' + viewYear + '\u00a0год';
+    all.disabled = !onYear && years.indexOf(viewYear) < 0;
+    all.classList.toggle('is-on', onYear); all.setAttribute('aria-pressed', onYear);
+    $('.nw-pp__reset').disabled = !state.year;
+    $('.nw-period__label').textContent = !state.year ? 'Всё\u00a0время' : state.month ? MONTHS[+state.month - 1] + '\u00a0' + state.year : state.year + '\u00a0год';
+    $('.nw-period > .nw-chip').classList.toggle('is-on', !!state.year);
+  }
 
   function card(it) {
-    return '<a class="nw-card" href="statya.html" data-type="' + it.type + '" data-cat="' + it.cat + '" data-year="' + it.date.slice(-4) + '">' +
+    return '<a class="nw-card" href="statya.html" data-type="' + it.type + '" data-cat="' + it.cat + '" data-date="' + it.date + '">' +
       '<img class="nw-card__photo" src="' + A + it.img + '.webp" alt="" width="424" height="265" loading="lazy">' +
       '<div class="nw-card__body"><div class="nw-card__text"><div class="nw-card__meta"><span class="nw-card__cat l-s">' + esc(it.cat) + '</span><span class="t-s">' + it.date + '</span></div>' +
       '<p class="nw-card__title h-xs">' + esc(it.title) + '</p><p class="nw-card__ex t-s">' + esc(it.text) + '</p></div></div></a>';
@@ -39,31 +76,29 @@
 
   function render() {
     var list = filtered(), clean = isClean();
+    if (clean) list = list.filter(function (it) { return !it.featured; });
     var count = Math.max(1, Math.ceil(list.length / PER));
     if (state.page > count) state.page = count;
+    feat.hidden = !clean || state.page > 1;
     var shown = list.slice((state.page - 1) * PER, state.page * PER);
     grid.innerHTML = shown.map(card).join('');
-    grid.hidden = !shown.length; empty.hidden = !!shown.length; pag.hidden = !shown.length;
+    grid.hidden = !shown.length; empty.hidden = !!shown.length; pag.hidden = count < 2;
     var html = '';
-    if (clean) { // как в макете: 1 2 3 … 191
-      for (var i = 1; i <= count; i++) html += pageBtn(i);
-      html += '<span class="nw-page nw-page--dots" aria-hidden="true">…</span><button type="button" class="nw-page" data-p="' + TOTAL + '" aria-label="Страница ' + TOTAL + '" disabled>' + TOTAL + '</button>';
-    } else {
-      for (var j = 1; j <= count; j++) html += pageBtn(j);
-    }
+    for (var i = 1; i <= count; i++) html += pageBtn(i);
     pages.innerHTML = html;
     prev.disabled = state.page <= 1;
     next.disabled = state.page >= count;
-    // переключатель типа, год скрыт у статей (у статей на проде нет архива по годам)
+    // тема без материалов выбранного типа недоступна, чтобы клик не вёл в пустоту
+    var has = function (cat) { return !cat || cat === state.cat || items.some(function (it) { return it.cat === cat && (!state.type || it.type === state.type); }); };
     $$('.nw-seg__b').forEach(function (b) { var on = b.getAttribute('data-type') === state.type; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
-    yearDd.hidden = state.type === 'article';
-    $$('.nw-chips > .nw-chip').forEach(function (c) { var on = c.getAttribute('data-cat') === state.cat; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+    $$('.nw-chips > .nw-chip').forEach(function (c) { var on = c.getAttribute('data-cat') === state.cat; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); c.disabled = !has(c.getAttribute('data-cat')); });
     var inMore = $$('.nw-chips .nw-menu__item').some(function (m) { return m.getAttribute('data-cat') === state.cat; });
     $('.nw-more').classList.toggle('is-on', inMore);
     $('.nw-more__label').textContent = inMore ? state.cat : 'Ещё';
-    $$('.nw-chips .nw-menu__item').forEach(function (m) { m.setAttribute('aria-checked', m.getAttribute('data-cat') === state.cat); });
-    $$('.nw-year .nw-menu__item').forEach(function (m) { m.setAttribute('aria-checked', m.getAttribute('data-year') === state.year); });
-    $('.nw-year__label').textContent = state.year ? state.year + '\u00a0год' : 'Все\u00a0время';
+    $$('.nw-chips .nw-menu__item').forEach(function (m) { m.setAttribute('aria-checked', m.getAttribute('data-cat') === state.cat); m.hidden = !has(m.getAttribute('data-cat')); });
+    $('.nw-more').disabled = !$$('.nw-chips .nw-menu__item').some(function (m) { return !m.hidden; });
+    $$('.nw-sort .nw-menu__item').forEach(function (m) { var on = m.getAttribute('data-sort') === state.sort; m.setAttribute('aria-checked', on); if (on) $('.nw-sort__label').textContent = m.textContent; });
+    renderPeriod();
     $$('.nw-pop').forEach(function (p) { p.classList.toggle('is-on', !!state.q && low(p.getAttribute('data-q')) === low(state.q)); });
     window.dispatchEvent(new Event('resize')); // proto.js пересчитывает высоту страницы
   }
@@ -78,25 +113,40 @@
   $$('.nw-seg__b').forEach(function (b) { b.addEventListener('click', function () { set('type', b.getAttribute('data-type')); }); });
   $$('.nw-chips > .nw-chip').forEach(function (c) { c.addEventListener('click', function () { set('cat', c.getAttribute('data-cat')); }); });
 
+  function closeAll(back) {
+    $$('.nw-dd.is-open').forEach(function (o) {
+      var b = o.querySelector('button'); o.classList.remove('is-open'); o.querySelector('.nw-menu').hidden = true; b.setAttribute('aria-expanded', 'false');
+      if (back) b.focus({ preventScroll: true });
+    });
+  }
   function dd(root, onPick) {
     var btn = root.querySelector('button'), menu = root.querySelector('.nw-menu');
-    var close = function () { root.classList.remove('is-open'); menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation(); var open = menu.hidden;
-      $$('.nw-dd').forEach(function (o) { o.classList.remove('is-open'); o.querySelector('.nw-menu').hidden = true; });
-      if (open) { root.classList.add('is-open'); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+    btn.addEventListener('click', function () {
+      var open = menu.hidden; closeAll();
+      if (open) { viewYear = ''; renderPeriod(); root.classList.add('is-open'); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
     });
-    menu.addEventListener('click', function (e) { var it = e.target.closest('.nw-menu__item'); if (!it) return; onPick(it); close(); });
-    document.addEventListener('click', function (e) { if (!root.contains(e.target)) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    if (onPick) menu.addEventListener('click', function (e) { var it = e.target.closest('.nw-menu__item'); if (!it) return; closeAll(true); onPick(it); });
   }
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nw-dd')) closeAll(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(true); });
   dd(moreDd, function (it) { set('cat', it.getAttribute('data-cat')); });
-  dd(yearDd, function (it) { set('year', it.getAttribute('data-year')); });
+  dd(sortDd, function (it) { set('sort', it.getAttribute('data-sort')); });
+  dd(periodDd);
 
-  var t;
-  input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { set('q', input.value); }, 150); });
-  $$('.nw-pop').forEach(function (p) { p.addEventListener('click', function () { input.value = p.textContent; set('q', p.getAttribute('data-q')); }); });
-  $('.nw-reset').addEventListener('click', function () { state = { type: '', cat: '', year: '', q: '', page: 1 }; input.value = ''; render(); });
+  // период: стрелки листают только годы с публикациями, выбор месяца или года закрывает панель
+  function pick(y, m) { closeAll(true); state.year = y; state.month = m; state.page = 1; render(); }
+  $$('.nw-pp .nw-arrow').forEach(function (b) { b.addEventListener('click', function () { viewYear = b.getAttribute('data-y'); renderPeriod(); }); });
+  $$('.nw-month').forEach(function (b) { b.addEventListener('click', function () { pick(viewYear, b.getAttribute('data-m')); }); });
+  $('.nw-pp__all').addEventListener('click', function () { pick(viewYear, ''); });
+  $('.nw-pp__reset').addEventListener('click', function () { pick('', ''); });
+
+  var t, search = function () { clearTimeout(t); if (state.q !== input.value) set('q', input.value); };
+  input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(search, 150); });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') search(); });
+  $('.nw-search__btn').addEventListener('click', function (e) { e.preventDefault(); search(); input.focus(); });
+  // повторный клик по запросу из «Часто ищут» снимает его
+  $$('.nw-pop').forEach(function (p) { p.addEventListener('click', function () { var on = p.classList.contains('is-on'); input.value = on ? '' : p.textContent; clearTimeout(t); set('q', on ? '' : p.getAttribute('data-q')); }); });
+  $('.nw-reset').addEventListener('click', function () { clearTimeout(t); state = fresh(); input.value = ''; render(); });
 
   pages.addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (b && !b.disabled && +b.getAttribute('data-p') !== state.page) go(+b.getAttribute('data-p')); });
   prev.addEventListener('click', function () { if (state.page > 1) go(state.page - 1); });
