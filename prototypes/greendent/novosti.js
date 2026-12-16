@@ -1,4 +1,4 @@
-// Новости и статьи / Список (Figma 2815:17718): тип, темы с «Ещё», сортировка, период (год или месяц), поиск, «Часто ищут», пагинация по 9.
+// Новости и статьи / Список (Figma 2815:17718, вид верха по 2970:10312): тип, темы с «Ещё», сортировка (кнопка скрыта в novosti.html), период (год или месяц), поиск, «Часто ищут», пагинация по 9.
 // Доступность месяцев, лет и тем считается из novosti-data.js. Главная карточка видна только в исходном виде списка, в остальных она в сетке.
 (function () {
   var items = NW_ITEMS, PER = 9, A = 'assets/novosti/nw-';
@@ -64,7 +64,7 @@
 
   function card(it) {
     return '<a class="nw-card" href="statya.html" data-type="' + it.type + '" data-cat="' + it.cat + '" data-date="' + it.date + '">' +
-      '<img class="nw-card__photo" src="' + A + it.img + '.webp" alt="" width="424" height="265" loading="lazy">' +
+      (it.img ? '<img class="nw-card__photo" src="' + A + it.img + '.webp" alt="" width="424" height="265" loading="lazy">' : '<span class="nw-card__photo nw-card__photo--none"><img src="assets/home/logo-flat.svg" alt="" width="120"></span>') +
       '<div class="nw-card__body"><div class="nw-card__text"><div class="nw-card__meta"><span class="nw-card__cat l-s">' + esc(it.cat) + '</span><span class="t-s">' + it.date + '</span></div>' +
       '<p class="nw-card__title h-xs">' + esc(it.title) + '</p><p class="nw-card__ex t-s">' + esc(it.text) + '</p></div></div></a>';
   }
