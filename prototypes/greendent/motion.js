@@ -69,8 +69,7 @@
     ['[data-name="stack / Academy text"]', '[data-name="stack / Academy media"]'], // Академия
     ['[data-name="stack / Subscribe body"]'],                                   // Подписка
     ['[data-name="row / Review strip"]'],                                       // Отзывы
-    ['[data-node-id="2111:756"]', '[data-node-id="2213:922"]'],                 // Блог
-    ['[data-node-id="2685:3864"]']                                              // Консультация
+    ['[data-node-id="2111:756"]', '[data-node-id="2213:922"]']                  // Блог
   ];
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {

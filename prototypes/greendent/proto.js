@@ -153,7 +153,7 @@
   (function markBleed() {
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     [page].concat([].slice.call(page.querySelectorAll('*'))).forEach(function (el) {
-      if (el.closest('.nav-layer')) return;
+      if (el.closest('.nav-layer, .bt-sec')) return; // низ bottom.css сам тянет фон до краёв окна
       var r = el.getBoundingClientRect(), L = (r.left - pr.left) / k, w = r.width / k;
       if (Math.abs(L) > 1 || Math.abs(w - W) > 1) return;
       var cs = getComputedStyle(el);
@@ -171,7 +171,7 @@
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     var box = function (el) { var r = el.getBoundingClientRect(); return { l: (r.left - pr.left) / k, w: r.width / k }; };
     var near = function (a, b) { return Math.abs(a - b) < 1.5; };
-    var skip = function (el) { return el.closest('.about, .contacts__block, .sv2, .cl2, .rv2, .gh, .sub2') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
+    var skip = function (el) { return el.closest('.about, .contacts__block, .sv2, .cl2, .rv2, .gh, .sub2, .bt-sec') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
     var all = [page].concat([].slice.call(page.querySelectorAll('*'))).concat(nav ? [nav].concat([].slice.call(nav.querySelectorAll('*'))) : []);
     var B = new Map(); all.forEach(function (el) { if (!(el instanceof SVGElement)) B.set(el, box(el)); });
     if (nav) B.set(nav, { l: NAV_X, w: parseFloat(nav.style.width) });
