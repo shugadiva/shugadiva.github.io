@@ -1,4 +1,4 @@
-// Проекты / Список / 1440 (Figma 2815:19191): фильтры (город, тип объекта, тип работ, год, число установок), сортировка, пагинация по 9 со стрелками, без «Показать ещё».
+// Проекты / Список / 1440 (Figma 2815:19191): фильтры (город, тип объекта, тип работ, специализация, год), сортировка, пагинация по 9 со стрелками, без «Показать ещё».
 // Данные PR_ITEMS в proekty-data.js. Карточка ведёт на proekt.html. Приём тот же, что в akcii.js: состояние в объекте, рендер сетки целиком, перерасчёт высоты через resize.
 (function () {
   var items = PR_ITEMS, PER = 9, A = 'assets/proekty/';
@@ -6,11 +6,10 @@
   var OBJ = { 'Клиники': 'Клиника', 'Диагностика': 'Диагностика', 'Медцентры': 'Медцентр' };
   var WORK = ['Под ключ', 'Поставка', 'Монтаж', 'Лицензирование'];
   var OPTS = {
-    year: [['Любой', null], ['2026', 2026], ['2025', 2025], ['2024', 2024], ['2023 и раньше', 2023]],
-    inst: [['Любое', null], ['1-2', 0], ['3-5', 1], ['6 и больше', 2]]
+    year: [['Любой', null], ['2026', 2026], ['2025', 2025], ['2024', 2024], ['2023 и раньше', 2023]]
   };
-  var INST = [[1, 2], [3, 5], [6, 99]];
-  var state = { city: null, type: null, work: null, year: null, inst: null, sort: 'new', page: 1 };
+  var SPEC = ['Кабинет рентгена', 'Исследования', 'Стерилизация', 'Лечение'];
+  var state = { city: null, type: null, work: null, spec: null, year: null, sort: 'new', page: 1 };
   items.forEach(function (it, i) { it.k = i; });
 
   var nb = function (s) { return String(s).replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 ').replace(/(\d) (?=[а-я])/g, '$1 '); };
@@ -23,7 +22,7 @@
     type: function (it, v) { return it.type === v; },
     year: function (it, v) { return v === 2023 ? it.y <= 2023 : it.y === v; },
     work: function (it, v) { return it.w.toLowerCase().indexOf(v.toLowerCase()) >= 0; },
-    inst: function (it, v) { var r = INST[v]; return it.n >= r[0] && it.n <= r[1]; }
+    spec: function (it, v) { return it.s.indexOf(v) >= 0; }
   };
   function match(it, skip) {
     for (var f in tests) if (f !== skip && state[f] !== null && !tests[f](it, state[f])) return false;
@@ -31,19 +30,19 @@
   }
   function list() {
     var l = items.filter(function (it) { return match(it); });
-    var by = { new: function (a, b) { return a.k - b.k; }, old: function (a, b) { return a.y - b.y || b.k - a.k; }, inst: function (a, b) { return b.n - a.n || a.k - b.k; } }[state.sort];
+    var by = { new: function (a, b) { return a.k - b.k; }, old: function (a, b) { return a.y - b.y || b.k - a.k; } }[state.sort];
     return l.sort(by);
   }
   function count(f, v) { var o = state[f]; state[f] = v; var n = items.filter(function (it) { return match(it); }).length; state[f] = o; return n; }
 
   function card(it) {
-    var desc = it.c + ', ' + it.y + ', ' + it.n + ' ' + plural(it.n, 'установка', 'установки', 'установок');
+    var desc = it.c + ', ' + it.y;
     var photo = it.img
       ? '<div class="pr-card__photo"><img src="' + A + 'p-' + it.img + '.webp?v=2" alt="" width="312" height="224" loading="lazy"></div>'
       : '<div class="pr-card__photo pr-card__photo--empty" data-name="photo / placeholder"><img src="' + A + 'icon-clinic.svg" alt="" width="48" height="48"></div>';
     return '<a class="pr-card" href="proekt.html" data-name="Clinic card"' + (it.id ? ' data-node-id="' + it.id + '"' : '') + '>' + photo +
-      '<div class="pr-card__body"><div class="pr-card__text"><h3 class="pr-card__title h-s">' + esc(it.t) + '</h3><p class="pr-card__desc t-s">' + esc(desc) + '</p></div>' +
-      '<dl class="pr-card__details" data-name="stack / details"><div class="pr-card__row"><dt>Тип&nbsp;объекта</dt><dd>' + esc(OBJ[it.type]) + '</dd></div>' +
+      '<div class="pr-card__body"><div class="pr-card__text"><h3 class="pr-card__title h-s">' + esc(it.t) + '</h3><p class="pr-card__desc t-m">' + esc(desc) + '</p></div>' +
+      '<dl class="pr-card__details t-m" data-name="stack / details"><div class="pr-card__row"><dt>Тип&nbsp;объекта</dt><dd>' + esc(OBJ[it.type]) + '</dd></div>' +
       '<div class="pr-card__row"><dt>Состав работ</dt><dd>' + esc(it.w) + '</dd></div></dl></div></a>';
   }
 
@@ -86,7 +85,7 @@
     if (window.lenis) window.lenis.scrollTo(y, { duration: .8 }); else window.scrollTo({ top: y, behavior: 'smooth' });
   }
 
-  // чипы: «Все»/«Любой»/«Любое» = null; счётчики пересчитываются с учётом остальных фильтров
+  // чипы: «Все»/«Любой» = null; счётчики пересчитываются с учётом остальных фильтров
   var rows = {};
   [].slice.call(document.querySelectorAll('.pr-chips')).forEach(function (r) { rows[r.dataset.f] = r; });
   function chip(f, v, label, n) {
@@ -95,7 +94,8 @@
   function chipsBuild() {
     rows.type.innerHTML = chip('type', null, 'Все') + TYPES.map(function (t) { return chip('type', t, t, 0); }).join('');
     rows.work.innerHTML = chip('work', null, 'Все') + WORK.map(function (t) { return chip('work', t, nb(t)); }).join('');
-    // год и число установок: выпадашки select / Любой, select / Любое (2898:3686, 2898:3689)
+    rows.spec.innerHTML = chip('spec', null, 'Все') + SPEC.map(function (t) { return chip('spec', t, nb(t)); }).join('');
+    // год: выпадашка select / Любой (2898:3686)
     [].slice.call(document.querySelectorAll('.pr-dd--opt')).forEach(function (d) {
       var f = d.dataset.f, lab = d.parentNode.querySelector('.pr-group__title').id;
       d.innerHTML = '<button type="button" class="pr-select l-s" aria-haspopup="menu" aria-expanded="false" aria-labelledby="' + lab + ' pr-' + f + '-v"><span id="pr-' + f + '-v">' + OPTS[f][0][0] + '</span><img src="assets/proekty/chevron.svg" alt="" width="16" height="16"></button>' +
@@ -104,7 +104,7 @@
         }).join('') + '</div>';
     });
   }
-  function val(b) { var v = b.dataset.v; if (v === '') return null; return b.dataset.f === 'type' || b.dataset.f === 'work' ? v : +v; }
+  function val(b) { var v = b.dataset.v; if (v === '') return null; return v; }
   function optSync() {
     [].slice.call(document.querySelectorAll('[data-of]')).forEach(function (b) {
       var f = b.dataset.of, v = b.dataset.ov === '' ? null : +b.dataset.ov, on = state[f] === v, c = count(f, v);
@@ -122,7 +122,7 @@
       b.disabled = !on && c === 0;
     });
     optSync(); citySync();
-    reset.disabled = state.city === null && state.type === null && state.work === null && state.year === null && state.inst === null;
+    reset.disabled = state.city === null && state.type === null && state.work === null && state.spec === null && state.year === null;
   }
   function set(f, v) { state[f] = v; state.page = 1; render(true); }
   document.addEventListener('click', function (e) {
@@ -131,7 +131,7 @@
     var o = e.target.closest('[data-of]'); if (o) { var dd = o.closest('.pr-dd'); closeAll(); dd.querySelector('.pr-select').focus({ preventScroll: true }); set(o.dataset.of, o.dataset.ov === '' ? null : +o.dataset.ov); }
     var c = e.target.closest('[data-map-city]'); if (c) { e.preventDefault(); closeAll(); set('city', c.dataset.mapCity); toList(); }
   });
-  function resetAll() { state.city = state.type = state.work = state.year = state.inst = null; state.page = 1; render(true); }
+  function resetAll() { state.city = state.type = state.work = state.spec = state.year = null; state.page = 1; render(true); }
   reset.addEventListener('click', resetAll);
 
   // выпадашки: город и сортировка (как «Ещё» и сортировка в акциях)

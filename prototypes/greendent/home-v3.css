@@ -1,0 +1,82 @@
+/* Главная, сверка с макетом «Home / 1440 / v2» 2359:3751 (17.12.2026). Подключается последним, только на index.html.
+   Правила поверх proto.css: там размеры прошлых кругов с !important, поэтому !important и здесь. */
+
+/* Text/M 16/20 там, где раньше стоял Text/S 14/16 */
+.cl2-card__desc, .stat-card__unit, .stat-card__desc, .rating-badge__caption, .rv2-card__meta, .ct3 .ct3-label,
+.page [data-node-id="2032:198"] [data-name="row / meta"] p, .academy__address,
+#blog-news [data-name="stack / text"] > p:last-child, #blog-articles [data-name="stack / text"] > p:last-child {
+  font-family: 'Mazzard:M Regular', sans-serif !important; font-weight: 400 !important;
+  font-size: 16px !important; line-height: 20px !important; letter-spacing: -.32px !important;
+}
+
+/* точки bg / dots: шаг 24 × 25.346, точка 4 × 4.225, dark 8%, растворяются по эллипсу. Слой 1420, а не 1440:
+   markBleed в proto.js растягивает пустые слои шириной ровно в страницу, и рисунок бы поплыл */
+.hv-dots { position: absolute; left: calc(50% - 710px); width: 1420px; height: 663.3px; opacity: .08; pointer-events: none;
+  --cy: 193.4px; --ry: 232px;
+  background: radial-gradient(ellipse 2px 2.11px at 2px 2.11px, var(--color-surface-dark, #00373c) 88%, transparent 100%) 0 0 / 24px 25.346px;
+  -webkit-mask-image: radial-gradient(ellipse 715px var(--ry) at 50% var(--cy), #000, transparent);
+  mask-image: radial-gradient(ellipse 715px var(--ry) at 50% var(--cy), #000, transparent); }
+.hv-dots--about { top: 10.6px; }
+.hv-dots--clinics { top: 525.6px; z-index: -1; --cy: 308.1px; --ry: 362.5px; } /* 3419:1298, маска высотой 1000 */
+.hv-dots--reviews { top: 134.6px; } /* 3418:1298 */
+
+/* свечение тёмных карточек: shape / glow soft, blur 120 = CSS 60 */
+.hv-glow { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: visible; pointer-events: none; filter: blur(60px); }
+.hv-glow--cta { opacity: .2; z-index: -1; transform: matrix(.9345, -.3561, .4736, .8808, 216, -87.31); }
+.hv-glow--promo { opacity: .35; transform: matrix(.9026, -.4305, .3947, .9188, 216, -235.31); }
+
+/* Акции 2359:3816: до меты 20; фото микроскопа закрывает рамку целиком (кроп 1.1078) */
+.page [data-node-id="2032:198"] [data-name="stack / content"] { gap: 20px !important; }
+.page [data-node-id="2032:238"] [data-name="photo / image"] img { left: 35.96px !important; top: 29px !important; width: 232px !important; height: 232px !important; }
+
+/* Услуги 2359:3846: «Подробнее» и стрелка без зазора; знак CTA на 1 ниже */
+.sv2-row__link { gap: 0 !important; }
+.sv2-cta .sv2-cta__mark { margin-top: 1px; }
+
+/* Проекты 2359:3890 */
+.cl2-card { box-shadow: 0 8px 24px rgba(0, 55, 60, .02) !important; } /* Glass/card */
+
+/* О компании 2359:3919: Display 60/60, лид 720, карточки 208 с y 404, секция 676 */
+.about { height: calc(676px + var(--pin)) !important; }
+.about__stage { height: 676px !important; }
+.about__head { height: 300px; }
+.about__title { font-size: 60px !important; line-height: 60px !important; letter-spacing: -3px !important; }
+.about__lead { width: 720px !important; }
+.about__row { top: 404px !important; align-items: stretch; }
+.about .stat-card { height: auto; min-height: 208px; }
+.stat-card__top { gap: 4px; }
+
+/* Подписка 2619:1902: секция 602, карточка 474, поле 480, согласия в один ряд по краям поля */
+.sub2 { height: 602px !important; }
+.sub2__banner { height: 474px; padding: 48px 0; }
+.sub2__glow--soft { top: 458px; } .sub2__glow--lime { top: 518px; }
+.sub2__orbit { top: 61.5px; }
+.sub2__body, .sub2__form { width: 480px !important; }
+.sub2__title { width: 400px; font-size: 36px !important; line-height: 40px !important; letter-spacing: -1.8px !important; }
+.sub2__form { gap: 16px; }
+.sub2__consents { flex-direction: row; justify-content: space-between; gap: 20px; }
+.sub2__consents > [data-name="Checkbox"] { width: auto; }
+.sub2__consent { white-space: nowrap; }
+
+/* Блог 2359:3995 и 2360:2515: Article card 320×364, паддинг 6, фото 308×192.5 радиус 6 */
+#blog-news > [data-name="row / Новости cards"], #blog-articles > [data-name="row / Статьи cards"] { height: 364px !important; }
+#blog-news > [data-name="row / Новости cards"] > * { height: 364px !important; }
+.page [data-name="Article card"] { padding: 6px; }
+.page [data-name="Article card"] [data-name="photo"] { height: auto !important; aspect-ratio: 308 / 192.5; border-radius: 6px !important; }
+.page [data-name="Article card"] [data-name="photo"] * { border-radius: 6px; }
+#blog-articles [data-name="stack / text"] > p:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.page [data-node-id="2111:760"], .page [data-node-id="2207:951"] { width: 150px !important; } /* «Все материалы»; 129 под «Все новости» осталось из proto */
+
+/* Оценка 2521:7122: браузер рисует знаки уже Figma, держим колонки макета 39 и 188 */
+.rating-badge__score { width: 39px; }
+.rating-badge__caption { width: 188px; }
+.stat-card__top { gap: 8px; }
+
+/* Волна Контактов: fade / crown soft 2461:4998 в макете 50% */
+.ct3-cover::before { opacity: .5; }
+
+/* Карта: 768 на 1440, уже тянется до правого поля (при 1280 выходила за край страницы на 80) */
+.ct3 .ct3-map { flex: 1 1 0; min-width: 0; }
+.ct3 .ct3-map__img { width: 100%; max-width: none; object-fit: cover; }
+/* на 1280 заголовок новости не влезает в строку: переносим, а не режем многоточием */
+#blog-news [data-name="stack / text"] > p:nth-child(2) { white-space: normal !important; }

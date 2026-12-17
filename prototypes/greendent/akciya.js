@@ -1,23 +1,30 @@
-// Акции / Страница акции / 1440 (Figma 2901:4592): «В корзину» в карточках «Товары по акции», шапка.
+// Акции / Страница акции / 1440 (Figma 2901:4592): «В корзину», карусель «Другие акции», шапка.
 // Модалку заявки (.js-lead-open, «Консультация» в шапке) открывает proto.js.
 (function () {
-  // «В корзину»: только отклик в прототипе, настоящей корзины нет; «Подробнее» никуда не ведёт, как на «Акциях»
-  var cards = document.querySelector('.ap-cards');
-  if (cards) cards.addEventListener('click', function (e) {
-    if (e.target.closest('.js-details')) { e.preventDefault(); return; }
-    var c = e.target.closest('.js-cart');
-    if (!c) return;
-    c.classList.add('is-added'); c.textContent = 'В корзине';
-    clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('is-added'); c.textContent = 'В корзину'; }, 1600);
+  // «В корзину»: только отклик в прототипе, настоящей корзины нет
+  document.querySelector('.ap-top').addEventListener('click', function (e) {
+    var c = e.target.closest('.js-cart'); if (!c) return;
+    var l = c.querySelector('.js-cart__l');
+    c.style.minWidth = c.offsetWidth + 'px'; c.classList.add('is-added'); l.textContent = 'В\u00a0корзине';
+    clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('is-added'); l.textContent = 'В\u00a0корзину'; c.style.minWidth = ''; }, 1600);
   });
 
-  // «Смотреть 4 товара»: плавно к секции товаров через Lenis, если он есть
-  var go = document.querySelector('a[href="#products"]');
-  if (go) go.addEventListener('click', function (e) {
-    var t = document.getElementById('products');
-    if (!t || !window.lenis) return;
-    e.preventDefault(); window.lenis.scrollTo(t, { offset: -80 });
-  });
+  // «Другие акции»: стрелки двигают ряд на карточку, в конце ряд встаёт по правому полю
+  (function () {
+    var vp = document.querySelector('.ap-other-vp'), track = document.querySelector('.ap-other'), prev = document.querySelector('.js-prev'), next = document.querySelector('.js-next');
+    if (!vp || !track || !prev || !next) return;
+    var i = 0;
+    function set() {
+      var cs = getComputedStyle(vp), inner = vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var max = Math.max(0, track.scrollWidth - inner), step = track.children[0].offsetWidth + 16, last = Math.ceil(max / step);
+      i = Math.max(0, Math.min(i, last));
+      track.style.transform = i ? 'translateX(' + -Math.min(max, i * step) + 'px)' : '';
+      prev.disabled = i === 0; next.disabled = i === last;
+    }
+    prev.addEventListener('click', function () { i--; set(); });
+    next.addEventListener('click', function () { i++; set(); });
+    addEventListener('resize', set); set();
+  })();
 
   // шапка тёмнеет после тёмной полосы 200, как на «Акциях» (proto.js считает по герою главной, переопределяем после него)
   var nav = document.querySelector('.nav-layer .gh');

@@ -227,7 +227,7 @@
   var about = document.querySelector('.about');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   if (about) {
-    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = 672;
+    var cards = [].slice.call(about.querySelectorAll('.stat-card')), stage = about.querySelector('.about__stage'), STAGE_H = stage.offsetHeight;
     // cubic-bezier(.2,0,0,1): x(t) решаем Ньютоном, отдаём y
     var bez = function (x) {
       var x1 = .2, y1 = 0, x2 = 0, y2 = 1, t = x;

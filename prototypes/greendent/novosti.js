@@ -1,7 +1,7 @@
 // Новости и статьи / Список (Figma 2815:17718, вид верха по 2970:10312): тип, темы с «Ещё», сортировка (кнопка скрыта в novosti.html), период (год или месяц), поиск, «Часто ищут», пагинация по 9.
 // Доступность месяцев, лет и тем считается из novosti-data.js. Главная карточка видна только в исходном виде списка, в остальных она в сетке.
 (function () {
-  var items = NW_ITEMS, PER = 9, A = 'assets/novosti/nw-';
+  var items = NW_ITEMS, PER = 9, PROD_PAGES = 191, A = 'assets/novosti/nw-';
   var MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
   var q = new URLSearchParams(location.search);
   var fresh = function () { return { type: '', cat: '', year: '', month: '', q: '', sort: 'new', page: 1 }; };
@@ -12,7 +12,7 @@
   var input = $('.nw-search input'), feat = $('.nw-feat'), periodDd = $('.nw-period'), sortDd = $('.nw-sort'), moreDd = $('.nw-chips .nw-dd');
 
   // висячие короткие слова: пробел после русского слова до трёх букв и между числом и словом неразрывный
-  var nb = function (s) { return String(s).replace(/(^|[\s ])([А-Яа-яЁё]{1,3}|\d+) /g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 '); };
+  var nb = function (s) { return String(s).replace(/Green Dent Academy/g, 'Green\u00a0Dent\u00a0Academy').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}|\d+) /g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 '); };
   var esc = function (s) { return nb(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var low = function (s) { return String(s).toLowerCase().replace(/ё/g, 'е'); };
 
@@ -66,7 +66,7 @@
     return '<a class="nw-card" href="statya.html" data-type="' + it.type + '" data-cat="' + it.cat + '" data-date="' + it.date + '">' +
       (it.img ? '<img class="nw-card__photo" src="' + A + it.img + '.webp" alt="" width="424" height="265" loading="lazy">' : '<span class="nw-card__photo nw-card__photo--none"><img src="assets/home/logo-flat.svg" alt="" width="120"></span>') +
       '<div class="nw-card__body"><div class="nw-card__text"><div class="nw-card__meta"><span class="nw-card__cat l-s">' + esc(it.cat) + '</span><span class="t-s">' + it.date + '</span></div>' +
-      '<p class="nw-card__title h-xs">' + esc(it.title) + '</p><p class="nw-card__ex t-s">' + esc(it.text) + '</p></div></div></a>';
+      '<p class="nw-card__title h-xs">' + esc(it.title) + '</p><p class="nw-card__ex t-m">' + esc(it.text) + '</p></div></div></a>';
   }
 
   function pageBtn(n) {
@@ -74,17 +74,30 @@
     return '<button type="button" class="nw-page' + (on ? ' is-on' : '') + '" data-p="' + n + '"' + (on ? ' aria-current="page"' : '') + ' aria-label="Страница ' + n + '">' + n + '</button>';
   }
 
+  // номера: до шести страниц все подряд, больше: первая, три вокруг текущей, последняя; 0 = многоточие
+  function pageList(p, count) {
+    var i, a = [];
+    if (count <= 6) { for (i = 1; i <= count; i++) a.push(i); return a; }
+    var lo = Math.max(1, Math.min(p - 1, count - 2)), hi = lo + 2;
+    if (lo > 1) a.push(1); if (lo > 2) a.push(0);
+    for (i = lo; i <= hi; i++) a.push(i);
+    if (hi < count - 1) a.push(0); if (hi < count) a.push(count);
+    return a;
+  }
+
   function render() {
     var list = filtered(), clean = isClean();
-    if (clean) list = list.filter(function (it) { return !it.featured; });
-    var count = Math.max(1, Math.ceil(list.length / PER));
+    // исходный вид: первой страницей девять карточек макета (top), дальше по датам
+    if (clean) { list = list.filter(function (it) { return !it.featured; }); list = list.filter(function (it) { return it.top; }).concat(list.filter(function (it) { return !it.top; })); }
+    // в исходном виде страниц столько, сколько на проде (191, 2896:3516); материалов в прототипе меньше, дальше они идут по кругу
+    var real = Math.max(1, Math.ceil(list.length / PER)), count = clean ? PROD_PAGES : real;
     if (state.page > count) state.page = count;
     feat.hidden = !clean || state.page > 1;
-    var shown = list.slice((state.page - 1) * PER, state.page * PER);
+    var from = (state.page - 1) % real, shown = list.slice(from * PER, (from + 1) * PER);
     grid.innerHTML = shown.map(card).join('');
     grid.hidden = !shown.length; empty.hidden = !!shown.length; pag.hidden = count < 2;
     var html = '';
-    for (var i = 1; i <= count; i++) html += pageBtn(i);
+    pageList(state.page, count).forEach(function (n) { html += n ? pageBtn(n) : '<span class="nw-page nw-page--dots" aria-hidden="true">…</span>'; });
     pages.innerHTML = html;
     prev.disabled = state.page <= 1;
     next.disabled = state.page >= count;

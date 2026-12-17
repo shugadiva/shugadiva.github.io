@@ -23,6 +23,16 @@
   if (window.lenis) window.lenis.on('scroll', sync);
   sync();
 
+  // «Читайте также»: стрелки листают ленту на карточку, на краях неактивны
+  var strip = document.querySelector('.nw-related__row'), rp = document.querySelector('.nw-rel-prev'), rn = document.querySelector('.nw-rel-next');
+  var ends = function () { var max = strip.scrollWidth - strip.clientWidth; rp.disabled = strip.scrollLeft <= 1; rn.disabled = strip.scrollLeft >= max - 1; };
+  var step = function (d) { var c = strip.children; strip.scrollBy({ left: d * (c[1].offsetLeft - c[0].offsetLeft), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  rp.addEventListener('click', function () { step(-1); });
+  rn.addEventListener('click', function () { step(1); });
+  strip.addEventListener('scroll', ends, { passive: true });
+  addEventListener('resize', ends);
+  ends();
+
   var copy = document.querySelector('.nw-copy'), label = copy.textContent, timer;
   copy.addEventListener('click', function () {
     var done = function () { copy.textContent = 'Ссылка скопирована'; clearTimeout(timer); timer = setTimeout(function () { copy.textContent = label; }, 2000); };

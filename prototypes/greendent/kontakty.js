@@ -41,6 +41,58 @@
   });
   form.elements.agree.addEventListener('change', function () { if (touched.agree) { checkAgree(); refit(); } });
 
+  // «Тема обращения» (3262:7016, 3262:7084): список тем, ввод фильтрует его; нет точного совпадения, значит строка «Вписать «…»»
+  var TOPICS = ['Покупка оборудования', 'Проектирование', 'Лицензирование', 'Лизинг', 'Доставка', 'Сервис'];
+  var sel = form.querySelector('.kt-sel'), topic = form.elements.topic, list = sel.querySelector('.kt-sel__list'), topicValue = '', opts = [], active = 0, typed = false;
+  var low = function (s) { return s.trim().toLowerCase().replace(/ё/g, 'е'); };
+  function drawTopics() {
+    var v = typed ? topic.value.trim() : '', q = low(v);
+    opts = TOPICS.filter(function (t) { return !q || low(t).indexOf(q) >= 0; }).map(function (t) { return { value: t, label: t }; });
+    if (q && !TOPICS.some(function (t) { return low(t) === q; })) opts.push({ value: v, label: 'Вписать «' + v + '»' });
+    active = Math.max(0, Math.min(active, opts.length - 1));
+    list.textContent = '';
+    opts.forEach(function (o, i) {
+      var li = document.createElement('li'); li.className = 'kt-sel__opt' + (i === active ? ' is-active' : ''); li.id = 'kt-topic-' + i;
+      li.setAttribute('role', 'option'); li.setAttribute('aria-selected', o.value === topicValue); li.textContent = o.label; list.appendChild(li);
+    });
+    topic.setAttribute('aria-activedescendant', 'kt-topic-' + active);
+  }
+  function setActive(i) {
+    active = i;
+    [].forEach.call(list.children, function (li, k) { li.classList.toggle('is-active', k === i); });
+    topic.setAttribute('aria-activedescendant', 'kt-topic-' + i);
+  }
+  function openTopics() {
+    if (!list.hidden) return;
+    typed = false; active = Math.max(0, TOPICS.indexOf(topicValue)); drawTopics();
+    list.hidden = false; sel.classList.add('is-open'); topic.placeholder = 'Выберите или впишите'; topic.setAttribute('aria-expanded', 'true');
+  }
+  // закрытие: введённый текст остаётся своей темой, пустое поле сбрасывает выбор
+  function closeTopics(value) {
+    if (list.hidden) return;
+    topicValue = value === undefined ? topic.value.trim() : value; topic.value = topicValue;
+    list.hidden = true; sel.classList.remove('is-open'); sel.classList.toggle('is-filled', !!topicValue);
+    topic.placeholder = 'Тема обращения'; topic.setAttribute('aria-expanded', 'false'); topic.removeAttribute('aria-activedescendant');
+  }
+  topic.addEventListener('focus', openTopics);
+  topic.addEventListener('blur', function () { closeTopics(); });
+  topic.addEventListener('input', function () { openTopics(); typed = true; active = 0; drawTopics(); });
+  topic.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (list.hidden) { openTopics(); return; }
+      setActive((active + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length);
+    } else if (e.key === 'Enter' && !list.hidden) { e.preventDefault(); closeTopics(opts[active].value); }
+    else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); closeTopics(topicValue); }
+  });
+  // клик по открытому полю закрывает список, по закрытому открывает
+  sel.querySelector('.kt-f__box').addEventListener('mousedown', function (e) {
+    if (document.activeElement !== topic) return;
+    if (list.hidden) openTopics(); else if (e.target !== topic) { e.preventDefault(); closeTopics(); }
+  });
+  list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  list.addEventListener('mousemove', function (e) { var li = e.target.closest('li'); if (li) setActive([].indexOf.call(list.children, li)); });
+  list.addEventListener('click', function (e) { var li = e.target.closest('li'); if (li) closeTopics(opts[[].indexOf.call(list.children, li)].value); });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var bad = [];
@@ -57,7 +109,7 @@
         '<button type="button" class="kt-btn l-m">Отправить ещё одну<span class="kt-btn__circle"><img alt="" src="assets/home/header-chevron-right.svg?v=1" width="16" height="16"></span></button>';
       form.hidden = true; form.after(ok); ok.focus({ preventScroll: true }); refit();
       ok.querySelector('button').addEventListener('click', function () {
-        ok.remove(); form.reset(); touched = {}; btn.removeAttribute('aria-busy');
+        ok.remove(); form.reset(); topicValue = ''; sel.classList.remove('is-filled'); touched = {}; btn.removeAttribute('aria-busy');
         form.querySelectorAll('.is-error').forEach(function (el) { el.classList.remove('is-error'); });
         form.hidden = false; refit(); form.elements.name.focus({ preventScroll: true });
       });

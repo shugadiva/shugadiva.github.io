@@ -3,7 +3,7 @@
   var P = 'assets/proekt/';
   // порядок лайтбокса: главное фото, 6 плиток галереи по макету, остальные фото проекта с прода (mos.greendent.ru/projects/15170/) без повторов
   var PH = ['main', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'lb01', 'lb02', 'lb03', 'lb04', 'lb05', 'lb07', 'lb08', 'lb09', 'lb11'];
-  function ver(n) { return /^g\d$|^main$/.test(n) ? '?v=2' : ''; }
+  function ver(n) { return /^g\d$|^main$/.test(n) ? n === 'main' ? '?v=3' : '?v=2' : ''; }
   var lb = document.getElementById('pj-lb'), img = lb.querySelector('.pj-lb__img'), cap = lb.querySelector('.pj-lb__n'), cur = 0, back = null;
   function show(i) { cur = (i + PH.length) % PH.length; img.src = P + PH[cur] + '.webp' + ver(PH[cur]); img.alt = 'Стоун Дент, фото ' + (cur + 1); cap.textContent = (cur + 1) + ' из ' + PH.length; }
   function open(i) {
@@ -40,6 +40,17 @@
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   });
+
+  // карусель «Что поставили»: стрелка листает на одну карточку, на краях гаснет (3262:6935)
+  var eq = document.querySelector('.pj-eq'), eqP = document.querySelector('.pj-eq-prev'), eqN = document.querySelector('.pj-eq-next');
+  function eqSync() { var max = eq.scrollWidth - eq.clientWidth; eqP.disabled = eq.scrollLeft < 2; eqN.disabled = eq.scrollLeft > max - 2; }
+  function eqStep(d) {
+    var c = eq.querySelectorAll('.pj-prod'), w = c[1].offsetLeft - c[0].offsetLeft, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    eq.scrollTo({ left: (Math.round(eq.scrollLeft / w) + d) * w, behavior: still ? 'auto' : 'smooth' });
+  }
+  eqP.addEventListener('click', function () { eqStep(-1); });
+  eqN.addEventListener('click', function () { eqStep(1); });
+  eq.addEventListener('scroll', eqSync, { passive: true }); addEventListener('resize', eqSync); eqSync();
 
   // шапка тёмнеет после тёмной полосы 200, как на акциях
   var nav = document.querySelector('.nav-layer .gh');

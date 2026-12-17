@@ -24,21 +24,23 @@
 .kt-glow--l { width: 640px; height: 160px; background: rgba(223,253,181,.3); }
 
 /* section / Enquiry 2727:14583: surface/dark, низ r40, паддинги 16/56/100, гэп 64 */
-.kt-enq { position: relative; isolation: isolate; overflow: hidden; background: var(--dark); border-radius: 0 0 40px 40px; padding: 16px 56px 100px; display: flex; flex-direction: column; gap: 64px; }
-.kt-enq > .kt-glow, .kt-enq__crown { z-index: -1; }
-.kt-enq__crown { position: absolute; left: 810px; top: 139px; width: 682px; height: 421px; pointer-events: none; }
+.kt-enq { position: relative; isolation: isolate; overflow: hidden; background: var(--dark); border-radius: 0 0 40px 40px; padding: 16px var(--gx, 56px) 100px; display: flex; flex-direction: column; gap: 64px; }
+.kt-enq__crown { position: absolute; left: calc(var(--bleed, 0px) + var(--pw, 1440px) - 630px); top: 139px; width: 682px; height: 421px; pointer-events: none; }
 .kt-enq__crown img { display: block; width: 100%; height: 100%; }
 .kt-enq__body { display: flex; flex-direction: column; gap: 48px; }
 .kt-enq__head { display: flex; flex-direction: column; gap: 16px; }
 .kt-enq__h1 { width: 768px; color: var(--on); }
 .kt-enq__h1 span, .kt-steps__h span { color: var(--on2); }
 .kt-enq__lead { width: 560px; color: var(--on2); }
-.kt-enq__row { display: flex; gap: 240px; align-items: flex-start; }
+.kt-enq__row { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
 
 /* stack / Channels 2727:14592 */
 .kt-ch { width: 432px; flex: none; }
 .kt-ch__row { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line-on); }
 .kt-ch__k { color: var(--on2); }
+.kt-ch__wa { display: flex; padding-top: 4px; }
+.kt-ch__wa a { display: inline-flex; align-items: center; gap: 8px; height: 20px; vertical-align: top; }
+.kt-ch__wa img { display: block; flex: none; }
 .kt-ch__v { color: var(--on); }
 .kt-ch__v a { transition: color .15s ease-out; }
 .kt-ch__v a:hover { color: var(--accent); }
@@ -58,12 +60,22 @@
 .kt-f__box:focus-within { box-shadow: inset 0 0 0 1px rgba(247,251,249,.5); }
 .kt-f__in { width: 100%; height: 20px; padding: 0; border: 0; outline: 0; background: none; color: var(--on); font: 400 16px/20px var(--fr); letter-spacing: -.32px; }
 .kt-f__in::placeholder { color: var(--on); opacity: 1; }
-.kt-f--area .kt-f__box { height: 96px; align-items: flex-start; padding: 14px 20px; border-radius: 12px; }
-.kt-f--area .kt-f__in { height: 68px; resize: none; }
-.kt-f--area .kt-f__in::placeholder { color: var(--on2); }
-.kt-f--select .kt-f__in { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 24px; }
-.kt-f--select .kt-f__in option { color: var(--t1); }
-.kt-f__chev { position: absolute; right: 20px; top: 16px; transform: rotate(90deg); pointer-events: none; }
+.kt-f--area .kt-f__box { height: 96px; align-items: flex-start; padding: 12px 20px; border-radius: 12px; }
+.kt-f--area .kt-f__in { height: 72px; resize: none; }
+/* Select / Тема обращения 3262:6921: закрыт, открыт (3262:7016), своя тема (3262:7084); список из строк 40, от поля 8 */
+.kt-sel { position: relative; }
+.kt-sel .kt-f__box { cursor: pointer; gap: 8px; }
+.kt-sel__val { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.kt-sel__label { display: none; color: var(--on); }
+.kt-sel.is-open .kt-sel__label, .kt-sel.is-filled .kt-sel__label { display: block; }
+.kt-sel.is-open .kt-f__box { box-shadow: inset 0 0 0 2px var(--on); }
+.kt-f__chev { display: block; flex: none; transform: rotate(90deg); }
+.kt-sel.is-open .kt-f__chev { transform: rotate(-90deg); }
+.kt-sel__list { position: absolute; z-index: 10; left: 0; right: 0; top: 56px; padding: 8px !important; box-sizing: border-box; list-style: none; border-radius: 12px; background: var(--page); color: var(--t1);
+  box-shadow: inset 0 0 0 1px rgba(0,55,60,.15), 0 2px 8px rgba(0,55,60,.03), 0 16px 40px -4px rgba(0,55,60,.06); }
+.kt-sel__list[hidden] { display: none; }
+.kt-sel__opt { display: flex; align-items: center; min-height: 40px; padding: 4px 12px; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
+.kt-sel__opt.is-active { background: var(--muted); }
 .kt-f__err { display: none; align-items: center; gap: 8px; padding-left: 20px; color: var(--err); }
 .kt-f__err img { display: block; flex: none; }
 .kt-f.is-error .kt-f__box { box-shadow: inset 0 0 0 1px var(--err); }
@@ -102,7 +114,7 @@
 .kt-steps__head { display: flex; flex-direction: column; gap: 24px; padding-top: 64px; width: 432px; }
 .kt-steps__h { color: var(--on); }
 .kt-steps { display: flex; gap: 16px; }
-.kt-step { width: 432px; flex: none; padding: 32px; border-radius: 24px; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--line-on), 0 8px 24px rgba(0,55,60,.02);
+.kt-step { flex: 1 1 0; min-width: 0; padding: 32px; border-radius: 24px; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--line-on), 0 8px 24px rgba(0,55,60,.02);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .kt-step__in { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; }
 .kt-step__n { color: var(--on2); }
@@ -110,8 +122,7 @@
 .kt-step__d { color: var(--on2); }
 
 /* section / Locations 2727:14776: surface/muted, паддинги 48/56, гэп 48 */
-.kt-loc { position: relative; isolation: isolate; overflow: hidden; background: var(--muted); padding: 48px 56px; display: flex; flex-direction: column; gap: 48px; }
-.kt-loc > .kt-glow { z-index: -1; }
+.kt-loc { position: relative; isolation: isolate; overflow: hidden; background: var(--muted); padding: 48px var(--gx, 56px); display: flex; flex-direction: column; gap: 48px; }
 .kt-loc__head { display: flex; flex-direction: column; gap: 24px; width: 432px; }
 .kt-loc__h { color: var(--t1); }
 .kt-loc__h span { color: var(--t2h); }
@@ -119,16 +130,16 @@
 .kt-loc__row { display: flex; gap: 16px; align-items: stretch; }
 .kt-places { width: 432px; flex: none; display: flex; flex-direction: column; gap: 16px; }
 .kt-place, .kt-cta { border-radius: 24px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 8px 24px rgba(0,55,60,.02); }
-.kt-place { display: flex; flex-direction: column; gap: 8px; padding: 32px; }
+.kt-place { flex: 1; box-sizing: border-box; min-height: 212px; display: flex; flex-direction: column; gap: 8px; padding: 32px; }
 .kt-place__title { display: flex; align-items: center; gap: 8px; color: var(--t1); }
 .kt-place__title img { display: block; flex: none; }
 .kt-place__addr { color: var(--t1); }
-.kt-place__meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 8px; }
+.kt-place__meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: auto; padding-top: 8px; }
 .kt-place__hours { color: var(--t2); }
 .kt-route { color: var(--t1); text-decoration: underline !important; text-underline-offset: 2px; text-decoration-thickness: 1px; border-radius: 2px; transition: color .15s ease-out; }
 .kt-route:hover { color: var(--t2); }
 .kt-map { flex: 1 1 0; min-width: 0; position: relative; border-radius: 12px; overflow: hidden; background: var(--page); }
-.kt-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.kt-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
 
 /* card / CTA 2868:3200 */
 .kt-cta { display: flex; align-items: center; justify-content: space-between; padding: 32px; }
@@ -148,5 +159,7 @@
 .kt-step { border: 1px solid var(--line-on); box-shadow: 0 8px 24px rgba(0,55,60,.02); }
 .kt-step__in { padding-top: 25px; }
 
-/* 10.12 сверка: у подвала в кадре верхние углы 40 */
-.kt [data-name="section / Footer"] { border-radius: 40px 40px 0 0; clip-path: inset(0 calc(-1 * var(--bleed, 0px)) round 40px 40px 0 0); } /* обрезка шире самого блока на --bleed: шире 1440 подвал до краёв окна, углы у краёв окна */
+/* свечение и коронка в слое до краёв окна, который сам их обрезает: иначе proto.js снимает обрезку у секций и они вылезают за экран */
+.kt-bg { position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(-1 * var(--bleed, 0px)); width: calc(var(--pw, 1440px) + 2 * var(--bleed, 0px)); overflow: hidden; pointer-events: none; }
+.is-fluid .kt .kt-bg.kt-bg { width: calc(var(--pw) + 2 * var(--bleed)) !important; overflow: hidden !important; }
+.kt-bg .kt-glow { margin-left: var(--bleed, 0px); }

@@ -3,7 +3,7 @@
 // «В корзину» на секунду показывает «В корзине», номера пагинации переключаются.
 (function () {
   // чипы: подсветка выбранного, «Ещё» показывает выбранную категорию в себе
-  var moreBtn = document.querySelector('.ak-chip--more'), moreLabel = 'Ещё 1';
+  var moreBtn = document.querySelector('.ak-chip--more'), moreLabel = 'Ещё\u00a01';
   function setCat(c, b) {
     [].slice.call(document.querySelectorAll('[data-cat]')).forEach(function (x) {
       var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on);
@@ -49,7 +49,7 @@
   });
 
   // «В корзину»: отклик в прототипе, настоящей корзины нет
-  document.querySelector('.ak-groups').addEventListener('click', function (e) {
+  document.querySelector('.ak-list').addEventListener('click', function (e) {
     var c = e.target.closest('.ak-tocart'); if (!c) return;
     c.classList.add('is-added'); c.setAttribute('aria-label', 'Добавлено в корзину');
     clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('is-added'); c.removeAttribute('aria-label'); }, 1600);

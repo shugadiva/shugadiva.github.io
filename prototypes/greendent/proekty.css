@@ -1,7 +1,7 @@
 /* Проекты / Список / 1440 (Figma 2815:19191): стили только этой страницы. Шапка, форма заявки, модалка и подвал берут home.css и proto.css главной */
 .pr { --dark: #00373c; --page: #f7fbf9; --muted: #e8ecea; --photo: #d9e2db; --t1: #00373c; --t2: #436b6e; --t-muted: #648586; --on: #f7fbf9; --on2: #adc0c0; --accent: #27de2e;
   --glass: rgba(247,251,249,.5); --glass-dark: rgba(0,55,60,.3); --b-on: rgba(247,251,249,.15); --grad: linear-gradient(180deg, #e8ecea 35.94%, #f7fbf9 100%);
-  --shadow-card: 0 2px 8px rgba(0,55,60,.03), 0 16px 40px -4px rgba(0,55,60,.06);
+  --shadow-card: 0 8px 24px rgba(0,55,60,.02);
   --fh: 'Mazzard:H Medium', sans-serif; --fm: 'Mazzard:M Medium', sans-serif; --fr: 'Mazzard:M Regular', sans-serif; }
 .pr-top, .pr-top *, .pr-list, .pr-list * { box-sizing: border-box; }
 :where(.pr-top, .pr-list) :where(p, h1, h2, h3, ul) { margin: 0; padding: 0; }
@@ -42,7 +42,7 @@
 /* card / Map 2815:21312: без подложки, точки и свечение прямо на hero */
 .pr-map { position: relative; isolation: isolate; width: 824px; height: 460px; flex: none; }
 .pr-map__dots { position: absolute; left: 131px; top: -55px; width: 689px; height: 497px; z-index: -1; pointer-events: none; }
-.pr-map__title { position: absolute; left: 88px; top: 2px; color: var(--on); }
+.pr-map__title { position: absolute; left: 80px; top: 2px; color: var(--on); }
 .pr-city { position: absolute; display: block; }
 .pr-city__halo { position: absolute; border-radius: 50%; background: var(--accent); opacity: .2; transition: transform .2s ease-out, opacity .2s ease-out; }
 .pr-city__dot { position: absolute; border-radius: 50%; background: var(--accent); }
@@ -54,7 +54,7 @@
 .pr-city__pulse { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); opacity: .12; pointer-events: none; }
 .pr-city__pill { position: absolute; display: inline-flex; align-items: center; height: 30px; padding: 6px 12px; border-radius: 999px; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--b-on);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--on); white-space: nowrap; }
-/* card / Project in city 2815:21346: светлое стекло surface/glass, обводка on-dark 15% входит в размер (strokesIncludedInLayout): border 1 снаружи паддинга 20 (текст с 21 как в макете), 236×154 */
+/* card / Project in city 2815:21346: светлое стекло surface/glass, обводка on-dark 15% входит в размер (strokesIncludedInLayout): border 1 снаружи паддинга 20 (текст с 21 как в макете), 236×158 */
 .pr-inmap { position: absolute; left: 80px; top: 282px; width: 236px; padding: 20px; border-radius: 12px; background: var(--page); border: 1px solid var(--b-on); box-shadow: 0 8px 24px rgba(0,55,60,.02);
   display: flex; flex-direction: column; gap: 12px; }
 .pr-inmap__meta { color: var(--t2); }
@@ -68,7 +68,7 @@
 .pr-btn--dark { background: var(--dark); color: var(--on); }
 
 /* section / Projects 2815:19244: градиент section-light, паддинги 64/56, гэп 40 */
-.pr-list { position: relative; z-index: 1; background: var(--grad); border-radius: 40px 40px 0 0; margin-top: -40px; padding: 64px 56px 40px; display: flex; flex-direction: column; gap: 40px; }
+.pr-list { position: relative; z-index: 1; background: var(--grad); border-radius: 40px 40px 0 0; margin: -40px 0; padding: 64px 56px 40px; display: flex; flex-direction: column; gap: 40px; }
 .pr-list__head { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
 .pr-list__head .sec-label { align-self: center; }
 .pr-list__title { color: var(--t1); }
@@ -99,10 +99,8 @@
 
 /* card / CTA Демозал 2907:4664: Theme=Dark, паддинги 20/24, верх и низ разнесены, свечение decor */
 .pr-demo { position: relative; isolation: isolate; overflow: hidden; height: 380px; padding: 20px 24px; border-radius: 12px; background: var(--dark); display: flex; flex-direction: column; justify-content: space-between; }
-/* decor I2907:4664;2550:1529: два blob-а из fillGeometry, матрица = group × shape, LAYER_BLUR 200 и 120 → blur 80 и 60 (зелёный подобран пробами пикселей против кадра, при 100 правый верх тусклее на 14) (FIGMA_TO_HTML, «Свечения», п.2) */
-.pr-demo__glow { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; pointer-events: none; transform-origin: 0 0; }
-.pr-demo__glow--green { opacity: .7; filter: blur(80px); }
-.pr-demo__glow--lime { filter: blur(60px); }
+/* decor I2907:4664;2550:1529: видна одна фигура shape / glow soft, #5ddf74 20%, LAYER_BLUR 120 → blur 60 */
+.pr-demo__glow { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; pointer-events: none; transform-origin: 0 0; opacity: .2; filter: blur(60px); }
 .pr-demo__top { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .pr-demo__tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--b-on); color: var(--on); }
 .pr-demo__title { color: var(--on); }
@@ -144,10 +142,10 @@
 .pr-card__body { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
 .pr-card__text { display: flex; flex-direction: column; gap: 12px; }
 /* Clinic card Details=True (F77): разделитель border/subtle сверху, строки «Тип объекта» и «Состав работ», значение справа */
-.pr-card__details { margin: 0; padding-top: 12px; border-top: 1px solid rgba(0,55,60,.15); display: flex; flex-direction: column; gap: 8px; font: 400 14px/16px var(--fr); }
+.pr-card__details { margin: 0; padding-top: 12px; border-top: 1px solid rgba(0,55,60,.15); display: flex; flex-direction: column; gap: 8px; }
 .pr-card__row { display: flex; gap: 16px; justify-content: space-between; }
 .pr-card__row dt { flex: none; color: var(--t2); }
-.pr-card__row dd { margin: 0; min-width: 0; text-align: right; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-card__row dd { margin: 0; min-width: 0; text-align: right; color: var(--t1); }
 .pr-card__title { color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pr-card__desc { color: var(--t2); }
 .pr-empty { grid-column: 1 / -1; padding: 64px 0; text-align: center; color: var(--t2); display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -195,3 +193,13 @@
 .pr-lead__check .check-input:checked + .pr-lead__box::after { content: ""; position: absolute; left: 4px; top: 1.5px; width: 4px; height: 7px; border: solid var(--dark); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .pr-lead__check .check-input:focus-visible + .pr-lead__box { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pr-lead__check u { text-underline-position: from-font; color: var(--on); }
+
+
+/* резина 1220…1440 (proto.js даёт --gx поле и --pw ширину страницы): сетка делит ширину, карта прижата вправо и заходит своим пустым левым полем под текст; на 1440 размеры кадра один в один */
+.pr-top__panel { width: var(--pw, 1440px); padding-left: var(--gx, 56px); }
+.pr-hero { position: relative; }
+.pr-map { position: absolute; right: 0; top: 0; }
+.pr-hero__text { position: relative; z-index: 1; width: min(512px, calc(var(--pw, 1440px) - var(--gx, 56px) - 744px)); }
+.pr-list { padding-left: var(--gx, 56px); padding-right: var(--gx, 56px); }
+.pr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pr-card__photo { width: auto; }

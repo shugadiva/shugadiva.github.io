@@ -78,6 +78,6 @@
 @media (prefers-reduced-motion: reduce) { .bt .bt__glow { animation: none !important; } .bt * { transition: none !important; } }
 
 /* успех отправки: на месте формы, по центру, высота блока не прыгает */
-.bt__consult > [data-node-id="2050:807"] { align-self: center; height: 80px; }
+.bt__consult > [data-node-id="2050:807"] { align-self: center; height: 88px; }
 /* Контакты: над подвалом серая подложка surface/muted, она же в углах скругления */
 .bt-sec:has(> .bt--footer)::before { background: #e8ecea; }
