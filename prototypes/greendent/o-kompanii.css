@@ -271,7 +271,7 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-ev__t { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .ok-ev__t > div:first-child { display: flex; flex-direction: column; gap: 16px; }
 .ok-ev__f { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid var(--line); }
-.ok-ev__p { height: 380px; border-radius: 12px; overflow: hidden; }
+.ok-ev__p { height: 300px; border-radius: 12px; overflow: hidden; }
 
 /* section / Social 3013:3414 */
 .ok-soc { padding-top: 64px; display: flex; justify-content: space-between; gap: 48px; }
@@ -395,3 +395,16 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-fig > div { background: var(--page); }
 .ok-fig dd { color: var(--t1); } .ok-fig dt { color: var(--t2); }
 /* плашка 24/7 3536:1878 стеклянная, как плашка отзыва .ok-rev 3489:1661 (background blur 20 в Figma = blur(10) в CSS) */
+
+/* Events 3013:3365 (18.12, сдала Миша, фото A): метка над заголовком; stack / Events body 3013:3375 gap 64: «Собственные мероприятия» 3556:1741
+   (заголовок Heading/M, gap 32, три Article card Meta=Top 432 в ряд через 16), ниже Industry 3013:3376 высотой 300.
+   Карточка как .nw-card «Новостей»: surface/glass + Glass/card (backdrop 20), паддинг 6, фото 420×262.5 радиус 6, тело 16/20 gap 12 */
+.ok-ev__body { display: flex; flex-direction: column; gap: 64px; }
+.ok-ev__own { display: flex; flex-direction: column; gap: 32px; }
+.ok-ev__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ok-evc { display: flex; flex-direction: column; padding: 6px; border-radius: 12px; background: rgba(247,251,249,.5); box-shadow: 0 2px 8px rgba(0,55,60,.03), 0 16px 40px -4px rgba(0,55,60,.06); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--t1); }
+.ok-evc__p { display: block; width: 100%; height: auto; aspect-ratio: 420 / 262.5; object-fit: cover; border-radius: 6px; background: var(--muted); }
+.ok-evc__b { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; }
+.ok-ev .ok-center p { color: var(--t1); }
+.ok-ev__row { height: 300px; }
+.is-narrow .ok-ev__cards { grid-template-columns: minmax(0, 1fr); } .is-narrow .ok-ev__row { height: auto; }
