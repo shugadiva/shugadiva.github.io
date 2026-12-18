@@ -4,6 +4,7 @@
 (function () {
   var PAGES = [
     ['index.html', 'Главная'],
+    ['o-kompanii.html', 'О компании'],
     ['akcii.html', 'Акции'],
     ['akciya.html', 'Страница акции'],
     ['novosti.html', 'Новости'],

@@ -16,7 +16,8 @@
     ['.nw-ahead > *'], ['.nw-cover', 1], ['.nw-rail > *'],
     ['.pr-hero__text > *'], ['.pr-map', 1],
     ['.pj-data'], ['.pj-story > :not(.pj-data)', 1],
-    ['.kt-enq__head > *'], ['.kt-enq__crown', 1], ['.kt-ch__row'], ['.kt-form']
+    ['.kt-enq__head > *'], ['.kt-enq__crown', 1], ['.kt-ch__row'], ['.kt-form'],
+    ['.ok-hero__text > *'], ['.ok-hero__implant', 1]
   ];
   // по прокрутке
   var SCROLL = [
@@ -25,7 +26,10 @@
     '.nw-card', '.nw-pag', '.nw-sec + .nw-sec', '.nw-icta', '.nw-related__head', '.nw-related a',
     '.pr-list__head', '.pr-filters', '.pr-demo', '.pr-results__head', '.pr-card', '.pr-pag',
     '.pj-title', '.pj-simhead', '.pj-work', '.pj-about__col', '.pj-prod', '.pj-tile', '.pj-rev', '.pj-clinic',
-    '.kt-steps__head', '.kt-step', '.kt-loc__head', '.kt-place', '.kt-map', '.kt-cta'
+    '.kt-steps__head', '.kt-step', '.kt-loc__head', '.kt-place', '.kt-map', '.kt-cta',
+    '.ok-reasons .ok-headcol', '.ok-why li', '.ok-micro', '.ok-tomo', '.ok-range', '.ok-brands', '.ok-cert__h > *', '.ok-doc', '.ok-center', '.ok-office__side', '.ok-office__photo',
+    '.ok-show__head', '.ok-show__photo', '.ok-turn__plan', '.ok-turn__h', '.ok-turn__copy', '.ok-turn__eng', '.ok-hist > .ok-h', '.ok-ms', '.ok-time__photo', '.ok-miss', '.ok-fig__h', '.ok-fig dl > div',
+    '.ok-team__h > *', '.ok-man', '.ok-dir__h', '.ok-dir__l', '.ok-cases__h', '.ok-case', '.ok-ev__t', '.ok-ev__p', '.ok-soc__t', '.ok-cont'
   ];
 
   var seen = [];

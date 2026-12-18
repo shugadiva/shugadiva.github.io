@@ -28,9 +28,14 @@
   // поэтому поле на стыке не прыгает (16 × масштаб). 1220 найдено замером 07.12: на 1210 заголовок «Собственный диагностический центр»
   // заходит в паддинг карточки, около 1190 переполняются форма заявки и ряд Услуг (720 + 408)
   var root = document.documentElement, FLUID_MIN = 1220;
+  // data-adaptive на .page (О компании, 18.12): уже ADAPT_MAX страница не масштабируется, а перестраивается своими стилями
+  // (.is-narrow до 1000, .is-phone до 640), поле 32 и 16. На остальных страницах ничего не меняется
+  var adaptive = page.hasAttribute('data-adaptive'), ADAPT_MAX = 1000;
   function fit() {
-    var cw = root.clientWidth, small = cw < FLUID_MIN, fluid = true;
+    var cw = root.clientWidth, narrow = adaptive && cw < ADAPT_MAX, phone = narrow && cw < 640, small = cw < FLUID_MIN && !narrow, fluid = true;
     var pw = small ? FLUID_MIN : Math.min(cw, W), gx = Math.max(16, Math.round((pw - 1360) / 2 + 16)), off = small ? 0 : Math.round((cw - pw) / 2);
+    if (narrow) { pw = cw; gx = phone ? 16 : 32; off = 0; }
+    if (adaptive) { root.classList.toggle('is-narrow', narrow); root.classList.toggle('is-phone', phone); }
     z = small ? cw / FLUID_MIN : 1;
     root.classList.toggle('is-wide', fluid);
     root.classList.toggle('is-fluid', fluid);
@@ -153,7 +158,7 @@
   (function markBleed() {
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     [page].concat([].slice.call(page.querySelectorAll('*'))).forEach(function (el) {
-      if (el.closest('.nav-layer, .bt-sec')) return; // низ bottom.css сам тянет фон до краёв окна
+      if (el.closest('.nav-layer, .bt-sec, .ok-sec')) return; // низ bottom.css сам тянет фон до краёв окна
       var r = el.getBoundingClientRect(), L = (r.left - pr.left) / k, w = r.width / k;
       if (Math.abs(L) > 1 || Math.abs(w - W) > 1) return;
       var cs = getComputedStyle(el);
@@ -171,7 +176,7 @@
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     var box = function (el) { var r = el.getBoundingClientRect(); return { l: (r.left - pr.left) / k, w: r.width / k }; };
     var near = function (a, b) { return Math.abs(a - b) < 1.5; };
-    var skip = function (el) { return el.closest('.about, .contacts__block, .sv2, .cl2, .rv2, .gh, .sub2, .bt-sec') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
+    var skip = function (el) { return el.closest('.about, .contacts__block, .sv2, .cl2, .rv2, .gh, .sub2, .bt-sec, .ok-sec') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
     var all = [page].concat([].slice.call(page.querySelectorAll('*'))).concat(nav ? [nav].concat([].slice.call(nav.querySelectorAll('*'))) : []);
     var B = new Map(); all.forEach(function (el) { if (!(el instanceof SVGElement)) B.set(el, box(el)); });
     if (nav) B.set(nav, { l: NAV_X, w: parseFloat(nav.style.width) });
