@@ -888,7 +888,7 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .gh--e .gh__nav { width: auto; gap: 16px; flex: none; }
 .gh--e .gh__nav > .gh__link { width: auto !important; gap: 0; }
 .gh--e .gh__icons { gap: 8px; }
-.gh--e .gh__btn { height: 44px; width: 170px; }
+.gh--e .gh__btn { height: 48px; width: auto; }
 .gh--e .gh__cat .gh__chev { margin-left: -4px; }
 .gh--hero.gh--e { padding: 11px 19px 11px 14px; } /* обводка 1px внутри, как INSIDE в макете */
 /* Подвал: телефон ссылкой */
@@ -1016,3 +1016,33 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .hero-sec [data-node-id="2031:273"], .hero-sec [data-node-id="2031:274"] { translate: 0 0 !important; }
 .hero-sec [data-node-id="2031:276"] { top: calc(172px + var(--hero-dyc, 51px)) !important; scale: var(--hero-kxc, 1) var(--hero-kc, 1); }
 .hero-sec [data-node-id="2031:276"] > [data-name="Feature item"] { scale: calc(1 / var(--hero-kxc, 1)) calc(1 / var(--hero-kc, 1)); }
+
+/* Button с кругом (кит 2022:96, 18.12): Accent и Primary, Icon=Leading и Edge. Высота 48, круг 40 слева (x 4), padding 4/24/4/52 (круг + gap 8), стрелка Icon Arrow Right 3572:1829 20, линия 1.5.
+   hover и pressed · круг left 4 → 100%−44, подпись translateX 0 → −28, ширина не меняется · duration/soft 600 мс · easing/soft (methods/MOTION.md).
+   Edge: подпись по центру, padding 52/52, двигается только круг. Классы общие для всех страниц: .cb, .cb__t (подпись), .cb__c (круг), .cb--primary, .cb--edge */
+.cb.cb.cb { position: relative; display: inline-flex; align-items: center; justify-content: flex-start; gap: 0; height: 48px; min-height: 48px; box-sizing: border-box; padding: 0 24px 0 52px; border: 0; border-radius: 1000px; overflow: hidden; isolation: isolate;
+  background: var(--color-surface-light, #f7fbf9); color: var(--color-text-primary, #00373c); opacity: 1; white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease-out, color .15s ease-out; }
+.cb.cb.cb:hover { background: #e8ecea; opacity: 1; }
+.cb.cb.cb:active { background: #d9e2db; opacity: 1; }
+.cb.cb.cb:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--color-text-primary, #00373c); }
+.cb.cb.cb:disabled, .cb.cb.cb[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.cb .cb__t { display: block; transition: transform .6s cubic-bezier(.25, 1, .5, 1); }
+.cb.cb .cb__c { position: absolute; left: 4px; top: 4px; right: auto; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0; border-radius: 50%;
+  background: var(--color-text-primary, #00373c); color: var(--color-accent-primary, #27de2e); transform: none;
+  transition: left .6s cubic-bezier(.25, 1, .5, 1), background-color .15s ease-out, color .15s ease-out; }
+.cb.cb .cb__c svg { display: block; flex: none; }
+.cb.cb:hover .cb__c, .cb.cb:active .cb__c { left: calc(100% - 44px); transform: none; }
+.cb:hover .cb__t, .cb:active .cb__t { transform: translateX(-28px); }
+/* Primary: тёмная подложка, круг accent/primary, стрелка text/primary */
+.cb.cb.cb--primary { background: var(--color-surface-dark, #00373c); color: var(--color-text-on-dark, #f7fbf9); }
+.cb.cb.cb--primary:hover, .cb.cb.cb--primary:active { background: var(--color-surface-dark, #00373c); }
+.cb.cb.cb--primary:focus-visible { box-shadow: inset 0 0 0 2px #f7fbf9; }
+.cb.cb--primary .cb__c { background: var(--color-accent-primary, #27de2e); color: var(--color-text-primary, #00373c); }
+.cb.cb--primary:hover .cb__c, .cb.cb--primary:active .cb__c { background: #5ddf74; }
+/* Edge: на всю ширину, подпись по центру всей кнопки */
+.cb.cb.cb--edge { justify-content: center; padding: 0 52px; }
+.cb.cb--edge:hover .cb__t, .cb.cb--edge:active .cb__t { transform: none; }
+@media (prefers-reduced-motion: reduce) { .cb .cb__t, .cb.cb .cb__c { transition: none; } }
+.cb.cb.cb.is-added { background: var(--color-accent-primary, #27de2e); color: var(--color-text-primary, #00373c); }
+.cb.cb.is-added .cb__c { background: var(--color-surface-light, #f7fbf9); color: var(--color-text-primary, #00373c); }
