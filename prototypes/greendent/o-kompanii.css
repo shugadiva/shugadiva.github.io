@@ -96,7 +96,7 @@
 .ok-reasons { display: flex; flex-direction: column; gap: 88px; padding: 64px 0; }
 .ok-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
 .ok-col { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
-.ok-headcol > .t-l { max-width: 512px; }
+.ok-headcol > .t-l, .ok-reasons .ok-headcol > .t-m { max-width: 512px; } /* лиды Reasons и Suppliers 3453:1640, 3453:1687 шириной 512 */
 .ok-why { display: flex; flex-direction: column; gap: 24px; max-width: 504px; }
 .ok-why li { display: flex; gap: 16px; }
 .ok-why__mark { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); }
@@ -381,3 +381,8 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-fig > div::before, .ok-fig > div::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
 .ok-fig > div::before { left: -120px; top: 130px; width: 680px; height: 190px; background: #5ddf74; opacity: .62; filter: blur(70px); }
 .ok-fig > div::after { left: 40px; top: 150px; width: 340px; height: 90px; background: #b2fd92; opacity: .5; filter: blur(50px); }
+
+/* метки секций Section label 2134:992 (Size=md, Surface=Card), общий .sec-label из proto.css, как на Главной; над заголовком через 24 (обёртки stack / * title 3569:22xx) */
+.ok-ttl { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.ok-ttl--c { align-items: center; } .ok-ttl--c .sec-label { align-self: center; }
+.ok-ttl--dir { flex: none; width: 432px; }
