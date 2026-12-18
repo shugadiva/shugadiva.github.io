@@ -366,3 +366,16 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-tg::before { content: ''; position: absolute; width: 6000px; height: 4000px; left: calc(var(--bleed, 0px) + 842.25px - 3000px); top: calc(84.18px - 2000px); transform: rotate(13.28deg);
   background: radial-gradient(1488.07px 861.08px at 50% 50%, rgba(0,0,0,0) 0%, rgba(29,47,30,0) 48.79%, #4BBE69 71.32%, #DBFF84 100%); }
 .is-narrow .ok-hist .ok-tg { display: none; } .is-narrow .ok-team .ok-tg { top: auto; bottom: 0; }
+
+/* свечения как у подписки на Главной (.sub2__glow из proto.css: эллипс под контентом, blur CSS = половина LAYER_BLUR макета).
+   Миссия 3536:1875 (1328×400, обрезка): glow soft 3551:1741, lime 3551:1742, logo 3551:1743. */
+.ok-miss { position: relative; isolation: isolate; }
+.ok-gl { margin-left: 0; }
+.ok-gl--soft { left: -180px; top: 300px; width: 1040px; height: 300px; background: #5ddf74; opacity: .62; filter: blur(110px); }
+.ok-gl--lime { left: 80px; top: 340px; width: 520px; height: 150px; background: #b2fd92; opacity: .5; filter: blur(80px); }
+.ok-gl--logo { left: 380px; top: -90px; width: 240px; height: 170px; background: #5ddf74; opacity: .28; filter: blur(80px); }
+/* карточки цифр 3536:1881 (432×180, обрезка): glow soft (-120, 130, 680×190, blur 140) и lime (40, 150, 340×90, blur 100), псевдоэлементами, чтобы не ломать dl */
+.ok-fig > div { position: relative; isolation: isolate; overflow: hidden; }
+.ok-fig > div::before, .ok-fig > div::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+.ok-fig > div::before { left: -120px; top: 130px; width: 680px; height: 190px; background: #5ddf74; opacity: .62; filter: blur(70px); }
+.ok-fig > div::after { left: 40px; top: 150px; width: 340px; height: 90px; background: #b2fd92; opacity: .5; filter: blur(50px); }
