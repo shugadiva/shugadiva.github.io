@@ -99,6 +99,7 @@
 .ok-headcol > .t-l, .ok-reasons .ok-headcol > .t-m { max-width: 512px; } /* лиды Reasons и Suppliers 3453:1640, 3453:1687 шириной 512 */
 .ok-why { display: flex; flex-direction: column; gap: 24px; max-width: 504px; }
 .ok-why li { display: flex; gap: 16px; }
+.ok-why--sup { max-width: 512px; } /* list / Supplier advantages 3576:5948 (18.12), низ правой колонки Suppliers, разметка как у Reasons */
 .ok-why__mark { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); }
 .ok-why li > div { display: flex; flex-direction: column; gap: 8px; }
 .ok-micro, .ok-tomo { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
