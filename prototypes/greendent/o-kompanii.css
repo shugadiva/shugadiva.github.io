@@ -378,14 +378,15 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
    Миссия 3536:1875 (1328×400, обрезка): glow soft 3551:1741, lime 3551:1742, logo 3551:1743. */
 .ok-miss { position: relative; isolation: isolate; }
 .ok-gl { margin-left: 0; }
-.ok-gl--soft { left: -180px; top: 300px; width: 1040px; height: 300px; background: #5ddf74; opacity: .62; filter: blur(110px); }
-.ok-gl--lime { left: 80px; top: 340px; width: 520px; height: 150px; background: #b2fd92; opacity: .5; filter: blur(80px); }
-.ok-gl--logo { left: 380px; top: -90px; width: 240px; height: 170px; background: #5ddf74; opacity: .28; filter: blur(80px); }
+.ok-miss, .ok-fig > div { background: var(--dark); } /* 18.12: карточки surface/dark, свечения в пропорциях CTA Главной 2359:3870, blur макета ÷ 2 */
+.ok-gl--soft { left: -93px; top: 316px; width: 850px; height: 402px; background: #5ddf74; opacity: .62; filter: blur(104px); }
+.ok-gl--lime { left: 152px; top: 373px; width: 360px; height: 211px; background: #b2fd92; opacity: .5; filter: blur(69px); }
+.ok-gl--logo { left: 242px; top: -67px; width: 180px; height: 211px; background: #5ddf74; opacity: .28; filter: blur(69px); }
 /* карточки цифр 3536:1881 (432×180, обрезка): glow soft (-120, 130, 680×190, blur 140) и lime (40, 150, 340×90, blur 100), псевдоэлементами, чтобы не ломать dl */
 .ok-fig > div { position: relative; isolation: isolate; overflow: hidden; }
 .ok-fig > div::before, .ok-fig > div::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-.ok-fig > div::before { left: -120px; top: 130px; width: 680px; height: 190px; background: #5ddf74; opacity: .62; filter: blur(70px); }
-.ok-fig > div::after { left: 40px; top: 150px; width: 340px; height: 90px; background: #b2fd92; opacity: .5; filter: blur(50px); }
+.ok-fig > div::before { left: -61px; top: 142px; width: 553px; height: 181px; background: #5ddf74; opacity: .62; filter: blur(56px); }
+.ok-fig > div::after { left: 99px; top: 168px; width: 234px; height: 95px; background: #b2fd92; opacity: .5; filter: blur(37.5px); }
 
 /* метки секций Section label 2134:992 (Size=md, Surface=Card), общий .sec-label из proto.css, как на Главной; над заголовком через 24 (обёртки stack / * title 3569:22xx) */
 .ok-ttl { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
