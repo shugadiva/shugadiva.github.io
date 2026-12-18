@@ -216,7 +216,7 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-fig dd { color: var(--accent); }
 
 /* section / Team 3377:3667 */
-.ok-team { padding-top: 64px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 48px; }
+.ok-team { padding-top: 64px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 40px; }
 .ok-man { width: 320px; padding: 6px; border-radius: 12px; background: var(--page); color: var(--t1); box-shadow: var(--shadow); }
 .ok-man img { border-radius: 6px; -webkit-user-drag: none; }
 .ok-man__i { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; }
@@ -388,9 +388,9 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 /* 18.12: зона Turnkey, History, Team светлая (bg / Turnkey and Team 3523:2364, стиль gradient/section-light, как Clinics body Главной 2570:1845).
    Один слой фона на всю зону 3056 (5008–8064), висит из Turnkey; History и Team без своих подложек. Точки и свечение как у «Проектов» Главной:
    .hv-dots (proto.css) с маской clinics, .cl2__glow-green/-lime (proto.css) в обёртке, сдвинутой на разницу y узлов */
-.ok-bg--zone { bottom: auto; height: 3056px; background: linear-gradient(180deg, #e8ecea 35.9%, #f7fbf9 100%); }
+.ok-bg--zone { bottom: auto; height: 3172px; background: linear-gradient(180deg, #e8ecea 35.9%, #f7fbf9 100%); }
 .ok-zdots { top: 1018.6px; --cy: 308.1px; --ry: 362.5px; }           /* bg / dots 3581:1733 y 1008 + 10.6 (вектор), как .hv-dots--clinics */
-.cl2__glow.ok-zglow { inset: 1792px 0 auto; height: 1200px; }          /* bg / glow 3581:1730: эллипсы на y 2326 и 2436 зоны = 534 и 644 Главной + 1792 */
+.cl2__glow.ok-zglow { inset: 1908px 0 auto; height: 1200px; }          /* bg / glow 3581:1730: эллипсы на y 2326 и 2436 зоны = 534 и 644 Главной + 1792 */
 /* карточки цифр 3536:1881 светлые: surface/light, цифра text/primary, подпись text/secondary, без свечений */
 .ok-fig > div { background: var(--page); }
 .ok-fig dd { color: var(--t1); } .ok-fig dt { color: var(--t2); }
@@ -408,3 +408,12 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-ev .ok-center p { color: var(--t1); }
 .ok-ev__row { height: 300px; }
 .is-narrow .ok-ev__cards { grid-template-columns: minmax(0, 1fr); } .is-narrow .ok-ev__row { height: auto; }
+
+/* 18.12: шапки Team 3015:3938 и Сертификатов 3495:2183 как section / Promo Главной: слева метка, заголовок и абзац 544, справа внизу стрелки;
+   кнопки под лентой слева (stack / Team cards 3589:1728 и stack / Certificates carousel 3495:2193, gap 20). Фон зоны 3172, glow 3581:1730 на y 2914 */
+.ok-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.ok-head p { max-width: 544px; }
+.ok-head__t { display: flex; flex-direction: column; gap: 16px; }
+.ok-head .ok-ttl > p { margin-top: 0; }
+.ok-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.ok-stack > .ok-car { align-self: stretch; }
