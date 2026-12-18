@@ -132,6 +132,8 @@
 .ok-range dt { color: var(--t2); }
 /* лента брендов как на Главной: общий @keyframes brands из proto.css, та же скорость 26.8 px/с (804 px за 30 с).
    Два одинаковых набора по 1411 px (10 логотипов 771 + 10 × 64, шаг из space-between макета 3529:1666), сдвиг на половину = без стыка. */
+/* 18.12: лента переехала под первый экран, section / Brands 3575:1718 первой в panel / Company, padding-top 48, дальше Reasons */
+.ok-brsec { padding-top: 48px; }
 .ok-brands { overflow: hidden; }
 .ok-brands__track { display: flex; align-items: center; width: max-content; --brands-shift: -50%; animation: brands 52.6s linear infinite; will-change: transform; }
 .ok-brands__track li { flex: none; padding-right: 64px; }
