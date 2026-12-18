@@ -178,7 +178,8 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-turn__copy { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .ok-turn__copy > div { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .ok-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.ok-chips li { padding: 8px 16px; border-radius: 8px; background: var(--muted); color: var(--t1); white-space: nowrap; }
+/* row / Service tags 3534:1769: Tag Size=sm как .ak-tag (akcii.css), на тёмной подложке в тёмной теме, как .ak-tag--dark */
+.ok-chips li { display: inline-flex; align-items: center; box-sizing: border-box; height: 24px; padding: 0 8px; border: 1px solid rgba(247,251,249,.15); border-radius: 4px; color: var(--on); white-space: nowrap; }
 .ok-turn__st { display: flex; gap: 16px; }
 .ok-turn__st > div { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; }
 .ok-turn__st dt { color: var(--on2); }
@@ -356,3 +357,12 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .is-narrow:not(.is-phone) .ok-fig { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .is-narrow .ok-cont { max-width: none; }
 .is-narrow:not(.is-phone) .ok-cont__img { left: auto; right: -43px; }
+
+/* Gradient 3516:2856: слой 1440×800 в panel / Team на y 1592 (= 92 px выше секции Team), радиальный, повёрнут на 13.28°,
+   центр (842.25, 84.18), полуоси 1488 × 861; стопы прозрачный 0 и 48.8%, 4BBE69 71.3%, DBFF84 100%.
+   Верхние 92 px лежат в фоне истории, остальное в фоне Team: оба под контентом, шва нет (один и тот же слой в координатах страницы). */
+.ok-tg { position: absolute; left: 0; right: 0; height: 800px; overflow: hidden; pointer-events: none; }
+.ok-hist .ok-tg { top: 1592px; } .ok-team .ok-tg { top: -92px; }
+.ok-tg::before { content: ''; position: absolute; width: 6000px; height: 4000px; left: calc(var(--bleed, 0px) + 842.25px - 3000px); top: calc(84.18px - 2000px); transform: rotate(13.28deg);
+  background: radial-gradient(1488.07px 861.08px at 50% 50%, rgba(0,0,0,0) 0%, rgba(29,47,30,0) 48.79%, #4BBE69 71.32%, #DBFF84 100%); }
+.is-narrow .ok-hist .ok-tg { display: none; } .is-narrow .ok-team .ok-tg { top: auto; bottom: 0; }
