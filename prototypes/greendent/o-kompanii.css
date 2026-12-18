@@ -55,6 +55,7 @@
 .ok-sec .ok-btn--dark { background: var(--dark); color: var(--on); }
 .ok-sec .ok-btn--light { background: var(--page); color: var(--t1); padding-right: 8px; }
 .ok-sec .ok-btn--line { color: var(--on); box-shadow: inset 0 0 0 1px var(--line-on2); }
+.ok-sec .ok-btn--ghost { color: var(--t1); box-shadow: inset 0 0 0 1px var(--dark); } /* Button Hierarchy=Ghost на светлом: обводка text/primary 1 px внутрь */
 .ok-btn__circle { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); }
 .ok-btn:hover { opacity: .9; } .ok-btn:active { opacity: .8; }
 .ok-sec :is(a, button, .ok-car):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -176,7 +177,7 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-show__photo { aspect-ratio: 1328 / 560; border-radius: 40px; overflow: hidden; }
 
 /* section / Turnkey 3015:3827: одна ровная подложка surface/dark с Историей и командой */
-.ok-turn { padding-top: 64px; padding-bottom: 64px; color: var(--on); }
+.ok-turn { padding-top: 64px; padding-bottom: 64px; }
 .ok-turn__row { display: grid; grid-template-columns: minmax(0, 448fr) minmax(0, 780fr); gap: clamp(40px, calc(100px + (var(--pw, 1440px) - 1440px) * .6), 100px); height: 480px; }
 .ok-turn__plan, .ok-turn__eng { border-radius: 12px; overflow: hidden; min-height: 0; }
 .ok-turn__c { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 0; }
@@ -186,13 +187,13 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-turn__copy > div { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .ok-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 /* row / Service tags 3534:1769: Tag Size=sm как .ak-tag (akcii.css), на тёмной подложке в тёмной теме, как .ak-tag--dark */
-.ok-chips li { display: inline-flex; align-items: center; box-sizing: border-box; height: 24px; padding: 0 8px; border: 1px solid rgba(247,251,249,.15); border-radius: 4px; color: var(--on); white-space: nowrap; }
+.ok-chips li { display: inline-flex; align-items: center; box-sizing: border-box; height: 24px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--t1); white-space: nowrap; } /* Tag Size=sm, Theme=Light: обводка border/subtle, текст text/primary */
 .ok-turn__st { display: flex; gap: 16px; }
 .ok-turn__st > div { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; }
-.ok-turn__st dt { color: var(--on2); }
+.ok-turn__st dt { color: var(--t2); }
 
 /* section / History 3377:3666 */
-.ok-hist { padding-top: 64px; padding-bottom: 64px; color: var(--on); }
+.ok-hist { padding-top: 64px; padding-bottom: 64px; }
 .ok-time { display: grid; grid-template-columns: minmax(0, 544fr) minmax(0, 656fr); gap: clamp(48px, calc(128px + (var(--pw, 1440px) - 1440px) * .5), 128px); margin-top: 48px; }
 .ok-time__list { display: flex; flex-direction: column; gap: 8px; }
 .ok-ms { display: flex; gap: 32px; }
@@ -201,7 +202,7 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-ms:last-child .ok-ms__rail i { display: none; }
 .ok-ms__t { display: flex; flex-direction: column; gap: 8px; padding: 4px 0 32px; max-width: 448px; }
 .ok-ms:first-child .ok-ms__t { padding-bottom: 64px; } .ok-ms:last-child .ok-ms__t { padding-bottom: 4px; }
-.ok-ms__m { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; } .ok-ms__m span + span, .ok-ms__d { color: var(--on2); }
+.ok-ms__m { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; } .ok-ms__m span + span, .ok-ms__d { color: var(--t2); }
 .ok-time__photo { position: relative; min-height: 524px; border-radius: 12px; overflow: hidden; }
 .ok-time__photo > img { position: absolute; inset: 0; }
 .ok-time__photo > i { position: absolute; inset: auto 0 0; height: 260px; background: linear-gradient(0deg, #00373c, rgba(0,55,60,0)); opacity: .7; }
@@ -210,13 +211,13 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-miss__t { padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .ok-miss__t > div { display: flex; flex-direction: column; gap: 16px; }
 .ok-miss__p { position: relative; min-height: 0; }
-.ok-miss__s { position: absolute; left: 24px; bottom: 24px; padding: 24px; border-radius: 12px; background: var(--dark); display: flex; flex-direction: column; gap: 8px; }
+.ok-miss__s { position: absolute; left: 24px; bottom: 24px; padding: 24px; border-radius: 12px; background: linear-gradient(180deg, rgba(0,6,1,.5), rgba(0,6,1,.68)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 8px; }
 .ok-fig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 64px !important; }
 .ok-fig > div { min-height: 180px; padding: 24px; border-radius: 12px; background: var(--card-on); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 .ok-fig dd { color: var(--accent); }
 
 /* section / Team 3377:3667 */
-.ok-team { padding-top: 64px; padding-bottom: 104px; color: var(--on); display: flex; flex-direction: column; gap: 48px; }
+.ok-team { padding-top: 64px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 48px; }
 .ok-man { width: 320px; padding: 6px; border-radius: 12px; background: var(--page); color: var(--t1); box-shadow: var(--shadow); }
 .ok-man img { border-radius: 6px; -webkit-user-drag: none; }
 .ok-man__i { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; }
@@ -368,27 +369,30 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 /* Gradient 3516:2856: слой 1440×800 в panel / Team на y 1592 (= 92 px выше секции Team), радиальный, повёрнут на 13.28°,
    центр (842.25, 84.18), полуоси 1488 × 861; стопы прозрачный 0 и 48.8%, 4BBE69 71.3%, DBFF84 100%.
    Верхние 92 px лежат в фоне истории, остальное в фоне Team: оба под контентом, шва нет (один и тот же слой в координатах страницы). */
-.ok-tg { position: absolute; left: 0; right: 0; height: 800px; overflow: hidden; pointer-events: none; }
-.ok-hist .ok-tg { top: 1592px; } .ok-team .ok-tg { top: -92px; }
-.ok-tg::before { content: ''; position: absolute; width: 6000px; height: 4000px; left: calc(var(--bleed, 0px) + 842.25px - 3000px); top: calc(84.18px - 2000px); transform: rotate(13.28deg);
-  background: radial-gradient(1488.07px 861.08px at 50% 50%, rgba(0,0,0,0) 0%, rgba(29,47,30,0) 48.79%, #4BBE69 71.32%, #DBFF84 100%); }
-.is-narrow .ok-hist .ok-tg { display: none; } .is-narrow .ok-team .ok-tg { top: auto; bottom: 0; }
+/* тёмный радиальный градиент Team (.ok-tg) убран 18.12: зона Turnkey–Team светлая */
 
 /* свечения как у подписки на Главной (.sub2__glow из proto.css: эллипс под контентом, blur CSS = половина LAYER_BLUR макета).
    Миссия 3536:1875 (1328×400, обрезка): glow soft 3551:1741, lime 3551:1742, logo 3551:1743. */
 .ok-miss { position: relative; isolation: isolate; }
 .ok-gl { margin-left: 0; }
-.ok-miss, .ok-fig > div { background: var(--dark); } /* 18.12: карточки surface/dark, свечения в пропорциях CTA Главной 2359:3870, blur макета ÷ 2 */
+.ok-miss { background: var(--dark); color: var(--on); } /* 18.12: карточки surface/dark, свечения в пропорциях CTA Главной 2359:3870, blur макета ÷ 2 */
 .ok-gl--soft { left: -93px; top: 316px; width: 850px; height: 402px; background: #5ddf74; opacity: .62; filter: blur(104px); }
 .ok-gl--lime { left: 152px; top: 373px; width: 360px; height: 211px; background: #b2fd92; opacity: .5; filter: blur(69px); }
 .ok-gl--logo { left: 242px; top: -67px; width: 180px; height: 211px; background: #5ddf74; opacity: .28; filter: blur(69px); }
 /* карточки цифр 3536:1881 (432×180, обрезка): glow soft (-120, 130, 680×190, blur 140) и lime (40, 150, 340×90, blur 100), псевдоэлементами, чтобы не ломать dl */
-.ok-fig > div { position: relative; isolation: isolate; overflow: hidden; }
-.ok-fig > div::before, .ok-fig > div::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-.ok-fig > div::before { left: -61px; top: 142px; width: 553px; height: 181px; background: #5ddf74; opacity: .62; filter: blur(56px); }
-.ok-fig > div::after { left: 99px; top: 168px; width: 234px; height: 95px; background: #b2fd92; opacity: .5; filter: blur(37.5px); }
 
 /* метки секций Section label 2134:992 (Size=md, Surface=Card), общий .sec-label из proto.css, как на Главной; над заголовком через 24 (обёртки stack / * title 3569:22xx) */
 .ok-ttl { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .ok-ttl--c { align-items: center; } .ok-ttl--c .sec-label { align-self: center; }
 .ok-ttl--dir { flex: none; width: 432px; }
+
+/* 18.12: зона Turnkey, History, Team светлая (bg / Turnkey and Team 3523:2364, стиль gradient/section-light, как Clinics body Главной 2570:1845).
+   Один слой фона на всю зону 3056 (5008–8064), висит из Turnkey; History и Team без своих подложек. Точки и свечение как у «Проектов» Главной:
+   .hv-dots (proto.css) с маской clinics, .cl2__glow-green/-lime (proto.css) в обёртке, сдвинутой на разницу y узлов */
+.ok-bg--zone { bottom: auto; height: 3056px; background: linear-gradient(180deg, #e8ecea 35.9%, #f7fbf9 100%); }
+.ok-zdots { top: 1018.6px; --cy: 308.1px; --ry: 362.5px; }           /* bg / dots 3581:1733 y 1008 + 10.6 (вектор), как .hv-dots--clinics */
+.cl2__glow.ok-zglow { inset: 1792px 0 auto; height: 1200px; }          /* bg / glow 3581:1730: эллипсы на y 2326 и 2436 зоны = 534 и 644 Главной + 1792 */
+/* карточки цифр 3536:1881 светлые: surface/light, цифра text/primary, подпись text/secondary, без свечений */
+.ok-fig > div { background: var(--page); }
+.ok-fig dd { color: var(--t1); } .ok-fig dt { color: var(--t2); }
+/* плашка 24/7 3536:1878 стеклянная, как плашка отзыва .ok-rev 3489:1661 (background blur 20 в Figma = blur(10) в CSS) */

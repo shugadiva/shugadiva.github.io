@@ -1046,3 +1046,11 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 @media (prefers-reduced-motion: reduce) { .cb .cb__t, .cb.cb .cb__c { transition: none; } }
 .cb.cb.cb.is-added { background: var(--color-accent-primary, #27de2e); color: var(--color-text-primary, #00373c); }
 .cb.cb.is-added .cb__c { background: var(--color-surface-light, #f7fbf9); color: var(--color-text-primary, #00373c); }
+
+/* точки bg / dots: шаг 24 × 25.346, точка 4 × 4.225, dark 8%, растворяются по эллипсу. Слой 1420, а не 1440:
+   markBleed в proto.js растягивает пустые слои шириной ровно в страницу, и рисунок бы поплыл */
+.hv-dots { position: absolute; left: calc(50% - 710px); width: 1420px; height: 663.3px; opacity: .08; pointer-events: none;
+  --cy: 193.4px; --ry: 232px;
+  background: radial-gradient(ellipse 2px 2.11px at 2px 2.11px, var(--color-surface-dark, #00373c) 88%, transparent 100%) 0 0 / 24px 25.346px;
+  -webkit-mask-image: radial-gradient(ellipse 715px var(--ry) at 50% var(--cy), #000, transparent);
+  mask-image: radial-gradient(ellipse 715px var(--ry) at 50% var(--cy), #000, transparent); }

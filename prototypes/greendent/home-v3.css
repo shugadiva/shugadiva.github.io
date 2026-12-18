@@ -9,13 +9,7 @@
   font-size: 16px !important; line-height: 20px !important; letter-spacing: -.32px !important;
 }
 
-/* точки bg / dots: шаг 24 × 25.346, точка 4 × 4.225, dark 8%, растворяются по эллипсу. Слой 1420, а не 1440:
-   markBleed в proto.js растягивает пустые слои шириной ровно в страницу, и рисунок бы поплыл */
-.hv-dots { position: absolute; left: calc(50% - 710px); width: 1420px; height: 663.3px; opacity: .08; pointer-events: none;
-  --cy: 193.4px; --ry: 232px;
-  background: radial-gradient(ellipse 2px 2.11px at 2px 2.11px, var(--color-surface-dark, #00373c) 88%, transparent 100%) 0 0 / 24px 25.346px;
-  -webkit-mask-image: radial-gradient(ellipse 715px var(--ry) at 50% var(--cy), #000, transparent);
-  mask-image: radial-gradient(ellipse 715px var(--ry) at 50% var(--cy), #000, transparent); }
+/* .hv-dots (база) переехала в proto.css 18.12: её берёт и «О компании» */
 .hv-dots--about { top: 10.6px; }
 .hv-dots--clinics { top: 525.6px; z-index: -1; --cy: 308.1px; --ry: 362.5px; } /* 3419:1298, маска высотой 1000 */
 .hv-dots--reviews { top: 134.6px; } /* 3418:1298 */
