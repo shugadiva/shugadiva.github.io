@@ -130,8 +130,13 @@
 .ok-range dl { align-self: stretch; border-top: 1px solid var(--line); }
 .ok-range dl > div { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .ok-range dt { color: var(--t2); }
-.ok-brands { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
-.ok-brands img { height: 44px; width: auto; }
+/* лента брендов как на Главной: общий @keyframes brands из proto.css, та же скорость 26.8 px/с (804 px за 30 с).
+   Два одинаковых набора по 1411 px (10 логотипов 771 + 10 × 64, шаг из space-between макета 3529:1666), сдвиг на половину = без стыка. */
+.ok-brands { overflow: hidden; }
+.ok-brands__track { display: flex; align-items: center; width: max-content; --brands-shift: -50%; animation: brands 52.6s linear infinite; will-change: transform; }
+.ok-brands__track li { flex: none; padding-right: 64px; }
+.ok-brands img { display: block; height: 44px; width: auto; }
+@media (prefers-reduced-motion: reduce) { .ok-brands__track { animation: none; } }
 
 /* row / Certificates 3489:1599 */
 .ok-cert { display: flex; flex-direction: column; gap: 40px; }
@@ -287,7 +292,6 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .is-narrow :is(.ok-two, .ok-time, .ok-ev__row, .ok-turn__row) { grid-template-columns: minmax(0, 1fr); height: auto; gap: 40px; }
 .is-narrow .ok-reasons { gap: 64px; }
 .is-narrow :is(.ok-micro, .ok-tomo) { width: 100%; max-width: 632px; margin: 0 auto; }
-.is-narrow .ok-brands { flex-wrap: wrap; justify-content: center; gap: 24px 40px; }
 .is-narrow .ok-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .is-narrow .ok-office__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .is-narrow .ok-office__photo { height: 560px; }
@@ -317,7 +321,7 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .is-phone .ok-micro { aspect-ratio: 358 / 480; }
 .is-phone .ok-num { bottom: 16px; } .is-phone .ok-num__h { height: auto; padding: 16px; } .is-phone .ok-num__b { padding: 20px 16px; gap: 20px; }
 .is-phone .ok-rev { top: 46%; padding: 32px 16px 20px; }
-.is-phone .ok-brands { gap: 16px 32px; }
+
 .is-phone .ok-btns { gap: 8px; }
 .is-phone .ok-split__a { flex-wrap: wrap; }
 .is-phone .ok-doc { padding: 16px; } .is-phone .ok-doc img { height: 208px; width: auto; }
@@ -346,3 +350,9 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .is-phone .ok .bt__footer { padding-top: 56px; gap: 56px; padding-bottom: 88px; }
 .is-phone .modal-scrim { padding: 16px; box-sizing: border-box; }
 .is-phone .modal-card { width: 100% !important; max-height: 100%; overflow-y: auto !important; padding: 24px 20px !important; box-sizing: border-box; }
+/* свечения и сцена hero шире экрана: на узких режем по горизонтали, вертикальный размыв остаётся */
+.is-narrow :is(.ok-hero, .ok-ev, .ok-soc) { overflow-x: clip; }
+.is-narrow .ok-miss { height: auto; min-height: 400px; }
+.is-narrow:not(.is-phone) .ok-fig { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.is-narrow .ok-cont { max-width: none; }
+.is-narrow:not(.is-phone) .ok-cont__img { left: auto; right: -43px; }

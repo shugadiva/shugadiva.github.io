@@ -10,7 +10,7 @@ body { position: relative; }
 
 /* лента брендов 2031:306 едет сама: 6 брендов по 134, первый с x -72 */
 [data-node-id="2031:306"] { width: max-content !important; justify-content: flex-start !important; align-self: flex-start; margin-left: -72px; animation: brands 30s linear infinite; will-change: transform; }
-@keyframes brands { to { transform: translateX(-804px); } }
+@keyframes brands { to { transform: translateX(var(--brands-shift, -804px)); } } /* --brands-shift: свой сдвиг ленты (О компании: -50%) */
 
 /* карусель акций 2032:198 */
 [data-node-id="2032:198"] { transition: transform .5s var(--ease); will-change: transform; }
