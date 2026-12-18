@@ -172,8 +172,8 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-turn { padding-top: 64px; padding-bottom: 64px; color: var(--on); }
 .ok-turn__row { display: grid; grid-template-columns: minmax(0, 448fr) minmax(0, 780fr); gap: clamp(40px, calc(100px + (var(--pw, 1440px) - 1440px) * .6), 100px); height: 480px; }
 .ok-turn__plan, .ok-turn__eng { border-radius: 12px; overflow: hidden; min-height: 0; }
-.ok-turn__c { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 0; }
-.ok-turn__h { display: flex; flex-direction: column; gap: 16px; } .ok-turn__h p { color: var(--on2); }
+.ok-turn__c { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 0; }
+.ok-turn__h { display: flex; flex-direction: column; gap: 16px; } .ok-turn__h .ok-chips { max-width: 432px; } /* stack / Turnkey head 3521:1672: теги над заголовком, ряд 432 с переносом, как в макете */
 .ok-turn__d { display: grid; grid-template-columns: minmax(0, 432fr) minmax(0, 316fr); gap: 32px; height: 312px; }
 .ok-turn__copy { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .ok-turn__copy > div { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
