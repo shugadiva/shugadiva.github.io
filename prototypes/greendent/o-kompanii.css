@@ -158,8 +158,10 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-office__photo { position: relative; isolation: isolate; height: 640px; border-radius: 40px; overflow: hidden; background: var(--muted); }
 .ok-office__photo > img { position: absolute; z-index: -2; inset: 0; opacity: 0; transition: opacity .4s var(--std); }
 .ok-office__photo > img.is-on { opacity: 1; }
-.ok-addr { position: absolute; left: 24px; top: 24px; padding: 24px; border-radius: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 312px; background: rgba(247,251,249,.5); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-.ok-addr p { display: flex; align-items: center; gap: 12px; }
+.ok-addr { position: absolute; left: 24px; top: 24px; padding: 24px; border-radius: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; min-width: 312px; color: var(--on); background: linear-gradient(180deg, rgba(0,6,1,.5), rgba(0,6,1,.68)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* 18.12: плашка адреса как плашка отзыва 3489:1661, тёмная стеклянная; background blur 20 в Figma = blur(10) в CSS, как у .ok-rev; точка и текст on-dark, «Как добраться» Secondary */
+.ok-addr p { display: flex; align-items: center; gap: 12px; color: var(--on); }
+.ok-addr p svg { display: block; flex: none; }
 .ok-facts { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 64px; padding: 64px 40px 48px; color: var(--on); }
 .ok-facts::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,19,18,0), rgba(15,19,18,.28) 55%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask: linear-gradient(180deg, transparent, #000 45%); mask: linear-gradient(180deg, transparent, #000 45%); }
 .ok-facts > div { display: flex; flex-direction: column; gap: 8px; white-space: nowrap; }
