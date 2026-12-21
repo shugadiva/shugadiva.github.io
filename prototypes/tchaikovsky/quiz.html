@@ -21,21 +21,24 @@
   .quiz__fade { left: 0; top: 0; width: 1920px; height: 240px; background: var(--surface-card-fade); }
   .screen--question .quiz__fade { height: 360px; }
 
-  /* 4013:444 Темы, К25: фон выгружен в границах кадра 1920×1080, photo / знак лиса исходником с прозрачностью в −120,−258 2160×1216.
-     Порядок слоёв как в макете: фон, bg / верх, лис, размытие, ряд тем, заголовок. stack 100,383 w1792 gap 8; размытие 0,672, ряд 64,648 gap 32 */
-  .topics__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
-  .topics__fox { left: -120px; top: -258px; width: 2160px; height: 1216px; }
-  .topics__head { position: absolute; left: 100px; top: 383px; width: 1792px; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }
+  /* 4013:444 Темы, К43: illustration / звери выглядывают и photo / знак лиса выгружены в границах кадра 1920×1080 (лис с прозрачностью).
+     Порядок слоёв как в макете: фон, bg / верх, лис, размытие, ряд тем, заголовок. stack 64,384 w1792 gap 8; размытие 0,672, ряд 64,648 gap 32 */
+  .topics__bg, .topics__fox { left: 0; top: 0; width: 1920px; height: 1080px; }
+  .topics__head { position: absolute; left: 64px; top: 384px; width: 1792px; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }
   .topics__title { color: var(--text-accent); width: 1242px; }
   .topics__desc { width: 1000px; color: var(--text-primary); }
+  /* Topic Card Text=Top (К43): паддинг 32/16/0, гэп 24, сверху тема Heading/md, снизу photo / персонаж 544×304 без скругления,
+     персонаж уходит за нижний край карточки. Только для викторины, общий .topic-card не трогаем */
+  .quiz .topic-card { padding: var(--space-32) var(--space-16) 0; overflow: hidden; }
+  .quiz .topic-card__photo { height: 304px; border-radius: 0; background: none; object-fit: fill; }
   /* bg / размытие под темами 4232:3306: Blur/background 24, заливка 1% */
   .topics__blur { left: 0; top: 672px; width: 1920px; height: 440px;
     background: linear-gradient(to bottom, rgba(254, 253, 251, 0), rgba(152, 151, 150, .01));
     backdrop-filter: var(--blur-background); -webkit-backdrop-filter: var(--blur-background); }
   .topics__row { position: absolute; left: 64px; top: 648px; display: flex; gap: var(--space-32); }
 
-  /* 4013:445–447 Вопрос: иллюстрация по состоянию −113,−37 2076×1168; stack 420,160 w1080 gap 40, ответы 528×352 gap 24 */
-  .question__bg { left: -113px; top: -37px; width: 2076px; height: 1168px; display: none; }
+  /* 4013:445–447 Вопрос: иллюстрация по состоянию выгружена в границах кадра; stack 420,160 w1080 gap 40, ответы 528×352 gap 24 */
+  .question__bg { left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
   .screen--question:not([data-result]) .question__bg--wait,
   .screen--question[data-result="ok"] .question__bg--ok,
   .screen--question[data-result="bad"] .question__bg--bad { display: block; }
@@ -69,10 +72,11 @@
   .progress__step.is-wrong { background: var(--accent-error); }
   .progress__step svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* 4013:448 Финал: иллюстрация, папоротники 0,678 1920×532 (Layer blur 30), плашка Surface/scrim-green */
+  /* 4013:448 Финал: иллюстрация и foreground / папоротники (Layer blur 30, текстура) выгружены одной картинкой в границах кадра,
+     bg / верх 240 с папоротниками не пересекается; плашка Surface/scrim-green */
   .final__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
-  .final__fg { left: 0; top: 678px; width: 1920px; height: 532px; filter: blur(15px); }
-  .quiz .stack--green { background: var(--surface-scrim-green); }
+  /* stack / итог: Surface/scrim-green с gradientTransform 1.32, градиент кончается на 75.8% высоты снизу, а не на 100% как в токене */
+  .quiz .stack--green { background: linear-gradient(to top, rgba(46, 94, 78, 1) .7%, rgba(46, 94, 78, 0) 75.8%); }
 </style>
 <link rel="stylesheet" href="motion.css">
 </head>
@@ -81,22 +85,22 @@
 
   <!-- 4013:444 Викторина: выбор темы -->
   <section class="screen screen--topics" aria-label="Выбор темы">
-    <img class="layer topics__bg cover" src="assets/quiz/intro-bg.webp" alt="Зайчик, ёжик и котёнок на ветке с колокольчиками">
+    <img class="layer topics__bg cover" src="assets/quiz/intro-bg.webp" alt="Зверята выглядывают из-за ветки с колокольчиками">
     <div class="layer quiz__fade"></div>
     <img class="layer topics__fox" src="assets/quiz/intro-fox.webp" alt="Лиса с табличкой «?»">
     <div class="layer topics__blur"></div>
     <div class="topics__row">
       <button class="topic-card" type="button" data-go="question">
-        <img class="topic-card__photo" src="assets/quiz/topic-1.webp" alt="">
         <span class="topic-card__label t-heading-md">Детский альбом</span>
+        <img class="topic-card__photo" src="assets/quiz/topic-1.webp" alt="">
       </button>
       <button class="topic-card" type="button" data-go="question">
-        <img class="topic-card__photo" src="assets/quiz/topic-2.webp" alt="">
         <span class="topic-card__label t-heading-md">Судьба композитора</span>
+        <img class="topic-card__photo" src="assets/quiz/topic-2.webp" alt="">
       </button>
       <button class="topic-card" type="button" data-go="question">
-        <img class="topic-card__photo" src="assets/quiz/topic-3.webp" alt="">
         <span class="topic-card__label t-heading-md">Музыкальное наследие</span>
+        <img class="topic-card__photo" src="assets/quiz/topic-3.webp" alt="">
       </button>
     </div>
     <div class="topics__head">
@@ -133,7 +137,6 @@
   <section class="screen screen--final" aria-label="Финал">
     <img class="layer final__bg cover" src="assets/quiz/final.webp" alt="Лиса вручает медали">
     <div class="layer quiz__fade"></div>
-    <img class="layer final__fg" src="assets/quiz/ferns.webp" alt="">
     <div class="stack stack--green">
       <a class="button button--md button--plain" href="choice.html?game=quiz"><span class="t-label-md">Вернуться в&nbsp;меню</span></a>
       <div class="stack__text">

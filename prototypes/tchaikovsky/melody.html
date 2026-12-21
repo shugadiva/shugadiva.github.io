@@ -31,13 +31,13 @@
   /* Игра: фон один на все состояния (ошибка и успех реагируют только карточками) */
   .game__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
   /* photo / персонаж раунда: у каждого раунда свой, место из кадров 4134:3094, 4123:* */
-  .game__char { object-fit: contain; }
-  .game__char[data-round="1"] { left: 812px; top: 634px; width: 428px; height: 310px; border-radius: var(--radius-card-sm); }
-  .game__char[data-round="2"] { left: 864px; top: 623px; width: 336px; height: 321px; }
-  .game__char[data-round="3"] { left: 864px; top: 596px; width: 336px; height: 348px; }
-  .game__char[data-round="4"] { left: 914px; top: 587px; width: 237px; height: 400px; }
-  .game__char[data-round="5"] { left: 834px; top: 702px; width: 336px; height: 288px; }
-  .game__char[data-round="6"] { left: 864px; top: 631px; width: 336px; height: 313px; }
+  /* 21.12: webp выгружены рендером слоя в его рамке (2x), поэтому без object-fit */
+  .game__char[data-round="1"] { left: 790px; top: 690px; width: 460px; height: 330px; }
+  .game__char[data-round="2"] { left: 840px; top: 610px; width: 400px; height: 380px; }
+  .game__char[data-round="3"] { left: 840px; top: 620px; width: 400px; height: 380px; }
+  .game__char[data-round="4"] { left: 870px; top: 580px; width: 360px; height: 440px; }
+  .game__char[data-round="5"] { left: 820px; top: 690px; width: 380px; height: 320px; }
+  .game__char[data-round="6"] { left: 840px; top: 660px; width: 400px; height: 350px; }
   /* bg / верх 1920×360 Surface/card-fade под шапкой */
   .game__veil { left: 0; top: 0; width: 1920px; height: 360px; background: var(--surface-card-fade); }
 
@@ -47,13 +47,29 @@
   .play.is-playing { animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 16px rgba(254, 253, 251, .35); } }
 
-  /* panel / вопрос и ответы 1216,152 w640: Surface/glass-card, Glass, r40, паддинг 32, gap 32; обводки нет (Диана, 23.11) */
-  .qa { position: absolute; left: 1216px; top: 152px; width: 640px; z-index: 1;
-    display: flex; flex-direction: column; align-items: center; gap: var(--space-32); padding: var(--space-32);
+  /* panel / вопрос и ответы 1216,200 w640 (К42): Surface/glass-card, Glass, r40, паддинг 40/32, gap 32; обводки нет (Диана, 23.11) */
+  .qa { position: absolute; left: 1216px; top: 200px; width: 640px; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-32); padding: var(--space-40) var(--space-32);
     border-radius: var(--radius-panel); background: var(--surface-glass-card);
     backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
-  .qa__question { width: 576px; color: var(--text-primary); }
-  .qa__answers { width: 576px; display: flex; flex-direction: column; gap: var(--space-16); }
+  .qa__question { width: 576px; color: var(--text-primary); text-align: left; }
+  .qa__answers { width: 576px; display: flex; flex-direction: column; gap: var(--space-8); }
+  /* melody · Answer Card Size=sm (4525:1701, К42): 576×120, паддинг 24, gap 48, radius 24, Surface/glass-button без тени;
+     ответ Text/lg слева, слот 64 с кругом 48 справа. Pressed Surface/glass-pressed + Glass, круг Surface/glass-button.
+     Correct/Wrong: карточка остаётся белой, круг Accent/success|error, цифра Text/on-accent */
+  .melody .answer-card { height: 120px; gap: var(--space-48); padding: var(--space-24); border-radius: 24px; box-shadow: none; text-align: left; }
+  .melody .answer-card::after { display: none; }
+  .melody .answer-card__number { order: 2; }
+  .melody .answer-card:active { backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+  .melody .answer-card:active .answer-card__number::before { background: var(--surface-glass-button); }
+  .melody .answer-card.is-correct, .melody .answer-card.is-wrong { background: var(--surface-glass-button); color: var(--text-primary); box-shadow: none; }
+  .melody .answer-card.is-correct .answer-card__number, .melody .answer-card.is-wrong .answer-card__number { color: var(--text-on-accent); }
+  .melody .answer-card.is-correct .answer-card__number::before { background: var(--accent-success); }
+  .melody .answer-card.is-wrong .answer-card__number::before { background: var(--accent-error); }
+  /* Кнопки под ответами на всю ширину панели 576×80: Повторить (Primary, Icon=Leading) содержимое слева,
+     Следующая (Accent, Icon=Trailing) подпись слева, круг справа */
+  .qa .game__action { width: 576px; justify-content: flex-start; }
+  .qa .game__action.button--accent { justify-content: space-between; }
   /* Кнопка действия под ответами. Панель растёт плавно: ряд кнопки раскрывается 0fr → 1fr, отступ −32 → 0
      · 400 мс · standard; сама кнопка проявляется и съезжает сверху: opacity 0 → 1, translateY −16 → 0 · 250 мс, задержка 150 мс */
   .qa__actions { width: 100%; display: grid; grid-template-rows: 0fr; margin-top: calc(-1 * var(--space-32));
@@ -67,14 +83,26 @@
   .melody[data-screen="success"] [data-act="next"] { visibility: visible; opacity: 1; translate: 0 0;
     transition: opacity var(--duration-base) var(--easing-standard) 150ms, translate var(--duration-base) var(--easing-standard) 150ms, visibility 0s, background-color .15s ease, scale var(--duration-press) var(--easing-out); }
 
-  /* Финал: фото, ромашки переднего плана (blur 20 + texture), stack / итог Surface/scrim-green, цветы по краям blur 16 */
+  /* Заставка 4013:439 (К39–К40, 21.12): photo / медведь на полянке 0,−14; foreground / луговые цветы −120,384 2160×1440
+     с LAYER_BLUR 20 (размытие запечено в webp, видимая часть 1920×696); shadow / затемнение под описанием 200,848 1520×260
+     Surface/dark 30% + LAYER_BLUR 80 (webp с размытием, поля 80 с каждой стороны); stack / старт 0,712 1920×368 без подложки */
+  .intro__bg { left: 0; top: -14px; width: 1920px; height: 1080px; }
+  .intro__fg { left: 0; top: 384px; width: 1920px; height: 696px; }
+  .intro__shadow { left: 120px; top: 768px; width: 1680px; height: 420px; }
+  .melody .screen--intro .stack { top: 712px; height: 368px; }
+  .melody .screen--intro .stack__desc { width: 1188px; }
+
+  /* Финал 4013:443 (К41): photo / хоровод вокруг граммофона; два слоя цветов, оба отражены (rotation 174 и 180), поэтому
+     место по absoluteBoundingBox: сзади 595,526 1494×716, спереди −16,596 1443×571. LAYER_BLUR 33.5 + текстура запечены
+     в webp рендером слоя, в файле только видимая в кадре часть. shadow / под описанием 530,740 860×244
+     Surface/scrim-accent + LAYER_BLUR 48 (webp, поля 48); stack / итог Surface/scrim-accent, описание Text/lg w720.
+     В шапке финала названия игры нет */
   .final__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
-  .final__fg { left: 0; top: 660px; width: 1920px; height: 519px; filter: blur(10px); }
-  .melody .screen--final .stack { background: var(--surface-scrim-green); }
-  .final__flowers { top: 160px; width: 480px; height: 300px; }
-  .final__flowers--left { left: 0; }
-  .final__flowers--right { left: 1440px; }
-  .screen--final .stack > :not(.layer) { position: relative; }
+  .final__fg--back { left: 595px; top: 526px; width: 1325px; height: 554px; }
+  .final__fg { left: 0; top: 596px; width: 1427px; height: 484px; }
+  .melody[data-screen="final"] .header__title { visibility: hidden; }
+  .final__shadow { left: 482px; top: 692px; width: 956px; height: 340px; }
+  .melody .screen--final .stack__text p { width: 720px; align-self: center; }
 </style>
 <link rel="stylesheet" href="motion.css">
 </head>
@@ -83,9 +111,11 @@
 
   <!-- Заставка 4013:439 -->
   <section class="screen screen--intro" aria-label="Заставка">
-    <img class="layer final__bg cover" src="assets/melody/intro-bg.webp" alt="Медведь сидит у граммофона в лесу">
+    <img class="layer intro__bg" src="assets/melody/intro-bg.webp?v=2112" alt="Медведь сидит у граммофона на полянке">
     <h1 class="intro-title t-display-lg" aria-label="Угадай мелодию" title="Угадай мелодию">УгаДай меЛоДию</h1>
-    <div class="stack stack--dark">
+    <img class="layer intro__fg" src="assets/melody/intro-flowers.webp?v=2112" alt="">
+    <img class="layer intro__shadow" src="assets/melody/intro-shadow.webp?v=2112" alt="">
+    <div class="stack">
       <button class="button" type="button" data-go="listen">
         <span class="button__circle"><span class="icon icon--arrow-right"></span></span>
         <span class="t-label-lg">Начать</span>
@@ -96,14 +126,14 @@
 
   <!-- Игра: 4134:3094 прослушивание (раунды 2–6 4123:2501…2713) · 4013:441 ошибка · 4013:442 успех -->
   <section class="screen screen--game" aria-label="Угадай произведение">
-    <img class="layer game__bg cover" src="assets/melody/game-bg.webp" alt="Зайчонок слушает граммофон">
-    <img class="layer game__char" id="char" data-round="1" src="assets/melody/char-1-kitten.webp" alt="Котёнок спит на пеньке">
+    <img class="layer game__bg cover" src="assets/melody/game-bg.webp?v=2112" alt="Зайчонок слушает граммофон">
+    <img class="layer game__char" id="char" data-round="1" src="assets/melody/char-1-kitten.webp?v=2112" alt="Котёнок спит на пеньке">
     <div class="layer game__veil"></div>
     <div class="video-block">
       <button class="play" type="button" aria-label="Слушать мелодию"><span class="icon icon--play-bold"></span></button>
     </div>
     <div class="qa">
-      <h2 class="qa__question t-heading-md">Как&nbsp;называется это&nbsp;произведение?</h2>
+      <h2 class="qa__question t-text-lg">Как&nbsp;называется это&nbsp;произведение?</h2>
       <div class="qa__answers" id="answers">
         <button class="answer-card" type="button"><span class="answer-card__number t-label-md">1</span><span class="answer-card__label t-text-lg">Утренняя молитва</span></button>
         <button class="answer-card" type="button"><span class="answer-card__number t-label-md">2</span><span class="answer-card__label t-text-lg">Зимнее утро</span></button>
@@ -125,11 +155,11 @@
 
   <!-- Финал 4013:443 -->
   <section class="screen screen--final" aria-label="Финал">
-    <img class="layer final__bg cover" src="assets/melody/final-bg.webp" alt="Зверята водят хоровод вокруг граммофона">
-    <img class="layer final__fg" src="assets/melody/final-daisies.webp" alt="">
+    <img class="layer final__bg cover" src="assets/melody/final-bg.webp?v=2112" alt="Зверята водят хоровод вокруг граммофона">
+    <img class="layer final__fg--back" src="assets/melody/final-flowers-back.webp?v=2112" alt="">
+    <img class="layer final__fg" src="assets/melody/final-flowers.webp?v=2112" alt="">
+    <img class="layer final__shadow" src="assets/melody/final-shadow.webp?v=2112" alt="">
     <div class="stack stack--accent">
-      <img class="layer final__flowers final__flowers--left" src="assets/melody/final-flowers-left.webp" alt="">
-      <img class="layer final__flowers final__flowers--right" src="assets/melody/final-flowers-right.webp" alt="">
       <a class="button button--md button--plain" href="choice.html?game=melody"><span class="t-label-md">Вернуться в&nbsp;меню</span></a>
       <div class="stack__text">
         <p class="t-text-lg">Отличная работа! Кажется, теперь ты&nbsp;узнаешь произведения Чайковского с&nbsp;первых нот</p>
@@ -185,7 +215,7 @@
         c.querySelector('.answer-card__label').textContent = nb(r.answers[i]);
         if (i === r.correct) c.setAttribute('data-correct', ''); else c.removeAttribute('data-correct');
       });
-      ch.src = 'assets/melody/' + r.char + '.webp'; ch.alt = r.alt; ch.dataset.round = round;
+      ch.src = 'assets/melody/' + r.char + '.webp?v=2112'; ch.alt = r.alt; ch.dataset.round = round;
       play.classList.remove('is-playing');
       counter.textContent = round + ' / ' + TOTAL;
     }

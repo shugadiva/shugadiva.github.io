@@ -25,14 +25,18 @@
   /* Header: Back Button на 1498, до группы Меню/Звук space/32 */
   .dance .header__actions { gap: var(--space-32); }
 
-  /* Заставка 4106:2324: фото, bg / осветление сверху 480 Surface/card-fade, bg / затемнение снизу 700 h380 Surface/scrim-text,
-     stack / старт со своей заливкой Surface/scrim-text */
+  /* Заставка 4106:2324: фото выгружено в границах кадра; bg / осветление сверху 480 Surface/card-fade;
+     bg / свечение под заголовком 310,−40 1300×460 Surface/sky-glow; заголовок Display/lg Text/accent;
+     stack / старт без заливки, паддинг 64, гэп 24, прижат к низу: Button lg Primary + описание Heading/md Text/primary */
   .full { left: 0; top: 0; width: 1920px; height: 1080px; }
   .intro__lighten { left: 0; top: 0; width: 1920px; height: 480px; background: var(--surface-card-fade); }
-  .intro__darken { left: 0; top: 700px; width: 1920px; height: 380px; background: var(--surface-scrim-text); }
-  .dance .stack--text { background: var(--surface-scrim-text); }
+  .intro__glow { left: 310px; top: -40px; width: 1300px; height: 460px; background: var(--surface-sky-glow); }
+  .dance .intro-title { color: var(--text-accent); }
+  .dance .stack--start { gap: var(--space-24); }
+  .dance .stack--start .stack__desc { width: 1188px; color: var(--text-primary); }
 
-  /* Танец 4106:2351…: фото на весь экран, осветление сверху 360 Surface/card-fade (К30: осветление снизу убрано) */
+  /* Танец 4106:2351…: фото и foreground / цветы (LAYER_BLUR 18) выгружены одной картинкой в границах кадра,
+     камыш на Марше убран; осветление сверху 360 Surface/card-fade */
   .dance__top { left: 0; top: 0; width: 1920px; height: 360px; background: var(--surface-card-fade); }
 
   /* dance · К30: stack / видео 400,224 1120×790, гэп 32: Video Block md Surface=None 1120×630 и panel / управление 1120×128 */
@@ -70,11 +74,11 @@
 
   <!-- Заставка 4106:2324 -->
   <section class="screen screen--intro" aria-label="Заставка">
-    <img class="layer full cover" src="assets/dance/intro.webp" alt="Зверята кланяются на сцене">
+    <img class="layer full cover" src="assets/dance/intro.webp" alt="Зверята танцуют на поляне">
     <div class="layer intro__lighten"></div>
-    <div class="layer intro__darken"></div>
+    <div class="layer intro__glow"></div>
     <h1 class="intro-title t-display-lg">Танцевальная полянка</h1>
-    <div class="stack stack--text">
+    <div class="stack stack--start">
       <button class="button" type="button" data-go="dance">
         <span class="button__circle"><span class="icon icon--arrow-right"></span></span>
         <span class="t-label-lg">Начать игру</span>

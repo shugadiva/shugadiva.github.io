@@ -11,44 +11,44 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="kiosk.css">
 <style>
-  /* orchestra. Оркестровая яма, Figma 4013:433–438, второй круг К27, К28 (20.11.2026). Экран выбирает data-screen у .stage:
-     intro 4013:433 · game: поляна 4013:434 → 1 выбран 4291:1295 → Раунд 2 4432:1344 → Ошибка 4326:1623 → 2 выбрано 4326:1635 → 3 4291:1341 → 4 4291:1397 → 5 4295:1403 · final 4013:438.
-     Раунд (К32, 23.11): мелодия запускается сама после «Начать» и «Следующий инструмент», карточки открыты, кнопка «Повторить мелодию»
-     пульсирует, пока мелодия звучит (MELODY_MS); неверная карточка Result=Wrong, раунд остаётся;
-     верная Selected=True, зверь приходит в свой слот, кнопка «Следующий инструмент». После пятого кнопки нет: оркестр играет, потом финал.
-     Финал К28 вариант C: отдельная иллюстрация концерта, текст в небе без плашки. Звука в прототипе нет. */
+  /* orchestra. Оркестровая яма, Figma 4013:430, круг К34–К38 (21.12.2026). Экран выбирает data-screen у .stage:
+     intro 4013:433 · game: поляна 4013:434 → 1 выбран 4291:1295 → Ошибка 4326:1623 → Раунд 2 4432:1344 → 2 выбрано 4326:1635 → 3 4291:1341 → 4 4291:1397 → 5 4295:1403 · final 4013:438.
+     Порядок: Кларнет → Домра → Флейта → Баян → Балалайка. Неверная карточка Result=Wrong, карточки замирают (Ошибка),
+     «Повторить мелодию» снимает ошибку и запускает мелодию снова (Раунд 2). Верная: Selected=True с галочкой, зверь на поляне,
+     «Следующий инструмент». После пятого кнопки нет, поляна сменяется иллюстрацией всего оркестра, через 3 с финал. Звука в прототипе нет. */
   .orch[data-screen="intro"] .screen--intro,
   .orch[data-screen="game"] .screen--game,
   .orch[data-screen="final"] .screen--final { display: block; }
 
-  /* Шапка: на заставке только Меню и Звук, на остальных заголовок и Назад */
+  /* Шапка: на заставке только Меню и Звук, на финале без заголовка */
   .orch[data-screen="intro"] .header__title,
   .orch[data-screen="intro"] .back-button,
   .orch[data-screen="final"] .header__title { visibility: hidden; }
 
-  /* Заставка 4013:433 */
-  .intro__bg { left: -644px; top: -396px; width: 2937px; height: 1584px; opacity: .8; transform: scaleX(-1); filter: blur(10px); }
-  .intro__owl { left: 147px; top: -95px; width: 1661px; height: 1710px; }
+  /* Заставка 4013:433. bg / луг размытый (поворот, Layer blur 20.3, 80%) и сова без руки К37–К38 : фон выгружен слоем как в макете, сова исходником с прозрачностью в рамке слоя 133,−120 1699×1736 */
+  .intro__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
+  .intro__owl { left: 133px; top: -120px; width: 1699px; height: 1736px; object-fit: cover; }
+  /* stack / старт 0,620 1920×460: заливка Surface/scrim-text и ещё bg / затемнение под текстом 0,840 1920×240 тем же стилем */
+  .orch-stack { background: var(--surface-scrim-text); }
+  .orch-stack::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 240px; background: var(--surface-scrim-text); pointer-events: none; }
+  .orch-stack > * { position: relative; }
 
-  /* Игра: bg / луг 4013:1300, прогрессивный Layer blur 25 и непрозрачность 90% запечены в meadow-blur.webp */
-  .game__bg { left: -268px; top: -249px; width: 2455px; height: 1380px; }
+  /* Игра: bg / пустая поляна 0,0 1920×1080 (луг без зверей, К36) */
+  .game__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
+  /* 5 выбрано 4295:1403: illustration / оркестр на поляне 0,0 1920×1080 (с медведем и балалайкой) появляется поверх поляны */
+  .game__full { left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; transition: opacity 600ms var(--easing-standard); }
+  .orch.is-playing .game__full { opacity: 1; }
 
-  /* row / музыканты 4296:1462: x 32, y 377, пять slot 368×360 через space/4, каждый над своей карточкой.
-     Фото зверя FIT в слоте, от края слота (4295:1403) */
-  .band { position: absolute; left: var(--space-32); top: 377px; width: 1856px; height: 360px; display: flex; gap: var(--space-4); pointer-events: none; }
-  .slot { position: relative; flex: 1 1 0; min-width: 0; height: 360px; }
-  .slot__photo {
-    position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain;
-    opacity: 0; translate: 0 48px; scale: .85; transform-origin: 50% 100%;
-    transition: opacity var(--duration-slow) var(--easing-out), translate 600ms var(--easing-spring), scale 600ms var(--easing-spring);
-  }
-  .slot.is-here .slot__photo { opacity: 1; translate: 0 0; scale: 1; }
-  /* Оркестр играет: зверята покачиваются в такт, у каждого свой сдвиг фазы */
-  .orch.is-playing .slot__photo { animation: play 900ms var(--easing-sway) var(--d, 0s) infinite alternate; }
-  .slot:nth-child(2) { --d: -.3s; } .slot:nth-child(3) { --d: -.6s; } .slot:nth-child(4) { --d: -.15s; } .slot:nth-child(5) { --d: -.45s; }
-  @keyframes play { from { rotate: -3deg; translate: 0 0; } to { rotate: 3deg; translate: 0 -12px; } }
+  /* group / музыканты: зверята зигзагом выше ленты, координаты фото из макета (4291:1397) */
+  .musician { position: absolute; pointer-events: none; opacity: 0; translate: 0 48px; scale: .85; transform-origin: 50% 100%;
+    transition: opacity var(--duration-slow) var(--easing-out), translate 600ms var(--easing-spring), scale 600ms var(--easing-spring); }
+  .musician.is-here { opacity: 1; translate: 0 0; scale: 1; }
+  .musician--klarnet { left: 50px;   top: 196px; width: 384px; height: 520px; }
+  .musician--dombra  { left: 395px;  top: 267px; width: 327px; height: 357px; }
+  .musician--fleyta  { left: 1210px; top: 224px; width: 257px; height: 379px; }
+  .musician--bayan   { left: 673px;  top: 210px; width: 531px; height: 600px; }
 
-  /* Instrument Strip 4012:140: 1856, gap space/4, пять карточек по 368 */
+  /* Instrument Strip 4012:140: 32,828 1856, gap space/4, пять карточек по 368 */
   .strip { position: absolute; left: var(--space-32); top: 828px; width: 1856px; display: flex; gap: var(--space-4); }
   /* Instrument Card 4011:111: паддинг и gap space/16, radius/card-sm, Surface/glass-card + Glass, фото 120, строка подписи 52 */
   .card {
@@ -58,7 +58,6 @@
     background: var(--surface-glass-card);
     backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
     color: var(--text-primary); text-align: center;
-    transition: background-color .15s ease, scale var(--duration-press) var(--easing-out);
   }
   .card__photo { width: 100%; height: 120px; flex: none; object-fit: cover; }
   .card__row {
@@ -67,34 +66,34 @@
     padding: var(--space-8); border-radius: var(--radius-card-sm);
     transition: background-color var(--duration-base) var(--easing-standard);
   }
-  .card:active { background: var(--surface-glass-pressed); scale: .98; }
-  /* Selected=True: обводка 4 внутрь, Border/selected (4015:844) */
-  .card::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    box-shadow: inset 0 0 0 4px var(--border-selected); opacity: 0;
-    transition: opacity var(--duration-base) var(--easing-standard);
-  }
-  .card.is-selected::after { opacity: 1; }
+  .card:active { background: var(--surface-glass-pressed); }
+  /* Selected=True, Indicator=Check (К35): без обводки, badge / выбрано 36 Accent/primary в 8,8, галочка 16×10 обводкой 3 Text/on-accent */
+  .card__badge { position: absolute; left: var(--space-8); top: var(--space-8); width: 36px; height: 36px; border-radius: var(--radius-full);
+    background: var(--accent-primary); color: var(--text-on-accent);
+    opacity: 0; scale: .6; transition: opacity var(--duration-base) var(--easing-standard), scale var(--duration-base) var(--easing-spring); }
+  .card__badge svg { position: absolute; left: 10px; top: 13px; width: 16px; height: 10px; overflow: visible; } /* shape 16×10 в 10,13 */
+  .card.is-selected .card__badge { opacity: 1; scale: 1; }
   .card.is-selected, .orch.is-playing .card { pointer-events: none; }
-  /* Result=Wrong (4011:105, на экране 4326:1623): строка подписи Accent/error, паддинг 8/52, подпись Text/on-accent по центру,
-     Close Circle 36 вне потока у левого края строки, x 8 */
+  /* Result=Wrong (4011:105): строка Accent/error, паддинг 8/52, подпись Text/on-accent, icon / Close Circle 36 у левого края строки, x 8:
+     сплошной круг 30 Text/on-accent с прорезанным крестиком (глиф close-bold из kiosk.js) */
   .card__mark { display: none; position: absolute; left: var(--space-8); top: 50%; translate: 0 -50%; width: 36px; height: 36px; place-items: center; }
-  .card__mark svg { width: 30px; height: 30px; }
+  .card__mark svg { width: 36px; height: 36px; }
   .card.is-wrong .card__row { position: relative; padding: var(--space-8) 52px; background: var(--accent-error); color: var(--text-on-accent); }
   .card.is-wrong .card__mark { display: inline-grid; }
-  .card.is-wrong { pointer-events: none; }
-  /* После верного ответа карточки ждут «Следующий инструмент» */
+  /* Ошибка и ожидание «Следующего инструмента»: карточки не нажимаются */
   .strip.is-waiting .card { pointer-events: none; }
 
-  /* Кнопка раунда по центру шапки, y 48 (Повторить 4436:1385, Следующий инструмент 4326:1750): Button md Primary Leading или Accent Trailing */
-  .round { position: absolute; left: 960px; top: var(--space-48); translate: -50% 0; z-index: 11; white-space: nowrap; display: none; }
+  /* Кнопка раунда справа внизу над лентой, y 716 (К34): Повторить мелодию 1535 (md Primary Leading), Следующий инструмент 1492 (md Primary Trailing) */
+  .round { position: absolute; top: 716px; z-index: 11; white-space: nowrap; display: none; }
   .round.is-shown { display: inline-flex; }
-  /* Мелодия звучит: кольцо пульсирует, как Play в «Угадай мелодию» (melody.html) */
+  .round--repeat { left: 1535px; }
+  .round--next { left: 1492px; padding: var(--space-8) var(--space-8) var(--space-8) var(--space-40); }
+  /* Мелодия звучит: кольцо пульсирует, как Play в «Угадай мелодию» */
   .round.is-playing { animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 16px rgba(254, 253, 251, .35); } }
 
-  /* Финал 4013:438, К28 вариант C: illustration / концерт 0,0 1920×1080; bg / свет за текстом −240,−54 2400×560 Surface/sky-glow;
-     stack / текст 64,152 w1792 gap 24 по центру: описание Text/lg Text/primary, заголовок Display/md Text/accent;
+  /* Финал 4013:438: illustration / концерт 0,0 1920×1080 (медведь с балалайкой); bg / свет за текстом −240,−54 2400×560 Surface/sky-glow;
+     stack / текст 64,152 w1792 gap 24 по центру: описание Text/lg, заголовок Display/md Text/accent;
      button / Вернуться в меню Primary md без иконки в (823, 936) 274×80. В шапке без заголовка */
   .final__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
   .final__glow { left: -240px; top: -54px; width: 2400px; height: 560px;
@@ -111,10 +110,10 @@
 
   <!-- Заставка 4013:433 -->
   <section class="screen screen--intro" aria-label="Заставка">
-    <img class="layer intro__bg cover" src="assets/orchestra/intro-bg.webp" alt="">
+    <img class="layer intro__bg cover" src="assets/orchestra/intro-bg.webp?v=2112" alt="">
     <h1 class="intro-title t-display-lg">Оркестровая яма</h1>
-    <img class="layer intro__owl" src="assets/orchestra/intro-owl.webp" alt="Сова-дирижёр взмахивает палочкой">
-    <div class="stack stack--dark">
+    <img class="layer intro__owl" src="assets/orchestra/intro-owl.webp?v=2112" alt="Сова-дирижёр взмахивает палочкой">
+    <div class="stack orch-stack">
       <button class="button" type="button" data-go="game">
         <span class="button__circle"><span class="icon icon--arrow-right"></span></span>
         <span class="t-label-lg">Начать</span>
@@ -123,16 +122,17 @@
     </div>
   </section>
 
-  <!-- Игра 4013:434 · 4291:1295 · 4432:1344 · 4326:1623 · 4326:1635 · 4291:1341 · 4291:1397 · 4295:1403; финал 4013:438 на той же поляне -->
+  <!-- Игра 4013:434 · 4291:1295 · 4326:1623 · 4432:1344 · 4326:1635 · 4291:1341 · 4291:1397 · 4295:1403 -->
   <section class="screen screen--game" aria-label="Собери оркестр">
-    <img class="layer game__bg cover" src="assets/orchestra/meadow-blur.webp" alt="">
-    <div class="band" id="band"></div>
+    <img class="layer game__bg cover" src="assets/orchestra/meadow-empty.webp?v=2112" alt="">
+    <div id="band"></div>
+    <img class="layer game__full cover" src="assets/orchestra/orchestra-full.webp?v=2112" alt="Все пятеро зверят играют на поляне, медвежонок с балалайкой">
     <div class="strip is-waiting" id="strip"></div>
   </section>
 
   <!-- Финал 4013:438 -->
   <section class="screen screen--final" aria-label="Финал">
-    <img class="layer final__bg cover" src="assets/orchestra/final-concert.webp" alt="Зверята играют концерт на поляне, сова дирижирует">
+    <img class="layer final__bg cover" src="assets/orchestra/final-concert.webp?v=2112" alt="Зверята играют концерт на поляне, сова дирижирует">
     <div class="layer final__glow"></div>
     <div class="final__text">
       <p class="t-text-lg">Блестящие знания! Дирижёр снимает шляпу</p>
@@ -155,12 +155,12 @@
     </div>
   </header>
 
-  <!-- Кнопка раунда: Повторить 4436:1385 · Следующий инструмент 4326:1750 («Послушать мелодию» убрана по К32) -->
-  <button class="button button--md round" type="button" id="repeat">
+  <!-- Кнопка раунда справа над лентой: Повторить мелодию 4571:2340 · Следующий инструмент 4571:2394 -->
+  <button class="button button--md round round--repeat" type="button" id="repeat">
     <span class="button__circle"><span class="icon icon--restart"></span></span>
     <span class="t-label-md">Повторить мелодию</span>
   </button>
-  <button class="button button--md button--accent round" type="button" id="next">
+  <button class="button button--md round round--next" type="button" id="next">
     <span class="t-label-md">Следующий инструмент</span>
     <span class="button__circle"><span class="icon icon--arrow-right"></span></span>
   </button>
@@ -168,43 +168,51 @@
 
 <template id="cardTpl">
   <button class="card" type="button" aria-pressed="false">
+    <span class="card__badge" aria-hidden="true"><svg viewBox="0 0 16 10"><path d="M0 5 L5 10 L16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     <img class="card__photo" alt="">
-    <span class="card__row"><span class="icon icon--close-circle card__mark"></span><span class="card__label t-text-lg"></span></span>
+    <span class="card__row"><span class="icon icon--close-bold card__mark"></span><span class="card__label t-text-lg"></span></span>
   </button>
 </template>
 
 <script src="kiosk.js"></script>
 <script>
-  // Сценарий К27: пять раундов по порядку экранов макета (Кларнет, Домбра, Флейта, Баян, Балалайка).
-  // Мелодия сама (К32), карточки открыты, «Повторить мелодию» → неверная карточка Wrong, раунд остаётся →
-  // верная Selected, зверь приходит в свой слот, «Следующий инструмент». После пятого: оркестр играет PLAY_MS, потом финал.
+  // Сценарий К27, К32, К34–К36: пять раундов, порядок Кларнет → Домра → Флейта → Баян → Балалайка.
+  // Мелодия сама, карточки открыты. Неверная: Result=Wrong, карточки замирают (Ошибка 4326:1623),
+  // «Повторить мелодию» → Раунд 2 4432:1344: ошибка снята, мелодия снова. Верная: Selected=True, зверь на поляне, «Следующий инструмент».
+  // После пятого: иллюстрация всего оркестра (4295:1403), через FINAL_MS финал.
   (function () {
     var LIST = [
-      { key: 'klarnet', name: 'Кларнет', hero: 'Лисёнок' }, { key: 'dombra', name: 'Домбра', hero: 'Ёжик' },
+      { key: 'klarnet', name: 'Кларнет', hero: 'Лисёнок' }, { key: 'dombra', name: 'Домра', hero: 'Ёжик' },
       { key: 'bayan', name: 'Баян', hero: 'Барсук' }, { key: 'fleyta', name: 'Флейта', hero: 'Зайка' },
       { key: 'balalaika', name: 'Балалайка', hero: 'Медвежонок' }
     ];
     var ORDER = [0, 1, 3, 2, 4];
-    var PLAY_MS = 3000;
+    // слои зверят как в group / музыканты: ёжик, зайка, лисёнок, барсук (медведь только на иллюстрации оркестра)
+    var LAYERS = ['dombra', 'fleyta', 'klarnet', 'bayan'];
+    var FINAL_MS = 3000;
     var MELODY_MS = 4000; // условная длина мелодии раунда: столько пульсирует «Повторить мелодию»
     var stage = document.getElementById('orch');
     var strip = document.getElementById('strip');
     var band = document.getElementById('band');
     var tpl = document.getElementById('cardTpl');
     var btn = { repeat: document.getElementById('repeat'), next: document.getElementById('next') };
-    var cards = [], slots = [], round = 0, timer = null, melody = null;
+    var cards = [], heroes = {}, round = 0, timer = null, melody = null;
 
     LIST.forEach(function (it, i) {
       var c = tpl.content.firstElementChild.cloneNode(true);
-      c.querySelector('.card__photo').src = 'assets/orchestra/card-' + it.key + '.webp';
+      c.querySelector('.card__photo').src = 'assets/orchestra/card-' + it.key + '.webp?v=2112';
       c.querySelector('.card__label').textContent = it.name;
       c.setAttribute('aria-label', it.name);
       c.addEventListener('click', function () { pick(i); });
       strip.appendChild(c); cards.push(c);
-      var s = document.createElement('div');
-      s.className = 'slot slot--' + it.key;
-      s.innerHTML = '<img class="slot__photo" src="assets/orchestra/musician-' + it.key + '.webp" alt="' + it.hero + ' играет: ' + it.name.toLowerCase() + '">';
-      band.appendChild(s); slots.push(s);
+    });
+    LAYERS.forEach(function (key) {
+      var it = LIST.filter(function (x) { return x.key === key; })[0];
+      var img = document.createElement('img');
+      img.className = 'musician musician--' + key;
+      img.src = 'assets/orchestra/musician-' + key + '.webp?v=2112';
+      img.alt = it.hero + ' играет: ' + it.name.toLowerCase();
+      band.appendChild(img); heroes[key] = img;
     });
     if (window.renderIcons) window.renderIcons(strip);
 
@@ -212,45 +220,42 @@
     function clearWrong() { cards.forEach(function (c) { c.classList.remove('is-wrong'); }); }
     function select(i) {
       cards[i].classList.add('is-selected'); cards[i].setAttribute('aria-pressed', 'true');
-      slots[i].classList.add('is-here');
+      if (heroes[LIST[i].key]) heroes[LIST[i].key].classList.add('is-here');
     }
-    // Мелодия звучит (звука в прототипе нет): «Повторить мелодию» пульсирует MELODY_MS
     function playMelody() {
       clearTimeout(melody); btn.repeat.classList.remove('is-playing'); void btn.repeat.offsetWidth; btn.repeat.classList.add('is-playing');
       melody = setTimeout(function () { btn.repeat.classList.remove('is-playing'); }, MELODY_MS);
     }
     function stopMelody() { clearTimeout(melody); btn.repeat.classList.remove('is-playing'); }
-    // К32: раунд сразу с мелодией, без «Послушать мелодию»
     function startRound() { clearWrong(); strip.classList.remove('is-waiting'); showButton('repeat'); playMelody(); }
     function reset() {
       clearTimeout(timer); stage.classList.remove('is-playing'); round = 0;
       cards.forEach(function (c) { c.classList.remove('is-selected', 'is-wrong'); c.setAttribute('aria-pressed', 'false'); });
-      slots.forEach(function (s) { s.classList.remove('is-here'); });
+      Object.keys(heroes).forEach(function (k) { heroes[k].classList.remove('is-here'); });
       startRound();
     }
     function pick(i) {
-      if (i !== ORDER[round]) { cards[i].classList.add('is-wrong'); return; }
+      // Ошибка: карточка Wrong, лента замирает до «Повторить мелодию»
+      if (i !== ORDER[round]) { cards[i].classList.add('is-wrong'); strip.classList.add('is-waiting'); stopMelody(); return; }
       clearWrong(); select(i); strip.classList.add('is-waiting'); stopMelody(); round++;
       if (round < ORDER.length) { showButton('next'); return; }
       showButton(null);
-      // пятый музыкант успевает прийти, потом оркестр играет, потом финал
-      timer = setTimeout(function () {
-        stage.classList.add('is-playing');
-        timer = setTimeout(function () { stage.classList.remove('is-playing'); stage.dataset.screen = 'final'; }, PLAY_MS);
-      }, 700);
+      stage.classList.add('is-playing');
+      timer = setTimeout(function () { stage.dataset.screen = 'final'; }, FINAL_MS);
     }
     btn.next.addEventListener('click', startRound);
-    // «Повторить мелодию»: мелодия звучит снова, раунд тот же
-    btn.repeat.addEventListener('click', playMelody);
+    // «Повторить мелодию»: в раунде мелодия снова; после ошибки это Раунд 2
+    btn.repeat.addEventListener('click', startRound);
     document.querySelector('[data-go="game"]').addEventListener('click', function () { reset(); stage.dataset.screen = 'game'; });
 
-    // Для сверки с макетом: #game (4013:434), #pick-1, #round-2 (4432:1344), #error, #pick-2 … #pick-5, #final
+    // Для сверки с макетом: #game (4013:434), #pick-1 … #pick-5, #error (4326:1623), #round-2 (4432:1344), #final
     function jump(n) { reset(); stage.dataset.screen = 'game'; for (var k = 0; k < n; k++) pick(ORDER[k]); clearTimeout(timer); }
+    function still() { stopMelody(); }
     var hash = location.hash.slice(1), m = /^pick-([1-5])$/.exec(hash);
-    if (m) jump(+m[1]);
+    if (m) { jump(+m[1]); still(); }
     else if (hash === 'error') { jump(1); startRound(); pick(2); }
-    else if (hash === 'game' || hash === 'replay') jump(0);
-    else if (hash === 'round-2') { jump(1); startRound(); }
+    else if (hash === 'game') { jump(0); still(); }
+    else if (hash === 'round-2') { jump(1); startRound(); pick(2); startRound(); still(); }
     else if (hash === 'final') { jump(5); stage.dataset.screen = 'final'; }
   })();
 </script>
