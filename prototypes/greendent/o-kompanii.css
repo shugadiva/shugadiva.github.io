@@ -259,7 +259,7 @@ button.ok-office__row:not(.is-on):hover::after { opacity: .4; }
 .ok-case { display: block; padding: 4px; border-radius: 12px; background: rgba(247,251,249,.5); box-shadow: var(--shadow); transition: box-shadow .25s var(--std); }
 .ok-case:hover { box-shadow: 0 2px 8px rgba(0,55,60,.04), 0 20px 48px -4px rgba(0,55,60,.1); }
 .ok-case__p { display: block; height: 224px; border-radius: 8px; overflow: hidden; }
-.ok-case__p img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform .5s var(--std); }
+.ok-case__p img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--std); }
 .ok-case:hover .ok-case__p img { transform: scale(1.03); }
 .ok-case__b { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
 .ok-case__t { display: flex; flex-direction: column; gap: 12px; }
