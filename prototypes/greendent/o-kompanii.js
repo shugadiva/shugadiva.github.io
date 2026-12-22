@@ -63,3 +63,22 @@
   // ссылки на страницы, которых в прототипе нет, не бросают наверх
   qa('.ok a[href="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
 })();
+
+// Первый экран: капсулы CAD/CAM парят и расходятся при прокрутке (приём с onething.framer.ai, решение Дианы 22.12.2026).
+// Покой: translateY · −16 → 16 px · 5 с в одну сторону · ease-in-out, все в одном ритме. Прокрутка: каждая уезжает вверх со своей скоростью, ближние быстрее.
+(function () {
+  var hero = document.querySelector('.ok-hero'), caps = hero && [].slice.call(hero.querySelectorAll('.ok-cube'));
+  if (!caps || !caps.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // добавка к скорости прокрутки по ширине капсулы: 60 px → 0,08, 180 px → 0,6
+  var k = caps.map(function (c) { return .08 + Math.max(0, Math.min(1, (parseFloat(c.style.width) - 60) / 120)) * .52; });
+  var seen = false, run = false, t0 = performance.now(), sy = null;
+  function frame(t) {
+    if (!seen) { run = false; return; }
+    var y = Math.max(0, window.scrollY); sy = sy === null ? y : sy + (y - sy) * .18;
+    var f = Math.sin((t - t0) / 5000 * Math.PI) * 16;
+    caps.forEach(function (c, i) { c.style.translate = '0 ' + (f - sy * k[i]).toFixed(2) + 'px'; });
+    requestAnimationFrame(frame);
+  }
+  caps.forEach(function (c) { c.style.willChange = 'translate'; });
+  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen && !run) { run = true; requestAnimationFrame(frame); } }).observe(hero);
+})();
