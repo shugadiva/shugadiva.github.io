@@ -25,17 +25,16 @@
   /* Header: Back Button на 1498, до группы Меню/Звук space/32 */
   .dance .header__actions { gap: var(--space-32); }
 
-  /* Заставка 4106:2324: фото выгружено в границах кадра; bg / осветление сверху 480 Surface/card-fade;
+  /* Заставка 4106:2324: фото и foreground / цветы размытые выгружены одной картинкой в границах кадра (22.12);
      bg / свечение под заголовком 310,−40 1300×460 Surface/sky-glow; заголовок Display/lg Text/accent;
      stack / старт без заливки, паддинг 64, гэп 24, прижат к низу: Button lg Primary + описание Heading/md Text/primary */
   .full { left: 0; top: 0; width: 1920px; height: 1080px; }
-  .intro__lighten { left: 0; top: 0; width: 1920px; height: 480px; background: var(--surface-card-fade); }
   .intro__glow { left: 310px; top: -40px; width: 1300px; height: 460px; background: var(--surface-sky-glow); }
   .dance .intro-title { color: var(--text-accent); }
   .dance .stack--start { gap: var(--space-24); }
   .dance .stack--start .stack__desc { width: 1188px; color: var(--text-primary); }
 
-  /* Танец 4106:2351…: фото и foreground / цветы (LAYER_BLUR 18) выгружены одной картинкой в границах кадра,
+  /* Танец 4106:2351…: фото, foreground / цветы (LAYER_BLUR 30) и bg / градиент под панелью выгружены одной картинкой в границах кадра,
      камыш на Марше убран; осветление сверху 360 Surface/card-fade */
   .dance__top { left: 0; top: 0; width: 1920px; height: 360px; background: var(--surface-card-fade); }
 
@@ -74,8 +73,7 @@
 
   <!-- Заставка 4106:2324 -->
   <section class="screen screen--intro" aria-label="Заставка">
-    <img class="layer full cover" src="assets/dance/intro.webp" alt="Зверята танцуют на поляне">
-    <div class="layer intro__lighten"></div>
+    <img class="layer full cover" src="assets/dance/intro.webp?v=2212" alt="Зверята танцуют на поляне">
     <div class="layer intro__glow"></div>
     <h1 class="intro-title t-display-lg">Танцевальная полянка</h1>
     <div class="stack stack--start">
@@ -89,7 +87,7 @@
 
   <!-- Танцы 4106:2351 · 2447 · 2479 · 2383 · 2415 · 2511 -->
   <section class="screen screen--dance" aria-label="Повторяй танец">
-    <img class="layer full cover game__bg" id="photo" src="assets/dance/dance-1.webp" alt="Медвежонок и ёжик маршируют на мостике">
+    <img class="layer full cover game__bg" id="photo" src="assets/dance/dance-1.webp?v=2212" alt="Медвежонок и ёжик маршируют на мостике">
     <div class="layer dance__top"></div>
     <div class="dance__stack">
       <div class="video-block">
@@ -158,7 +156,7 @@
     function go(n) {
       round = n; clearTimeout(timer);
       var d = DANCES[n - 1];
-      photo.src = 'assets/dance/dance-' + n + '.webp'; photo.alt = d.alt;
+      photo.src = 'assets/dance/dance-' + n + '.webp?v=2212'; photo.alt = d.alt;
       caption.textContent = 'П. И. Чайковский, ' + nb(d.name);
       counter.textContent = n + ' / ' + TOTAL;
       stage.dataset.round = n;

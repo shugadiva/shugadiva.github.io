@@ -39,14 +39,11 @@
   .game__full { left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; transition: opacity 600ms var(--easing-standard); }
   .orch.is-playing .game__full { opacity: 1; }
 
-  /* group / музыканты: зверята зигзагом выше ленты, координаты фото из макета (4291:1397) */
-  .musician { position: absolute; pointer-events: none; opacity: 0; translate: 0 48px; scale: .85; transform-origin: 50% 100%;
-    transition: opacity var(--duration-slow) var(--easing-out), translate 600ms var(--easing-spring), scale 600ms var(--easing-spring); }
-  .musician.is-here { opacity: 1; translate: 0 0; scale: 1; }
-  .musician--klarnet { left: 50px;   top: 196px; width: 384px; height: 520px; }
-  .musician--dombra  { left: 395px;  top: 267px; width: 327px; height: 357px; }
-  .musician--fleyta  { left: 1210px; top: 224px; width: 257px; height: 379px; }
-  .musician--bayan   { left: 673px;  top: 210px; width: 531px; height: 600px; }
+  /* Шаги 4291:1295 → 4326:1635 → 4291:1341 → 4291:1397 (22.12): в макете музыканты на одной картинке с поляной,
+     поэтому каждый шаг это целый кадр 1920×1080. Кадры лежат стопкой в порядке раундов, новый проявляется поверх:
+     верная карточка · opacity · 0 → 1 · 600 мс · standard. Поляна на всех кадрах одна, меняется только зверёнок */
+  .musician { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; opacity: 0; transition: opacity 600ms var(--easing-standard); }
+  .musician.is-here { opacity: 1; }
 
   /* Instrument Strip 4012:140: 32,828 1856, gap space/4, пять карточек по 368 */
   .strip { position: absolute; left: var(--space-32); top: 828px; width: 1856px; display: flex; gap: var(--space-4); }
@@ -124,15 +121,15 @@
 
   <!-- Игра 4013:434 · 4291:1295 · 4326:1623 · 4432:1344 · 4326:1635 · 4291:1341 · 4291:1397 · 4295:1403 -->
   <section class="screen screen--game" aria-label="Собери оркестр">
-    <img class="layer game__bg cover" src="assets/orchestra/meadow-empty.webp?v=2112" alt="">
+    <img class="layer game__bg cover" src="assets/orchestra/meadow-empty.webp?v=2212" alt="">
     <div id="band"></div>
-    <img class="layer game__full cover" src="assets/orchestra/orchestra-full.webp?v=2112" alt="Все пятеро зверят играют на поляне, медвежонок с балалайкой">
+    <img class="layer game__full cover" src="assets/orchestra/orchestra-full.webp?v=2212" alt="Все пятеро зверят играют на поляне, медвежонок с балалайкой">
     <div class="strip is-waiting" id="strip"></div>
   </section>
 
   <!-- Финал 4013:438 -->
   <section class="screen screen--final" aria-label="Финал">
-    <img class="layer final__bg cover" src="assets/orchestra/final-concert.webp?v=2112" alt="Зверята играют концерт на поляне, сова дирижирует">
+    <img class="layer final__bg cover" src="assets/orchestra/final-concert.webp?v=2212" alt="Пятеро зверят стоят в ряд на поляне с инструментами">
     <div class="layer final__glow"></div>
     <div class="final__text">
       <p class="t-text-lg">Блестящие знания! Дирижёр снимает шляпу</p>
@@ -187,8 +184,8 @@
       { key: 'balalaika', name: 'Балалайка', hero: 'Медвежонок' }
     ];
     var ORDER = [0, 1, 3, 2, 4];
-    // слои зверят как в group / музыканты: ёжик, зайка, лисёнок, барсук (медведь только на иллюстрации оркестра)
-    var LAYERS = ['dombra', 'fleyta', 'klarnet', 'bayan'];
+    // кадры шагов в порядке раундов: каждый следующий поверх предыдущего (пятый это orchestra-full)
+    var LAYERS = ['klarnet', 'dombra', 'fleyta', 'bayan'];
     var FINAL_MS = 3000;
     var MELODY_MS = 4000; // условная длина мелодии раунда: столько пульсирует «Повторить мелодию»
     var stage = document.getElementById('orch');
@@ -209,8 +206,8 @@
     LAYERS.forEach(function (key) {
       var it = LIST.filter(function (x) { return x.key === key; })[0];
       var img = document.createElement('img');
-      img.className = 'musician musician--' + key;
-      img.src = 'assets/orchestra/musician-' + key + '.webp?v=2112';
+      img.className = 'musician';
+      img.src = 'assets/orchestra/step-' + key + '.webp?v=2212';
       img.alt = it.hero + ' играет: ' + it.name.toLowerCase();
       band.appendChild(img); heroes[key] = img;
     });

@@ -43,11 +43,7 @@
   .chapter-card:not(.is-center) .chapter-card__photo { opacity: .8; filter: blur(11px); transform: scale(1.025); }
   /* Линейное осветление #FBFAF6 100% → 0 из главного Side (4013:869) на экранах снято почти у всех боковых
      (осталось у одной: оркестр справа на 4013:1186), поэтому не ставим; data-side в скрипте нужен для ушедшей за край карточки */
-  /* 21.12. Угадай мелодию: центр 4609:1323 показывает фото edf7926a кадрированным (CROP 0.724×0.77 от x 13.8%),
-     боковые FILL целиком. Картинка одна (та же, что фон заставки мелодии), центр = cover × 1.2988 от точки 670.9,0.
-     Вуаль bg / верх у этой карточки 50% */
-  .chapter-card .chapter-card__photo--melody { transform-origin: 670.9px 0; }
-  .chapter-card.is-center .chapter-card__photo--melody { transform: scale(1.2988); }
+  /* 22.12. Угадай мелодию: у карточки свой кадр сцены с запасом неба под подпись (4609:1323). Вуаль bg / верх у неё 50% */
   .chapter-card.is-center[data-href="melody.html"] .chapter-card__veil { opacity: .5; }
   /* Оркестр справа от викторины (I4015:897): у фото остался линейный градиент #FBFAF6 100% → 0 на верхних 43%
      из главного Side (4013:869). Оркестр стоит справа только при викторине в центре, поэтому правило на .is-right */
@@ -84,7 +80,7 @@
       <span class="chapter-card__press"></span>
     </a>
     <a class="chapter-card" data-href="melody.html">
-      <img class="chapter-card__photo chapter-card__photo--melody" src="assets/melody/intro-bg.webp?v=2112" alt="">
+      <img class="chapter-card__photo" src="assets/common/card-melody.webp?v=2212" alt="">
       <span class="chapter-card__veil"></span>
       <div class="chapter-card__head">
         <h2 class="chapter-card__title t-display-md" aria-label="Угадай мелодию" title="Угадай мелодию">УгаДай меЛоДию</h2>

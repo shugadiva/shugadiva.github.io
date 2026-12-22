@@ -21,10 +21,10 @@
   .quiz__fade { left: 0; top: 0; width: 1920px; height: 240px; background: var(--surface-card-fade); }
   .screen--question .quiz__fade { height: 360px; }
 
-  /* 4013:444 Темы, К43: illustration / звери выглядывают и photo / знак лиса выгружены в границах кадра 1920×1080 (лис с прозрачностью).
-     Порядок слоёв как в макете: фон, bg / верх, лис, размытие, ряд тем, заголовок. stack 64,384 w1792 gap 8; размытие 0,672, ряд 64,648 gap 32 */
-  .topics__bg, .topics__fox { left: 0; top: 0; width: 1920px; height: 1080px; }
-  .topics__head { position: absolute; left: 64px; top: 384px; width: 1792px; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }
+  /* 4013:444 Темы, К43 (22.12): illustration, bg / верх, лис с табличкой и bg / папоротники выгружены одной картинкой в границах кадра.
+     Поверх: размытие 0,672, ряд 64,648 gap 32, заголовок stack 64,400 w1792 gap 8 */
+  .topics__bg { left: 0; top: 0; width: 1920px; height: 1080px; }
+  .topics__head { position: absolute; left: 64px; top: 400px; width: 1792px; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }
   .topics__title { color: var(--text-accent); width: 1242px; }
   .topics__desc { width: 1000px; color: var(--text-primary); }
   /* Topic Card Text=Top (К43): паддинг 32/16/0, гэп 24, сверху тема Heading/md, снизу photo / персонаж 544×304 без скругления,
@@ -85,9 +85,7 @@
 
   <!-- 4013:444 Викторина: выбор темы -->
   <section class="screen screen--topics" aria-label="Выбор темы">
-    <img class="layer topics__bg cover" src="assets/quiz/intro-bg.webp" alt="Зверята выглядывают из-за ветки с колокольчиками">
-    <div class="layer quiz__fade"></div>
-    <img class="layer topics__fox" src="assets/quiz/intro-fox.webp" alt="Лиса с табличкой «?»">
+    <img class="layer topics__bg cover" src="assets/quiz/intro-bg.webp?v=2212" alt="Лиса с табличкой «?», зверята сидят на ветке с колокольчиками">
     <div class="layer topics__blur"></div>
     <div class="topics__row">
       <button class="topic-card" type="button" data-go="question">
