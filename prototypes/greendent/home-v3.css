@@ -129,3 +129,6 @@
 .sv2-cta { height: 378px !important; }
 /* stack / Services aside 2359:3860: 616 шириной, с x 768 */
 .sv2__aside { flex: 0 0 616px !important; margin-left: auto; }
+
+/* Заголовок Контактов по центру, как 2461:5007: колонка 592 вместо 440, иначе строка уезжала вправо */
+.ct2 .contacts__title { width: auto !important; max-width: 100%; }
