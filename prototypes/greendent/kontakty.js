@@ -114,17 +114,6 @@
   });
   document.querySelectorAll('.js-to-addr').forEach(function (b) { b.addEventListener('click', function () { go(document.getElementById('addresses')); }); });
 
-  // Адреса: клик по карточке делает её тёмной и показывает её карту
-  document.querySelectorAll('.js-loc').forEach(function (loc) {
-    var picks = [].slice.call(loc.querySelectorAll('.loc-card__pick')), maps = [].slice.call(loc.querySelectorAll('.loc-map img'));
-    picks.forEach(function (p, i) {
-      p.addEventListener('click', function () {
-        picks.forEach(function (x, k) { x.setAttribute('aria-pressed', String(k === i)); x.closest('.loc-card').classList.toggle('is-on', k === i); });
-        maps.forEach(function (m, k) { m.classList.toggle('is-on', k === i); m.setAttribute('aria-hidden', String(k !== i)); });
-      });
-    });
-  });
-
   // шапка темнеет, когда доходит до светлой панели (верх панели 472); proto.js считает по герою Главной, переопределяем после него
   var nav = document.querySelector('.nav-layer .gh'), panel = document.querySelector('.kt-panel');
   function navSolid() { var z = page.getBoundingClientRect().width / page.offsetWidth || 1; if (nav) nav.classList.toggle('is-solid', scrollY / z > panel.offsetTop + panel.offsetParent.offsetTop - 84 - 24); }
