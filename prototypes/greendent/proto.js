@@ -51,7 +51,7 @@
     var EASE = 'cubic-bezier(.2,0,0,1)';
     document.addEventListener('pointerdown', function (e) {
       var b = e.button === 0 && e.target.closest && e.target.closest(SEL);
-      if (!b || b.disabled || b.matches('.loc-card__pick, [role="combobox"], [data-press="off"]') || b.closest('.pnav')) return;
+      if (!b || b.disabled || b.matches('[role="combobox"], [data-press="off"]') || b.closest('.pnav')) return;
       cur = b; b._press = b.animate([{ scale: 1 }, { scale: .98 }], { duration: 80, easing: EASE, fill: 'forwards' });
     });
     var up = function () {
@@ -529,15 +529,3 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
 })();
 
-// Адреса (.js-loc, Контакты): клик по карточке, Enter или пробел на её заголовке показывают её карту. Цвет карточек не меняется
-(function () {
-  document.querySelectorAll('.js-loc').forEach(function (loc) {
-    var picks = [].slice.call(loc.querySelectorAll('.loc-card__pick')), maps = [].slice.call(loc.querySelectorAll('.loc-map img'));
-    picks.forEach(function (p, i) {
-      p.addEventListener('click', function () {
-        picks.forEach(function (x, k) { x.setAttribute('aria-pressed', String(k === i)); });
-        if (maps.length === picks.length) maps.forEach(function (m, k) { m.classList.toggle('is-on', k === i); m.setAttribute('aria-hidden', String(k !== i)); });
-      });
-    });
-  });
-})();

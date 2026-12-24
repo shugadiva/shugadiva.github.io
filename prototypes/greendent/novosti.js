@@ -1,7 +1,7 @@
 // Новости и статьи / Список (Figma 2815:17718, вид верха по 2970:10312): тип, темы с «Ещё», сортировка (кнопка скрыта в novosti.html), период (год или месяц), поиск, «Часто ищут», пагинация по 9.
 // Доступность месяцев, лет и тем считается из novosti-data.js. Главная карточка видна только в исходном виде списка, в остальных она в сетке.
 (function () {
-  var items = NW_ITEMS, PER = 9, PROD_PAGES = 191, A = 'assets/novosti/nw-';
+  var items = NW_ITEMS, PER = 9, PROD_PAGES = 198, A = 'assets/novosti/nw-';
   var MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
   var q = new URLSearchParams(location.search);
   var fresh = function () { return { type: '', cat: '', year: '', month: '', q: '', sort: 'new', page: 1 }; };
@@ -96,7 +96,7 @@
     var list = filtered(), clean = isClean();
     // исходный вид: первой страницей девять карточек макета (top), дальше по датам
     if (clean) { list = list.filter(function (it) { return !it.featured; }); list = list.filter(function (it) { return it.top; }).concat(list.filter(function (it) { return !it.top; })); }
-    // в исходном виде страниц столько, сколько на проде (191, 2896:3516); материалов в прототипе меньше, дальше они идут по кругу
+    // в исходном виде страниц столько, сколько на проде (198, 2896:3516); материалов в прототипе меньше, дальше они идут по кругу
     var real = Math.max(1, Math.ceil(list.length / PER)), count = clean ? PROD_PAGES : real;
     if (state.page > count) state.page = count;
     feat.hidden = !clean || state.page > 1;

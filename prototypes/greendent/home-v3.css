@@ -202,7 +202,7 @@
 /* описание в карточке RAYFace не влезало в две строки макета: браузер рисует кириллицу шире */
 .rec-card__d { margin-right: -12px !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 /* Адреса на Главной (Figma 3832:1434, решение Дианы 24.12.2026): «Контакты» 128 сверху, «Офис» 216 под ними, обе светлые, как карточка карты.
-   Цвета и кнопка общие с «Контактами» (proto.css), клик по карточке ничего не делает: у ряда нет .js-loc. Карта 880×360, снимок прижат к низу */
+   Цвета и кнопка общие с «Контактами» (proto.css), карточки не кликаются. Карта 880×360, снимок прижат к низу */
 .loc { height: auto; } .loc-card { flex: 0 0 auto; } .loc-card:last-child { height: 216px; }
 .loc .loc-card__l { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
 .loc-map__in img { object-position: 50% 100%; }

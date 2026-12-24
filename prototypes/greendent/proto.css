@@ -1040,8 +1040,8 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .mo-zoom__f > img, .mo-lift { transition: none; } }
 
-/* Адреса: две светлые карточки 432×216 и карта 880×448 (Главная 3832:1434, Контакты 3786:2548). Цвет карточек по клику не меняется.
-   Контакты: click по карточке · opacity карты · 0 → 1 · 400 мс · easing/standard. Клик ловит proto.js */
+/* Адреса: две светлые карточки 432×216 и карта 880×448 (Главная 3832:1434, Контакты 3786:2548). Карточки не кликаются, карта всегда показывает офис,
+   кликабельны ссылки и «Построить маршрут» */
 .loc, .loc * { box-sizing: border-box; }
 .loc { position: relative; display: flex; gap: 16px; height: 448px; }
 .loc__side { flex: 0 0 432px; display: flex; flex-direction: column; gap: 16px; }
@@ -1050,10 +1050,6 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .loc .loc-card :is(h3, p) { margin: 0; }
 .loc-card__t { display: flex; align-items: center; gap: 8px; font: 500 20px/24px 'Mazzard:H Medium', sans-serif; letter-spacing: -1px; }
 .loc-card__t svg { flex: none; display: block; }
-.loc-card__pick { margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; text-align: left; }
-.loc-card__pick::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
-.loc-card__pick:focus-visible { outline: none; }
-.loc-card__pick:focus-visible::after { outline: 2px solid #00373c; outline-offset: -4px; }
 .loc-card__p { font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; }
 .loc-card__p--2 { color: #436b6e; }
 .loc-card__l { position: relative; z-index: 1; font: 400 20px/24px 'Mazzard:M Regular', sans-serif; letter-spacing: -.4px; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 250ms cubic-bezier(.2,0,0,1); }
@@ -1068,6 +1064,5 @@ html.is-fluid .ct3-crown { height: 1067px !important; }
 .loc .loc-card__l:focus-visible { outline: 2px solid #00373c; outline-offset: 2px; }
 .loc-map { flex: 1 1 0; min-width: 0; padding: 8px; border-radius: 12px; background: #f7fbf9; box-shadow: 0 8px 24px rgba(0,55,60,.06); }
 .loc-map__in { position: relative; height: 100%; border-radius: 8px; overflow: hidden; background: #e8ecea; }
-.loc-map__in img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 400ms cubic-bezier(.2,0,0,1); }
-.loc-map__in img.is-on { opacity: 1; }
+.loc-map__in img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .loc * { transition: none !important; } }
