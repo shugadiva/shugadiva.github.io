@@ -1,9 +1,9 @@
 // Акции / Список / 1440, вариант E (Figma 2931:6040): главный баннер CAD/CAM, фильтры, группы «баннер акции + товары по акции», пагинация.
-// Разметка статичная в akcii.html. Здесь только отклик: чип подсвечивается (данных под перестройку списка нет), «Ещё 1» и сортировка раскрываются,
+// Разметка статичная в akcii.html. Здесь только отклик: чип подсвечивается (данных под перестройку списка нет), «Ещё 4» и сортировка раскрываются,
 // «В корзину» на секунду показывает «В корзине», номера пагинации переключаются.
 (function () {
   // чипы: подсветка выбранного, «Ещё» показывает выбранную категорию в себе
-  var moreBtn = document.querySelector('.ak-chip--more'), moreLabel = 'Ещё\u00a01';
+  var moreBtn = document.querySelector('.ak-chip--more'), moreLabel = 'Ещё\u00a04';
   function setCat(c, b) {
     [].slice.call(document.querySelectorAll('[data-cat]')).forEach(function (x) {
       var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on);
@@ -15,7 +15,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]'); if (!b) return;
-    closeAll(); setCat(b.dataset.cat, b);
+    closeAll(); setCat(b.dataset.cat, b); refresh();
   });
 
   // выпадашки «Ещё» и сортировка
@@ -55,20 +55,34 @@
     clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('is-added'); c.removeAttribute('aria-label'); }, 1600);
   });
 
-  // пагинация: номер и стрелки переключают активную страницу и прокручивают к фильтрам; других страниц в прототипе нет, группы те же
-  var pages = [].slice.call(document.querySelectorAll('.ak-page')), prev = document.querySelector('.ak-prev'), next = document.querySelector('.ak-next');
-  var groups = document.querySelector('.ak-groups'), cur = 1;
-  function go(p) {
-    if (p < 1 || p > pages.length || p === cur) return; cur = p;
-    pages.forEach(function (b, i) { var on = i + 1 === p; b.classList.toggle('is-on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    prev.disabled = p === 1; next.disabled = p === pages.length;
-    groups.classList.remove('is-anim'); void groups.offsetWidth; groups.classList.add('is-anim');
-    var t = document.querySelector('.ak-filters'), y = (window.pageYOf ? window.pageYOf(t) : t.getBoundingClientRect().top + scrollY) - 120;
-    if (window.lenis) window.lenis.scrollTo(y, { duration: .8 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+  // список обновляется на месте: opacity 1 → 0 за 150 мс, затем 0 → 1 и y 8 → 0 за 250 мс. Высота не меняется, прокрутка стоит. Данных под чипы нет, группы те же
+  var groups = document.querySelector('.ak-groups'), rm = matchMedia('(prefers-reduced-motion: reduce)');
+  function refresh() {
+    if (rm.matches || !groups.animate) return;
+    groups.getAnimations().forEach(function (a) { a.cancel(); });
+    groups.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'cubic-bezier(.4,0,1,1)' }).onfinish = function () {
+      groups.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 250, easing: 'cubic-bezier(.2,0,0,1)' });
+    };
   }
-  pages.forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.page); }); });
+
+  // пагинация 1 2 3 … 9: номера и стрелки переключают страницу и прокручивают к фильтрам; групп других страниц в прототипе нет
+  var LAST = 9, cur = 1, box = document.querySelector('.ak-pages'), prev = document.querySelector('.ak-prev'), next = document.querySelector('.ak-next');
+  function pager() {
+    var list = cur <= 3 ? [1, 2, 3, 0, LAST] : cur >= LAST - 2 ? [1, 0, LAST - 2, LAST - 1, LAST] : [1, 0, cur, 0, LAST];
+    box.innerHTML = list.map(function (p) {
+      return p ? '<button type="button" class="ak-page l-s' + (p === cur ? ' is-on" aria-current="page' : '') + '" data-page="' + p + '" aria-label="Страница ' + p + '">' + p + '</button>' : '<span class="ak-page ak-page--gap l-s" aria-hidden="true">…</span>';
+    }).join('');
+    prev.disabled = cur === 1; next.disabled = cur === LAST;
+  }
+  function go(p) {
+    if (p < 1 || p > LAST || p === cur) return; cur = p; pager(); refresh();
+    var t = document.querySelector('.ak-filters'), y = (window.pageYOf ? window.pageYOf(t) : t.getBoundingClientRect().top + scrollY) - 120;
+    if (window.lenis) window.lenis.scrollTo(y, { duration: .8 }); else window.scrollTo({ top: y, behavior: rm.matches ? 'auto' : 'smooth' });
+  }
+  box.addEventListener('click', function (e) { var b = e.target.closest('[data-page]'); if (b) go(+b.dataset.page); });
   prev.addEventListener('click', function () { go(cur - 1); });
   next.addEventListener('click', function () { go(cur + 1); });
+  pager();
 
   // шапка: на главной она тёмнеет после героя, здесь после тёмной полосы 200 (proto.js считает по герою, переопределяем после него)
   var nav = document.querySelector('.nav-layer .gh');

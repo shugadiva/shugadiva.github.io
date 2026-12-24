@@ -31,6 +31,35 @@
   // data-adaptive на .page (О компании, 18.12): уже ADAPT_MAX страница не масштабируется, а перестраивается своими стилями
   // (.is-narrow до 1000, .is-phone до 640), поле 32 и 16. На остальных страницах ничего не меняется
   var adaptive = page.hasAttribute('data-adaptive'), ADAPT_MAX = 1000;
+  // 24.12: шапка с «Сравнением» и подвал без «Вакансий» (макет Главной 2359:3751), на всех страницах, кроме «О компании».
+  // В index и kontakty это уже в разметке, на остальных страницах правим здесь, до замеров шапки
+  if (!adaptive) {
+    root.classList.add('gh-v2');
+    var fav = document.querySelector('.gh__icon[aria-label="Избранное"]');
+    if (fav && !document.querySelector('.gh__icon[aria-label="Сравнение"]')) {
+      var cmp = fav.cloneNode(true); cmp.setAttribute('aria-label', 'Сравнение');
+      cmp.querySelector('img').src = 'assets/home/header-icon-compare.svg?v=1'; fav.before(cmp);
+    }
+    [].slice.call(document.querySelectorAll('.bt__col li')).forEach(function (li) { if (li.textContent.trim() === 'Вакансии') li.remove(); });
+    pressable();
+  }
+  // Нажатие кнопок: press · scale · 1 → 0.98 · 80 мс · easing/standard, обратно 150 мс. Через WAAPI, поэтому не спорит
+  // с transform и transition самих кнопок. Чтобы выключить у элемента: data-press="off"
+  function pressable() {
+    if (rm && rm.matches || !document.body.animate) return;
+    var SEL = 'button, [role="button"], .js-lead-open, .loc-btn, a[class*="btn"], a[class*="__button"], a[data-name^="Button"], a[data-name^="button"], .gh__icon', cur = null;
+    var EASE = 'cubic-bezier(.2,0,0,1)';
+    document.addEventListener('pointerdown', function (e) {
+      var b = e.button === 0 && e.target.closest && e.target.closest(SEL);
+      if (!b || b.disabled || b.matches('.loc-card__pick, [role="combobox"], [data-press="off"]') || b.closest('.pnav')) return;
+      cur = b; b._press = b.animate([{ scale: 1 }, { scale: .98 }], { duration: 80, easing: EASE, fill: 'forwards' });
+    });
+    var up = function () {
+      if (!cur) return; var b = cur, a = b._press; cur = null;
+      b.animate([{ scale: .98 }, { scale: 1 }], { duration: 150, easing: EASE }); a.cancel();
+    };
+    ['pointerup', 'pointercancel', 'dragstart', 'blur'].forEach(function (n) { addEventListener(n, up); });
+  }
   function fit() {
     var cw = root.clientWidth, narrow = adaptive && cw < ADAPT_MAX, phone = narrow && cw < 640, small = cw < FLUID_MIN && !narrow, fluid = true;
     var pw = small ? FLUID_MIN : Math.min(cw, W), gx = Math.max(16, Math.round((pw - 1360) / 2 + 16)), off = small ? 0 : Math.round((cw - pw) / 2);
@@ -158,7 +187,7 @@
   (function markBleed() {
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     [page].concat([].slice.call(page.querySelectorAll('*'))).forEach(function (el) {
-      if (el.closest('.nav-layer, .bt-sec, .ok-sec')) return; // низ bottom.css сам тянет фон до краёв окна
+      if (el.closest('.nav-layer, .bt-sec, .ok-sec, .rec, .kt-sec')) return; // низ bottom.css сам тянет фон до краёв окна
       var r = el.getBoundingClientRect(), L = (r.left - pr.left) / k, w = r.width / k;
       if (Math.abs(L) > 1 || Math.abs(w - W) > 1) return;
       var cs = getComputedStyle(el);
@@ -176,7 +205,7 @@
     var pr = page.getBoundingClientRect(), k = pr.width / W;
     var box = function (el) { var r = el.getBoundingClientRect(); return { l: (r.left - pr.left) / k, w: r.width / k }; };
     var near = function (a, b) { return Math.abs(a - b) < 1.5; };
-    var skip = function (el) { return el.closest('.about, .contacts__block, .sv2, .cl2, .rv2, .gh, .sub2, .bt-sec, .ok-sec') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
+    var skip = function (el) { return el.closest('.about, .contacts__block, .sv2, .cl2, .rv2, .gh, .sub2, .bt-sec, .ok-sec, .rec, .kt-sec') || el.closest('svg') || el.tagName === 'IMG' && !el.closest('[data-name]'); };
     var all = [page].concat([].slice.call(page.querySelectorAll('*'))).concat(nav ? [nav].concat([].slice.call(nav.querySelectorAll('*'))) : []);
     var B = new Map(); all.forEach(function (el) { if (!(el instanceof SVGElement)) B.set(el, box(el)); });
     if (nav) B.set(nav, { l: NAV_X, w: parseFloat(nav.style.width) });
@@ -314,19 +343,21 @@
   if (row && prev && next) {
     var n = row.children.length;
     [].slice.call(row.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); row.appendChild(k); });
-    var i = 0;
-    var go = function (to) {
-      i = Math.max(0, Math.min(n, to));
-      row.style.transform = 'translateX(' + (-row.children[i].offsetLeft) + 'px)';
-      prev.setAttribute('aria-disabled', i === 0); next.setAttribute('aria-disabled', i === n);
-    };
-    [[prev, 'Назад', -1], [next, 'Вперёд', 1]].forEach(function (b) {
+    [[prev, 'Назад'], [next, 'Вперёд']].forEach(function (b) {
       b[0].setAttribute('role', 'button'); b[0].setAttribute('tabindex', '0'); b[0].setAttribute('aria-label', b[1]);
-      b[0].addEventListener('click', function () { go(i + b[2]); });
-      b[0].addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i + b[2]); } });
     });
-    go(0);
+    // ряд с копией набора: крайнее положение = начало копии. Общая карусель: carousel.js
+    row.style.transition = 'none';
+    if (window.Carousel) window.Carousel({ viewport: row.parentElement, track: row, prev: prev, next: next, limit: function () { return row.children[n].offsetLeft - row.children[0].offsetLeft; } });
   }
+
+  // Рекомендации 3846:6115: 8 карточек на общей карусели, «В корзину» только отклик
+  if (document.querySelector('.rec__vp') && window.Carousel) window.Carousel({ viewport: '.rec__vp', track: '.rec__track', prev: '.js-rec-prev', next: '.js-rec-next' });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('.js-rec-cart'); if (!c) return;
+    c.firstElementChild.textContent = 'В\u00a0корзине'; clearTimeout(c._t);
+    c._t = setTimeout(function () { c.firstElementChild.textContent = 'В\u00a0корзину'; }, 1600);
+  });
 
   // Блог 2111:755: Новости / Статьи. У статей ряд выше (348 против 316), поэтому после смены пересчитываем высоту страницы
   var tabs = [].slice.call(document.querySelectorAll('.blog-seg'));

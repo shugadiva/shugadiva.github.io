@@ -20,54 +20,23 @@
 .ak .d-1 { font: 500 60px/60px var(--fh); letter-spacing: -3px; }
 
 /* верх: тёмная полоса 200 под шапкой, панель страницы r40 с y 100 */
-.ak-top { position: relative; height: 384px; background: var(--page); }
+.ak-top { position: relative; height: 356px; background: var(--page); }
 .ak-top__band { position: absolute; left: 0; top: 0; width: 1440px; height: 200px; background: var(--dark); }
 .ak-top__header { position: absolute; left: 56px; top: 16px; }
-.ak-top__panel { position: absolute; left: 0; top: 100px; width: 1440px; height: 284px; background: var(--page); border-radius: 40px 40px 0 0; padding: 32px 56px 0; display: flex; flex-direction: column; gap: 64px; }
+.ak-top__panel { position: absolute; left: 0; top: 100px; width: 1440px; height: 256px; background: var(--page); border-radius: 40px 40px 0 0; padding: 32px 56px 0; display: flex; flex-direction: column; gap: 64px; }
 .ak-crumbs { display: flex; gap: 8px; color: var(--t2); }
 .ak-crumbs a:hover { color: var(--t1); }
 .ak-crumbs [aria-current] { color: var(--t1); }
 .ak-head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 24px; text-align: left; }
 .ak-head__h1 { width: 1100px; color: var(--t1); }
 .ak-head__h1 span { color: #648586; }
-.ak-head__sub { color: var(--t2); }
+.ak-head__h1 .a { color: var(--t2); }
 
 /* список акций E (Figma 2931:6050): без подложки, отступ 32 сверху, 40 снизу, гэп 40 */
 .ak-list { position: relative; background: var(--page); padding: 32px 56px 40px; display: flex; flex-direction: column; gap: 40px; }
 .ak-list__inner { padding: 32px 0 40px; display: flex; flex-direction: column; gap: 40px; }
 
-/* свечения: LAYER_BLUR 300 → blur(132px), коэффициент 0,44 подобран замером против кадра 2931:6040 */
-/* главная акция 2931:6051 (17.12): 1328×512, текст 360 слева (цена и кнопки прижаты к низу), комплект 944 справа, одно мягкое свечение */
-.ak-feat { position: relative; isolation: isolate; display: flex; gap: 8px; height: 512px; padding: 8px; border-radius: 12px; background: var(--dark); overflow: hidden; }
-.ak-feat__glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
-.ak-feat__glow--soft { left: -300px; top: 432px; width: 900px; height: 300px; background: #5ddf74; opacity: .21; filter: blur(132px); }
-.ak-feat__text { width: 360px; flex: none; padding: 32px 24px; display: flex; flex-direction: column; align-items: flex-start; }
-.ak-feat__offer { margin-top: auto; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.ak-feat__text .ak-acts { margin-top: 24px; }
-.ak-feat__head { display: flex; flex-direction: column; gap: 16px; }
-.ak-feat__head > p { margin-top: -8px; }
-.ak .ak-feat__title { color: var(--on); font-size: 28px; line-height: 32px; letter-spacing: -1.4px; }
-.ak-feat__desc { color: var(--on); }
-.ak-kit { position: relative; flex: 1; min-width: 0; display: flex; gap: 8px; height: 496px; }
-.ak-kit__item { flex: 192 1 192px; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 8px; background: var(--muted); overflow: hidden; }
-.ak-kit__item--main { flex: 344 1 344px; }
-.ak-kit__photo { position: relative; height: 360px; flex: none; overflow: hidden; }
-.ak-kit__photo img { position: absolute; left: calc(50% - 116px); top: 101px; width: 228px; height: 228px; max-width: none; object-fit: contain; }
-.ak-kit__item--main .ak-kit__photo img { left: calc(50% - 170px); top: 9px; width: 336px; height: 336px; }
-.ak-kit__item--gk .ak-kit__photo img { left: calc(50% - 89px); top: 182px; width: 175px; height: 175px; }
-.ak-kit__shadow { position: absolute; top: 314px; left: 50%; height: 16px; transform: translateX(-50%); border-radius: 50%; background: rgba(15,19,18,.2); opacity: .5; filter: blur(10px); }
-.ak-kit__item--main .ak-kit__shadow { width: 290px; }
-.ak-kit__item:nth-child(2) .ak-kit__shadow { width: 142px; }
-.ak-kit__item:nth-child(3) .ak-kit__shadow { width: 122px; }
-.ak-kit__item--gk .ak-kit__shadow { width: 145px; }
-.ak-kit__cap { display: flex; flex-direction: column; gap: 4px; padding: 0 8px 8px; }
-.ak-kit__name { min-height: 40px; display: flex; align-items: flex-end; font-family: var(--fh); font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -0.8px; color: var(--dark); }
-.ak-kit__desc { color: var(--t2); }
-/* плюсы стоят в зазорах карточек: ширины делятся 344 : 192 : 192 : 192 */
-.ak-kit__plus { position: absolute; top: 176px; width: 24px; height: 24px; border-radius: 50%; background: var(--dark); }
-.ak-kit__plus::before, .ak-kit__plus::after { content: ""; position: absolute; left: 7px; top: 11.25px; width: 10px; height: 1.5px; background: var(--on); }
-.ak-kit__plus::after { transform: rotate(90deg); }
-.ak-kit__plus:nth-of-type(1) { left: calc((100% - 24px) * .37391 - 8px); } .ak-kit__plus:nth-of-type(2) { left: calc((100% - 24px) * .58261); } .ak-kit__plus:nth-of-type(3) { left: calc((100% - 24px) * .7913 + 8px); }
+/* главная акция: akcii-offer.css. Свечения здесь и там: LAYER_BLUR 300 → blur(132px), коэффициент 0,44 подобран замером */
 .ak-tags { display: flex; gap: 8px; }
 .ak-tag { display: inline-flex; align-items: center; box-sizing: border-box; height: 24px; padding: 0 8px; border: 1px solid rgba(0,55,60,.15); border-radius: 4px; color: var(--t1); white-space: nowrap; }
 .ak-tag--dark { border-color: rgba(247,251,249,.15); color: var(--on); }
@@ -97,8 +66,6 @@
 
 /* старая и новая цена: зелёная плашка выгоды и зачёркнутая цена */
 .ak-benefit { display: inline-flex; padding: 2px 6px; border-radius: 4px; background: var(--accent); color: var(--t1); white-space: nowrap; }
-.ak-old { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 4px; }
-.ak-old s { color: var(--on2); white-space: nowrap; }
 
 /* группы акций 2931:6125: гэп 64 */
 .ak-groups { display: flex; flex-direction: column; gap: 64px; }
@@ -108,19 +75,20 @@
 
 /* баннер акции banner / Kit (17.12): 1328×264, фото 304×248, текст 368, цена 288 с условием, две кнопки 240; гэп 32, всё по центру */
 .ak-banner { position: relative; isolation: isolate; display: flex; align-items: center; gap: 32px; height: 264px; padding: 8px 24px 8px 8px; border-radius: 8px; background: var(--dark); overflow: hidden; }
-.ak-banner__glow { position: absolute; z-index: -1; left: -240px; top: 119px; width: 1400px; height: 360px; border-radius: 50%; background: #5ddf74; opacity: .21; filter: blur(132px); pointer-events: none; }
+.ak-banner__glow { position: absolute; z-index: -1; left: -160px; top: -190px; width: 900px; height: 640px; border-radius: 50%; background: #5ddf74; opacity: .2; filter: blur(132px); pointer-events: none; }
+.ak-banner__glow--2 { left: 60px; top: -100px; width: 560px; height: 460px; }
 .ak-banner__link { position: absolute; inset: 0; z-index: 0; }
 .ak-banner > :not(.ak-banner__link):not(.ak-banner__glow) { position: relative; z-index: 1; }
 .ak-banner__text, .ak-banner__photo, .ak-banner__price { pointer-events: none; }
 .ak-banner__photo { width: calc(304px + (var(--cw, 1328px) - 1328px) * .4); height: 248px; flex: none; border-radius: 4px; object-fit: cover; }
 .ak-banner__text { flex: 1; min-width: 0; padding: 24px 0; display: flex; flex-direction: column; gap: 12px; }
 .ak-banner__title-st { display: flex; flex-direction: column; gap: 8px; }
+.ak-banner__title { width: 368px; max-width: 100%; font: 500 32px/36px var(--fh); letter-spacing: -1.6px; }
 .ak-banner__title, .ak-banner__comp { color: var(--on); }
 .ak-banner__price { width: 288px; flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .ak-banner__label, .ak-banner__old { color: var(--on2); white-space: nowrap; }
 .ak-bprice { display: flex; align-items: center; gap: 12px; }
-.ak-feat__price { display: flex; align-items: flex-end; gap: 12px; }
-.ak-bprice b, .ak .ak-feat__price b { font-weight: 500; color: var(--on); white-space: nowrap; }
+.ak-bprice b { font-weight: 500; color: var(--on); white-space: nowrap; }
 .ak-cond { color: var(--on); white-space: nowrap; }
 /* stack / Kit actions: «В корзину» с корзиной в круге и обводная «Подробнее об акции», 240×48, гэп 12 */
 .ak-acts { width: 240px; flex: none; display: flex; flex-direction: column; gap: 12px; }
@@ -129,9 +97,6 @@
 .ak-btn--cart .ak-btn__circle img { transform: none; }
 .ak-btn--cart.is-added .ak-btn__circle { background: var(--page); }
 .ak-btn--line { width: 240px; color: var(--on); box-shadow: inset 0 0 0 1px rgba(247,251,249,.3); }
-.ak-feat .ak-banner__link { z-index: 0; }
-.ak-feat__text, .ak-kit { position: relative; z-index: 1; pointer-events: none; }
-.ak-feat .ak-btn { pointer-events: auto; }
 
 /* ряд «Товары по акции»: 4 по 320, гэп 16; карточка 448, фото 304×248 (сведено с подложкой при выгрузке) */
 .ak-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -144,7 +109,6 @@
 .ak-card__title { color: var(--t1); }
 .ak-card__desc { color: var(--t2); }
 .ak-card__title, .ak-card__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.ak-card__offer { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding-top: 12px; }
 .ak-price { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .ak-price b { font-weight: 500; color: var(--t1); white-space: nowrap; }
 .ak-card .ak-btn { width: 100%; }
@@ -158,10 +122,10 @@
 .ak-tocart.is-added .ak-tocart__l { opacity: 0; }
 
 /* карточка-заявка 2971:6646 (17.12): две колонки ряда, тёмная, слева заголовок и кнопка, справа фото томографа 304×432 с отступом 8 */
-.ak-req { grid-column: span 2; position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; height: 448px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
+.ak-req { grid-column: span 2; position: relative; isolation: isolate; display: flex; flex-direction: column; height: 448px; padding: 32px; border-radius: 12px; background: var(--dark); overflow: hidden; }
 .ak-req__glow { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
 .ak-req__glow--soft { left: -690px; top: 337px; width: 1700px; height: 420px; background: #5ddf74; opacity: .26; filter: blur(132px); }
-.ak-req__title { width: 280px; color: var(--on); }
+.ak-req__title { width: 280px; margin-bottom: 24px; color: var(--on); }
 .ak-req__action { width: 280px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .ak-req__desc { color: var(--on); white-space: nowrap; }
 .ak-req__photo { position: absolute; right: 8px; top: 8px; width: calc(50% - 24px); height: 432px; border-radius: 4px; object-fit: cover; }
@@ -181,14 +145,13 @@
 .ak-page { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 1000px; box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); color: var(--t1); transition: background-color .15s ease-out, color .15s ease-out; }
 .ak-page:hover { background: var(--muted); }
 .ak-page.is-on { background: var(--dark); box-shadow: none; color: var(--on); cursor: default; }
+.ak-page--gap, .ak-page--gap:hover { background: none; box-shadow: none; cursor: default; }
 .ak-arrow { display: flex; align-items: center; justify-content: center; width: 68px; height: 36px; border-radius: 1000px; box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); transition: background-color .15s ease-out, opacity .15s ease-out; }
 .ak-arrow:hover:not(:disabled) { background: var(--muted); }
 .ak-arrow:disabled { opacity: .4; cursor: default; }
 
 .ak .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@keyframes ak-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.ak-groups.is-anim > * { animation: ak-in .4s cubic-bezier(.2,0,0,1) both; }
-@media (prefers-reduced-motion: reduce) { .ak-groups.is-anim > * { animation: none; } .ak-menu { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ak-menu { transition: none; } }
 
 /* форма заявки: секция .consult главной как есть (248, отступ 64 внутри неё); стекло card / glass 2931:6375 здесь r16 (в proto.css 12) */
 .ak .consult .ct3-glass { border-radius: 16px; }

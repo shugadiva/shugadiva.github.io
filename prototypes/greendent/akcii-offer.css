@@ -1,0 +1,98 @@
+/* Карточка комплекта (Figma: Акции 2931:6051, Страница акции 3733:6288): тёмная 1328×512, слева текст с ценой и кнопками, справа товары, соединённые «+».
+   Одна на akcii.html и akciya.html. Переменные цвета и шрифтов берёт у страницы (.ak или .ap). */
+.of, .of * { box-sizing: border-box; }
+.of { position: relative; isolation: isolate; display: flex; gap: 8px; height: 512px; padding: 8px; border-radius: 12px; background: var(--dark); overflow: hidden; }
+.of__glow { position: absolute; z-index: -1; border-radius: 50%; background: #5ddf74; opacity: .2; filter: blur(132px); pointer-events: none; }
+.of__glow--1 { left: 60px; top: -60px; width: 900px; height: 700px; }
+.of__glow--2 { left: 300px; top: 60px; width: 560px; height: 460px; }
+.of__link { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.of__link:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+
+/* текст: 520 на списке, 576 на странице акции */
+.of__text { position: relative; z-index: 1; flex: 520 520 520px; min-width: 0; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.of__text a, .of__text button { pointer-events: auto; }
+.of__head { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.of__tags { display: flex; gap: 8px; }
+.of__tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(247,251,249,.15); font: 500 14px/16px var(--fm); color: var(--on); white-space: nowrap; }
+.of__titles { display: flex; flex-direction: column; gap: 16px; }
+.of__title { margin: 0; max-width: 440px; font: 500 36px/40px var(--fh); letter-spacing: -1.8px; color: var(--on); }
+.of__desc { margin: 0; width: 312px; font: 400 16px/20px var(--fr); letter-spacing: -.32px; color: var(--on); }
+.of__offer { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.of__pstack { display: flex; flex-direction: column; gap: 12px; }
+.of__price { display: flex; align-items: flex-end; gap: 12px; }
+.of__price b { font: 500 36px/40px var(--fh); letter-spacing: -1.8px; color: var(--on); white-space: nowrap; }
+.of__old { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.of__pct { display: inline-flex; padding: 2px 6px; border-radius: 4px; background: var(--accent); font: 500 14px/16px var(--fm); color: var(--dark); white-space: nowrap; }
+.of__old s { font: 400 16px/20px var(--fr); letter-spacing: -.32px; color: var(--on2); text-decoration: line-through; white-space: nowrap; }
+.of__cond { font: 500 14px/16px var(--fm); color: var(--on); }
+.of__acts { display: flex; align-items: center; gap: 12px; }
+.of__acts--phone { gap: 24px; }
+
+/* кнопки 222×48: «В корзину» с корзиной у правого края, «Подробнее об акции» обводкой */
+.of-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 222px; height: 48px; padding: 0; border: 0; border-radius: 1000px; font: 500 16px/16px var(--fm); white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: opacity .15s cubic-bezier(.2,0,0,1), background-color .25s cubic-bezier(.2,0,0,1), transform .15s cubic-bezier(.2,0,0,1); }
+.of-btn:hover { opacity: .9; }
+.of-btn:active { opacity: .8; transform: scale(.98); transition-duration: .08s; }
+.of-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.of-btn--light { background: var(--page); color: var(--dark); }
+.of-btn--line { background: none; color: var(--on); box-shadow: inset 0 0 0 1px rgba(247,251,249,.3); }
+.of-btn--line:hover { opacity: 1; background: rgba(247,251,249,.08); }
+.of-btn__ic { position: absolute; right: 8px; top: 8px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); transition: background-color .25s cubic-bezier(.2,0,0,1); }
+.of-btn__ic img { display: block; }
+.of-btn.is-added { background: var(--accent); color: var(--dark); }
+.of-btn.is-added .of-btn__ic { background: var(--page); }
+
+/* комплект 784×496: главный товар 376, справа колонка 400 из трёх, гэп 8 */
+.of-kit { position: relative; z-index: 1; flex: 784 784 784px; min-width: 0; display: flex; gap: 8px; pointer-events: none; }
+.of-item { display: flex; background: var(--page); border-radius: 8px; padding: 8px; }
+.of-item--main { flex: 376 376 376px; min-width: 0; flex-direction: column; gap: 8px; }
+.of-col { position: relative; flex: 400 400 400px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.of-col .of-item { height: 160px; gap: 8px; align-items: center; }
+.of-ph { position: relative; flex: none; overflow: hidden; border-radius: 4px; background: var(--muted); }
+.of-item--main .of-ph { height: 360px; }
+.of-col .of-ph { width: 144px; height: 144px; }
+.of-ph img { position: absolute; display: block; max-width: none; object-fit: contain; }
+.of-item--main .of-ph img { left: calc(50% - 170px); top: 9px; width: 336px; height: 336px; }
+.of-col .of-ph img { left: 14px; top: 12px; width: 116px; height: 116px; }
+.of-ph .of-ph--fill { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; }
+.of-ph .of-ph--fit { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; mix-blend-mode: multiply; }
+.of-ph .of-ph--pad { left: 4px !important; top: 4px !important; width: 136px !important; height: 136px !important; }
+.of-ph__sh { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%; background: rgba(15,19,18,.2); opacity: .5; filter: blur(8px); }
+.of-item--main .of-ph__sh { bottom: 30px; width: 290px; height: 16px; }
+.of-col .of-ph__sh { bottom: 14px; width: 84px; height: 8px; }
+.of-cap { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 8px 8px; }
+.of-col .of-cap { flex: 1; padding: 0 8px; }
+.of-col .of-cap span { min-height: 48px; }
+.of-cap b { display: flex; align-items: flex-end; min-height: 40px; font: 500 16px/20px var(--fh); letter-spacing: -.8px; color: var(--t1); }
+.of-cap span { font: 400 16px/20px var(--fr); letter-spacing: -.32px; color: var(--t2); }
+.of-plus { position: absolute; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: var(--dark); }
+.of-plus::before, .of-plus::after { content: ""; position: absolute; left: 7px; top: 11.25px; width: 10px; height: 1.5px; background: var(--on); }
+.of-plus::after { transform: rotate(90deg); }
+.of-plus--1 { left: -16px; top: 236px; }
+.of-plus--2 { left: calc(50% - 12px); top: 152px; }
+.of-plus--3 { left: calc(50% - 12px); top: 320px; }
+
+/* страница акции: текст 576, комплект 728 (фото главного товара 304×360) */
+.of--page .of__text { flex: 576 576 576px; }
+.of--page .of-kit { flex: 728 728 728px; }
+.of--page .of__title { max-width: 512px; }
+.of--page .of-item--main { flex: 320 320 320px; }
+.of__phone { display: flex; flex-direction: column; gap: 8px; }
+.of__phone span { font: 400 16px/20px var(--fr); letter-spacing: -.32px; color: var(--on2); white-space: nowrap; }
+.of__phone a { font: 500 20px/24px var(--fh); letter-spacing: -1px; color: var(--on); text-decoration: none; white-space: nowrap; transition: opacity .15s cubic-bezier(.2,0,0,1); }
+.of__phone a:hover { opacity: .8; }
+
+/* движение: видна четверть карточки · translate, opacity · товары сходятся к «+» с 40 px → 0 · 600 мс · easing/soft, затем
+   «+» scale 0 → 1 · 250 мс · easing/spring, шаг 80 мс. Один раз, классы снимает akcii-offer.js */
+.of-wait .of-item, .of-wait .of-plus { will-change: transform, opacity; }
+.of-wait .of-item { opacity: 0; }
+.of-wait .of-item--main { transform: translate(-40px, 0); }
+.of-wait .of-col .of-item:nth-of-type(1) { transform: translate(40px, -24px); }
+.of-wait .of-col .of-item:nth-of-type(2) { transform: translate(40px, 0); }
+.of-wait .of-col .of-item:nth-of-type(3) { transform: translate(40px, 24px); }
+.of-wait .of-plus { transform: scale(0); }
+.of-wait.of-go .of-item { opacity: 1; transform: none; transition: opacity .4s cubic-bezier(.2,0,0,1), transform .6s cubic-bezier(.25,1,.5,1); }
+.of-wait.of-go .of-plus { transform: none; transition: transform .25s cubic-bezier(.34,1.56,.64,1) .45s; }
+.of-wait.of-go .of-plus--2 { transition-delay: .53s; }
+.of-wait.of-go .of-plus--3 { transition-delay: .61s; }
+@media (prefers-reduced-motion: reduce) { .of-btn, .of-btn__ic, .of__phone a { transition: none; } .of-btn:active { transform: none; } }

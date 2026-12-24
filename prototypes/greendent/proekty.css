@@ -1,7 +1,7 @@
 /* Проекты / Список / 1440 (Figma 2815:19191): стили только этой страницы. Шапка, форма заявки, модалка и подвал берут home.css и proto.css главной */
 .pr { --dark: #00373c; --page: #f7fbf9; --muted: #e8ecea; --photo: #d9e2db; --t1: #00373c; --t2: #436b6e; --t-muted: #648586; --on: #f7fbf9; --on2: #adc0c0; --accent: #27de2e;
   --glass: rgba(247,251,249,.5); --glass-dark: rgba(0,55,60,.3); --b-on: rgba(247,251,249,.15); --grad: linear-gradient(180deg, #e8ecea 35.94%, #f7fbf9 100%);
-  --shadow-card: 0 8px 24px rgba(0,55,60,.02);
+  --shadow-card: 0 8px 24px rgba(0,55,60,.06);
   --fh: 'Mazzard:H Medium', sans-serif; --fm: 'Mazzard:M Medium', sans-serif; --fr: 'Mazzard:M Regular', sans-serif; }
 .pr-top, .pr-top *, .pr-list, .pr-list * { box-sizing: border-box; }
 :where(.pr-top, .pr-list) :where(p, h1, h2, h3, ul) { margin: 0; padding: 0; }
@@ -44,18 +44,21 @@
 .pr-map__dots { position: absolute; left: 131px; top: -55px; width: 689px; height: 497px; z-index: -1; pointer-events: none; }
 .pr-map__title { position: absolute; left: 80px; top: 2px; color: var(--on); }
 .pr-city { position: absolute; display: block; }
-.pr-city__halo { position: absolute; border-radius: 50%; background: var(--accent); opacity: .2; transition: transform .2s ease-out, opacity .2s ease-out; }
+.pr-city__halo { position: absolute; border-radius: 50%; background: var(--accent); opacity: .2; }
 .pr-city__dot { position: absolute; border-radius: 50%; background: var(--accent); }
 .pr-city__label { position: absolute; white-space: nowrap; color: var(--on); }
-.pr-city:hover .pr-city__halo, .pr-city:focus-visible .pr-city__halo { transform: scale(1.4); opacity: .35; }
-.pr-city:focus-visible { outline: none; }
 .pr-city--main .pr-city__halo { opacity: .35; }
 /* shape / pulse Москва 2971:4870: кольцо 64, accent 12%, акцент карты только на метках, без свечений */
 .pr-city__pulse { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); opacity: .12; pointer-events: none; }
 .pr-city__pill { position: absolute; display: inline-flex; align-items: center; height: 30px; padding: 6px 12px; border-radius: 999px; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--b-on);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--on); white-space: nowrap; }
+/* точки карты: on load · dot scale 0 → 1 · 250ms · spring; halo 400ms; подпись opacity 250ms; шаг 120ms от Москвы к дальним, один раз */
+@keyframes pr-pop { from { transform: scale(0); } } @keyframes pr-fade { from { opacity: 0; } }
+.is-lit .pr-city > * { --d: calc(600ms + var(--i) * 120ms); animation: pr-fade .25s cubic-bezier(.2,0,0,1) var(--d) backwards; }
+.is-lit .pr-city__dot { animation: pr-pop .25s cubic-bezier(.34,1.56,.64,1) var(--d) backwards; }
+.is-lit .pr-city__halo, .is-lit .pr-city__pulse { animation: pr-pop .4s cubic-bezier(.2,0,0,1) var(--d) backwards; }
 /* card / Project in city 2815:21346: светлое стекло surface/glass, обводка on-dark 15% входит в размер (strokesIncludedInLayout): border 1 снаружи паддинга 20 (текст с 21 как в макете), 236×158 */
-.pr-inmap { position: absolute; left: 80px; top: 282px; width: 236px; padding: 20px; border-radius: 12px; background: var(--page); border: 1px solid var(--b-on); box-shadow: 0 8px 24px rgba(0,55,60,.02);
+.pr-inmap { position: absolute; left: 80px; top: 282px; width: 236px; padding: 20px; border-radius: 12px; background: var(--page); border: 1px solid var(--b-on); box-shadow: 0 8px 24px rgba(0,55,60,.06);
   display: flex; flex-direction: column; gap: 12px; }
 .pr-inmap__meta { color: var(--t2); }
 .pr-inmap__title { color: var(--t1); }
@@ -97,14 +100,16 @@
 .pr-chip:disabled { opacity: .45; cursor: default; }
 .pr-chip:focus-visible, .pr-select:focus-visible, .pr-page:focus-visible, .pr-arrow:focus-visible, .pr-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* card / CTA Демозал 2907:4664: Theme=Dark, паддинги 20/24, верх и низ разнесены, свечение decor */
-.pr-demo { position: relative; isolation: isolate; overflow: hidden; height: 380px; padding: 20px 24px; border-radius: 12px; background: var(--dark); display: flex; flex-direction: column; justify-content: space-between; }
-/* decor I2907:4664;2550:1529: видна одна фигура shape / glow soft, #5ddf74 20%, LAYER_BLUR 120 → blur 60 */
-.pr-demo__glow { position: absolute; left: 0; top: 0; z-index: -1; overflow: visible; pointer-events: none; transform-origin: 0 0; opacity: .2; filter: blur(60px); }
+/* card / CTA Демозал 2907:4664: Theme=Dark, паддинги 20/24, текст сверху, наконечник справа внизу, два свечения decor */
+.pr-demo { position: relative; isolation: isolate; overflow: hidden; height: 380px; padding: 20px 24px; border-radius: 12px; box-shadow: var(--shadow-card); background: var(--dark); display: flex; flex-direction: column; align-items: flex-start; }
+.pr-demo::before, .pr-demo::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: #5ddf74; opacity: .2; filter: blur(60px); pointer-events: none; }
+.pr-demo::before { left: 170px; top: 0; width: 300px; height: 220px; }
+.pr-demo::after { left: -150px; top: -110px; width: 260px; height: 280px; }
+.pr-demo__img { position: absolute; z-index: -1; left: 236px; top: 110px; width: 360px; height: 360px; max-width: none; transform-origin: 0 0; transform: matrix(.829,.559,-.559,.829,0,0); pointer-events: none; }
 .pr-demo__top { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.pr-demo__desc { margin: 12px 0 24px; }
 .pr-demo__tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--b-on); color: var(--on); }
 .pr-demo__title { color: var(--on); }
-.pr-demo__bottom { display: flex; flex-direction: column; gap: 24px; }
 .pr-demo__desc { color: var(--on); }
 
 /* select: Size=md 40, паддинги 12/16/12/20, радиус 8, surface/muted */
@@ -130,8 +135,8 @@
 .pr-counter { color: var(--t2); }
 .pr-grid { display: grid; grid-template-columns: repeat(3, 320px); gap: 16px; align-items: stretch; }
 .pr-card { display: flex; flex-direction: column; padding: 4px; border-radius: 12px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-card);
-  transition: box-shadow .3s ease-out; }
-.pr-card:hover { box-shadow: 0 2px 8px rgba(0,55,60,.04), 0 20px 48px -4px rgba(0,55,60,.1); }
+  transition: translate .25s cubic-bezier(.2,0,0,1); }
+.pr-card:hover { translate: 0 -4px; } .pr-card:active { translate: 0 0; transition-duration: .08s; }
 .pr-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pr-card__photo { position: relative; width: 312px; height: 224px; border-radius: 8px; overflow: hidden; background: var(--photo); flex: none; }
 .pr-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,0,0,1); }
@@ -166,11 +171,11 @@
 .pr-arrow:hover { background: var(--muted); }
 .pr-arrow:disabled { opacity: .4; cursor: default; background: none; }
 
-/* появление карточек при смене фильтра, страницы, сортировки */
-@keyframes pr-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.pr-grid.is-anim > * { animation: pr-in .4s cubic-bezier(.2,0,0,1) both; }
-.pr-grid.is-anim > :nth-child(3n+2) { animation-delay: .03s; } .pr-grid.is-anim > :nth-child(3n) { animation-delay: .06s; }
-@media (prefers-reduced-motion: reduce) { .pr-grid.is-anim > * { animation: none; } .pr-menu { transition: none; } .pr-card__photo img { transition: none; } }
+/* смена фильтра: proekty.js (оставшиеся карточки едут, новые проявляются) */
+.pr-btn__circle { transition: transform .25s cubic-bezier(.34,1.56,.64,1); } .pr-btn:hover .pr-btn__circle { transform: scale(1.06); }
+.pr-btn { transition: opacity .15s cubic-bezier(.2,0,0,1), transform .15s cubic-bezier(.2,0,0,1); } .pr-btn:active { transform: scale(.98); transition-duration: .08s; }
+.pr-chip:active:not(:disabled), .pr-arrow:active:not(:disabled) { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .pr-menu, .pr-card, .pr-card__photo img, .pr-btn, .pr-btn__circle { transition: none; } .pr-card:hover, .pr-btn:active { translate: none; transform: none; } .pr-card:hover .pr-card__photo img, .pr-btn:hover .pr-btn__circle { transform: none; } .is-lit .pr-city > * { animation: none; } }
 
 /* section / Consult 2815:19286: 288 с отступами 64/40, низ 40 под скруглением подвала, поэтому секция 248 как .consult главной; Lead form в строку (intro 544, форма 656, поля surface/on-dark-hover) */
 .pr-lead { position: absolute; left: 56px; top: 51px; width: 1328px; display: flex; justify-content: space-between; align-items: flex-start; }

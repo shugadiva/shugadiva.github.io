@@ -23,18 +23,11 @@
   if (window.lenis) window.lenis.on('scroll', sync);
   sync();
 
-  // «Читайте также»: стрелки листают ленту на карточку, на краях неактивны
-  var strip = document.querySelector('.nw-related__row'), rp = document.querySelector('.nw-rel-prev'), rn = document.querySelector('.nw-rel-next');
-  var ends = function () { var max = strip.scrollWidth - strip.clientWidth; rp.disabled = strip.scrollLeft <= 1; rn.disabled = strip.scrollLeft >= max - 1; };
-  var step = function (d) { var c = strip.children; strip.scrollBy({ left: d * (c[1].offsetLeft - c[0].offsetLeft), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  rp.addEventListener('click', function () { step(-1); });
-  rn.addEventListener('click', function () { step(1); });
-  strip.addEventListener('scroll', ends, { passive: true });
-  addEventListener('resize', ends);
-  ends();
+  // «Читайте также»: общая карусель carousel.js, ряд прокручивается сам
+  if (window.Carousel) Carousel({ viewport: '.nw-related__row', prev: '.nw-rel-prev', next: '.nw-rel-next' });
 
-  var copy = document.querySelector('.nw-copy'), label = copy.textContent, timer;
-  copy.addEventListener('click', function () {
+  var copy = document.querySelector('.nw-copy'), label = copy && copy.textContent, timer; // на странице мероприятия кнопки нет
+  if (copy) copy.addEventListener('click', function () {
     var done = function () { copy.textContent = 'Ссылка скопирована'; clearTimeout(timer); timer = setTimeout(function () { copy.textContent = label; }, 2000); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
     else { var ta = document.createElement('textarea'); ta.value = location.href; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }

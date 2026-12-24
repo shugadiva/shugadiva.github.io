@@ -8,7 +8,7 @@
     list.forEach(function (el, i) { el.classList.add('bt-mo'); el.style.setProperty('--d', i * 80 + 'ms'); });
   }
   var consult = bt.querySelector('.bt__consult'), foot = bt.querySelector('.bt__footer');
-  if (consult) arm(consult, '.bt__title, .bt__lead, .bt__row, .bt__check');
+  if (consult) arm(consult, '.bt__title, .bt__lead, .bt__row, .bt__check, a.bt__btn');
   arm(foot, '.bt__contacts, .bt__col, .bt__sub, .bt__legal');
   bt.classList.add('is-armed');
   // подвал и заявка показываются отдельно: каждая часть, когда сама дошла до экрана

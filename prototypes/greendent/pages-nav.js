@@ -9,6 +9,7 @@
     ['akciya.html', 'Страница акции'],
     ['novosti.html', 'Новости'],
     ['statya.html', 'Статья'],
+    ['meropriyatie.html', 'Мероприятие'],
     ['proekty.html', 'Проекты'],
     ['proekt.html', 'Проект'],
     ['kontakty.html', 'Контакты']

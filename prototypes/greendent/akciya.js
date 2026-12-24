@@ -9,22 +9,8 @@
     clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove('is-added'); l.textContent = 'В\u00a0корзину'; c.style.minWidth = ''; }, 1600);
   });
 
-  // «Другие акции»: стрелки двигают ряд на карточку, в конце ряд встаёт по правому полю
-  (function () {
-    var vp = document.querySelector('.ap-other-vp'), track = document.querySelector('.ap-other'), prev = document.querySelector('.js-prev'), next = document.querySelector('.js-next');
-    if (!vp || !track || !prev || !next) return;
-    var i = 0;
-    function set() {
-      var cs = getComputedStyle(vp), inner = vp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      var max = Math.max(0, track.scrollWidth - inner), step = track.children[0].offsetWidth + 16, last = Math.ceil(max / step);
-      i = Math.max(0, Math.min(i, last));
-      track.style.transform = i ? 'translateX(' + -Math.min(max, i * step) + 'px)' : '';
-      prev.disabled = i === 0; next.disabled = i === last;
-    }
-    prev.addEventListener('click', function () { i--; set(); });
-    next.addEventListener('click', function () { i++; set(); });
-    addEventListener('resize', set); set();
-  })();
+  // «Другие акции»: общая карусель, перетаскивание и стрелки
+  if (window.Carousel) Carousel({ viewport: '.ap-other-vp', track: '.ap-other', prev: '.js-prev', next: '.js-next' });
 
   // шапка тёмнеет после тёмной полосы 200, как на «Акциях» (proto.js считает по герою главной, переопределяем после него)
   var nav = document.querySelector('.nav-layer .gh');

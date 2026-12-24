@@ -64,23 +64,34 @@
   var GROUPS = [
     ['[data-node-id="2032:176"]', '[data-node-id="2032:197"]'],                 // Акции: заголовок, карусель
     ['[data-node-id="2032:260"]'],                                              // Каталог: заголовок
+    ['.rec__head', '*.rec-card'],                                               // Рекомендации: заголовок, карточки по одной
     ['[data-name="stack / Service rows"]', '[data-name="stack / Services aside"]', '[data-name="block / CTA"]'], // Услуги
     ['[data-name="grid / Clinic cards"]'],                                      // Проекты: карточки
-    ['[data-name="stack / Academy text"]', '[data-name="stack / Academy media"]'], // Академия
+    ['.ac3__head', '.ac3__facts', '*.ac4-card', '.ac3 > .ac4 > .ac3__btn'],     // Академия
     ['[data-name="stack / Subscribe body"]'],                                   // Подписка
     ['[data-name="row / Review strip"]'],                                       // Отзывы
-    ['[data-node-id="2111:756"]', '[data-node-id="2213:922"]']                  // Блог
+    ['[data-node-id="2111:756"]', '[data-node-id="2213:922"]'],                 // Блог
+    ['*.loc-card', '.loc-map']                                                  // Контакты
   ];
   if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    var batch = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { io.unobserve(e.target); return e.target._mo; });
-    if (batch.length) show(batch, 100, 0);
-  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  var watch = function (opt) {
+    var o = new IntersectionObserver(function (es) {
+      var batch = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { o.unobserve(e.target); return e.target._mo; });
+      if (batch.length) show(batch, 100, 0);
+    }, opt);
+    return o;
+  };
+  var io = watch({ threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  // карточки: порог 0, иначе та, что выглядывает из-за края карусели на 40 px (12 % ширины), не появится никогда
+  var ioCards = watch({ threshold: 0, rootMargin: '0px 0px -18% 0px' });
   GROUPS.forEach(function (g) {
     g.forEach(function (s) {
-      var el = q(s); if (!el) return;
-      var o = hide(el, 24, '', 400); if (!o) return;
-      el._mo = o; io.observe(el);
+      // «*» в начале: взять все элементы, а не первый; карточки за правым краем карусели не прячем
+      (s[0] === '*' ? qa(s.slice(1)) : [q(s)]).forEach(function (el) {
+        if (!el || el.getBoundingClientRect().left >= innerWidth) return;
+        var o = hide(el, 24, '', 400); if (!o) return;
+        el._mo = o; (s[0] === '*' ? ioCards : io).observe(el);
+      });
     });
   });
 })();

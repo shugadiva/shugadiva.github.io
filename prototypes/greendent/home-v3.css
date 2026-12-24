@@ -132,3 +132,72 @@
 
 /* Заголовок Контактов по центру, как 2461:5007: колонка 592 вместо 440, иначе строка уезжала вправо */
 .ct2 .contacts__title { width: auto !important; max-width: 100%; }
+
+/* ===== 24.12.2026: сверка с 2359:3751 высотой 11047 ===== */
+/* Рекомендации 3846:6115 */
+.rec, .rec * { box-sizing: border-box; }
+.rec { padding: 64px var(--gx, 56px); display: flex; flex-direction: column; gap: 40px; position: relative; background: #f7fbf9; }
+.rec::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--bleed, 0px)); background: #f7fbf9; z-index: -1; }
+.rec :is(h2, h3, p, ul) { margin: 0; padding: 0; list-style: none; }
+.rec__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.rec__titles { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.rec__title { font: 500 36px/40px 'Mazzard:H Medium', sans-serif; letter-spacing: -1.8px; }
+.rec__arrows { display: flex; gap: 8px; }
+.rec-arrow { display: flex; align-items: center; justify-content: center; width: 68px; height: 36px; padding: 0; border: 0; border-radius: 1000px; background: none; color: #00373c; box-shadow: inset 0 0 0 1px rgba(0,55,60,.15); cursor: pointer; transition: background-color .15s cubic-bezier(.2,0,0,1), opacity .15s cubic-bezier(.2,0,0,1); }
+.rec-arrow:hover { background: rgba(0,55,60,.06); } .rec-arrow:disabled { opacity: .4; background: none; cursor: default; }
+.rec-arrow:focus-visible, .rec-card__btn:focus-visible { outline: 2px solid #27de2e; outline-offset: 2px; }
+/* окно до краёв экрана, вертикальный запас под тень */
+.rec__vp { overflow: hidden; margin: -24px calc(-1 * (var(--gx, 56px) + var(--bleed, 0px))) -64px; padding: 24px calc(var(--gx, 56px) + var(--bleed, 0px)) 64px; }
+.rec__track { display: flex; gap: 16px; width: max-content; }
+.rec-card { flex: none; width: 320px; height: 448px; display: flex; flex-direction: column; gap: 16px; padding: 8px 8px 16px; border-radius: 12px; background: rgba(247,251,249,.5); box-shadow: 0 2px 8px rgba(0,55,60,.03), 0 16px 40px -4px rgba(0,55,60,.06); }
+.rec-card__photo { flex: none; position: relative; height: 248px; border-radius: 4px; background: #e8ecea; }
+.rec-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rec-card__photo--fit img { position: absolute; left: 12px; top: 18px; width: 280px; height: 211px; object-fit: contain; }
+.rec-card__body { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; padding: 0 16px; }
+.rec-card__price { font: 500 20px/24px 'Mazzard:H Medium', sans-serif; letter-spacing: -1px; color: #00373c; }
+.rec-card__t { font: 500 16px/20px 'Mazzard:H Medium', sans-serif; letter-spacing: -.8px; color: #00373c; }
+.rec-card__d { font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; color: #436b6e; }
+.rec-card__btn { margin-top: auto; height: 40px; border: 0; border-radius: 1000px; background: #00373c; color: #f7fbf9; font: 500 16px/16px 'Mazzard:M Medium', sans-serif; cursor: pointer; transition: background-color .15s cubic-bezier(.2,0,0,1); }
+.rec-card__btn:hover, .ac3__btn:hover { background: #0b4a50; }
+
+/* Проекты: заголовок в две строки, колонки с одного верха, фото в рамке для наведения */
+.cl2__title--one { text-align: center; }
+.cl2__col--mid { padding-top: 0 !important; }
+.cl2-card { box-shadow: 0 8px 24px rgba(0,55,60,.06) !important; }
+.cl2-card__ph { flex: 1 1 0; min-height: 0; border-radius: 8px; }
+.cl2-card__ph .cl2-card__photo { width: 100%; height: 100%; }
+
+/* Учебный центр 3645:2072: полоса фактов 96, четыре карточки 320×364, кнопка под ними */
+.ac4 { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.ac4__top { align-self: stretch; display: flex; flex-direction: column; gap: 16px; }
+.ac3__facts { box-shadow: 0 8px 24px rgba(0,55,60,.06); }
+.ac3 .ac3-fact { flex-direction: row; align-items: flex-start; gap: 12px; }
+.ac3-fact__i { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #e8ecea; }
+.ac3-fact__i img { display: block; }
+.ac3-fact__value { margin-top: 4px !important; font-size: 20px; line-height: 24px; letter-spacing: -1px; }
+.ac4__cards { display: flex; gap: 16px; }
+.ac4-card { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 364px; display: flex; flex-direction: column; gap: 12px; padding: 6px; border-radius: 12px; background: #f7fbf9; box-shadow: 0 8px 24px rgba(0,55,60,.06); color: #00373c; text-decoration: none; }
+.ac4-card__photo { flex: none; aspect-ratio: 308 / 193; border-radius: 6px; background: #e8ecea; }
+.ac4-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ac4-card__body { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 12px; }
+.ac4-card__meta { display: flex; align-items: center; gap: 8px; font: 400 14px/16px 'Mazzard:M Regular', sans-serif; color: #436b6e; white-space: nowrap; }
+.ac4-card__meta::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #27de2e; }
+.ac4-card__meta b { font: 500 14px/16px 'Mazzard:M Medium', sans-serif; color: #00373c; }
+.ac4-card__meta i { width: 12px; height: 1px; background: rgba(0,55,60,.15); }
+.ac4-card__t, .ac4-card__row b { font: 500 16px/20px 'Mazzard:H Medium', sans-serif; letter-spacing: -.8px; }
+.ac4-card__row { margin-top: auto !important; display: flex; justify-content: space-between; font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; color: #436b6e; }
+.ac4-card__row b { color: #00373c; }
+.ac4-card:focus-visible, .ac3__btn:focus-visible { outline: 2px solid #27de2e; outline-offset: 2px; }
+
+/* Отзывы: оценка Heading/M 32/36 */
+.rating-badge__score { width: 44px; font-size: 32px; line-height: 36px; letter-spacing: -1.6px; }
+
+/* Контакты: ряд карточек 448 вместо 432 */
+.ct2 { height: 858px !important; }
+
+/* Hero 2359:3769 на 24.12: аппарат крупнее в 1.083, фото 589.79×1087.11, свечение 454.28×431.2 */
+.hero-sec [data-node-id="2031:273"] { width: 589.79px !important; height: 1087.11px !important; }
+.hero-sec [data-node-id="2031:274"] { left: 571.05px !important; top: 205.96px !important; width: 528.95px !important; height: 510.76px !important; }
+.hero-sec [data-node-id="2031:274"] > div > [data-name="shape / glow"] { width: 454.28px !important; height: 431.2px !important; }
+/* описание в карточке RAYFace не влезало в две строки макета: браузер рисует кириллицу шире */
+.rec-card__d { margin-right: -12px !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

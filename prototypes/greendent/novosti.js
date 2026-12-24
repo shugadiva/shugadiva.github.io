@@ -63,7 +63,7 @@
   }
 
   function card(it) {
-    return '<a class="nw-card" href="statya.html" data-type="' + it.type + '" data-cat="' + it.cat + '" data-date="' + it.date + '">' +
+    return '<a class="nw-card" href="' + (it.cat === 'Мероприятия' ? 'meropriyatie.html' : 'statya.html') + '" data-type="' + it.type + '" data-cat="' + it.cat + '" data-date="' + it.date + '">' +
       (it.img ? '<img class="nw-card__photo" src="' + A + it.img + '.webp" alt="" width="424" height="265" loading="lazy">' : '<span class="nw-card__photo nw-card__photo--none"><img src="assets/home/logo-flat.svg" alt="" width="120"></span>') +
       '<div class="nw-card__body"><div class="nw-card__text"><div class="nw-card__meta"><span class="nw-card__cat l-s">' + esc(it.cat) + '</span><span class="t-s">' + it.date + '</span></div>' +
       '<p class="nw-card__title h-xs">' + esc(it.title) + '</p><p class="nw-card__ex t-m">' + esc(it.text) + '</p></div></div></a>';
@@ -85,6 +85,13 @@
     return a;
   }
 
+  var nodes = new Map();
+  function node(it) {
+    if (!nodes.has(it)) { var t = document.createElement('template'); t.innerHTML = card(it); nodes.set(it, t.content.firstChild); }
+    return nodes.get(it);
+  }
+
+  var ready = false;
   function render() {
     var list = filtered(), clean = isClean();
     // исходный вид: первой страницей девять карточек макета (top), дальше по датам
@@ -94,7 +101,6 @@
     if (state.page > count) state.page = count;
     feat.hidden = !clean || state.page > 1;
     var from = (state.page - 1) % real, shown = list.slice(from * PER, (from + 1) * PER);
-    grid.innerHTML = shown.map(card).join('');
     grid.hidden = !shown.length; empty.hidden = !!shown.length; pag.hidden = count < 2;
     var html = '';
     pageList(state.page, count).forEach(function (n) { html += n ? pageBtn(n) : '<span class="nw-page nw-page--dots" aria-hidden="true">…</span>'; });
@@ -113,6 +119,7 @@
     $$('.nw-sort .nw-menu__item').forEach(function (m) { var on = m.getAttribute('data-sort') === state.sort; m.setAttribute('aria-checked', on); if (on) $('.nw-sort__label').textContent = m.textContent; });
     renderPeriod();
     $$('.nw-pop').forEach(function (p) { p.classList.toggle('is-on', !!state.q && low(p.getAttribute('data-q')) === low(state.q)); });
+    gridFlip(grid, shown.map(node), ready); ready = true; // оставшиеся карточки едут на новые места, новые проявляются
     window.dispatchEvent(new Event('resize')); // proto.js пересчитывает высоту страницы
   }
 

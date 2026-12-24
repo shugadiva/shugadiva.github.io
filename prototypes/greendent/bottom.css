@@ -81,3 +81,8 @@
 .bt__consult > [data-node-id="2050:807"] { align-self: center; height: 88px; }
 /* Контакты: над подвалом серая подложка surface/muted, она же в углах скругления */
 .bt-sec:has(> .bt--footer)::before { background: #e8ecea; }
+
+/* 24.12.2026, Bottom 3432:3103 (Consult=Form и Link). «О компании» (data-adaptive) остаётся как была */
+.page:not([data-adaptive]) .bt__form { width: 854px; }
+.page:not([data-adaptive]) .bt__check { gap: 8px; }
+.bt a.bt__btn { color: #00373c; }
