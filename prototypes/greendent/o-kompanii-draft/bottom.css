@@ -1,0 +1,88 @@
+/* Низ страницы по компоненту кита Bottom 3432:3103 (17.12.2026): заявка и подвал на одной тёмной подложке.
+   Разметка одна на всех страницах, без markFluid из proto.js: поля и ширины берутся из --gx и --pw. */
+.bt-sec { position: relative; width: 1440px; padding-top: 64px; box-sizing: border-box; }
+.bt-sec--flush { padding-top: 0; }
+.bt-sec::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--bleed, 0px)); background: #f7fbf9; }
+.bt { position: relative; color: #f7fbf9; }
+.bt p, .bt ul, .bt h2 { margin: 0; padding: 0; list-style: none; }
+.bt a { color: inherit; text-decoration: none; }
+/* фон до краёв окна, скругление 40 у краёв окна */
+.bt__bg { position: absolute; inset: 0 calc(-1 * var(--bleed, 0px)); overflow: hidden; border-radius: 40px 40px 0 0; background: #00373c; }
+.bt__glow { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bt__glow--left { transform-origin: 0 0; }
+.bt__glow--right { transform-origin: 100% 0; }
+/* заявка */
+.bt__consult { position: relative; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 120px var(--gx, 56px); box-sizing: border-box; }
+.bt__intro { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.bt__title { font: 400 36px/40px 'Mazzard:H Medium', sans-serif; letter-spacing: -1.8px; color: #f7fbf9; }
+.bt__lead { width: 560px; font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; color: #adc0c0; }
+.bt__form { width: 636px; display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.bt__row { display: flex; gap: 8px; }
+.bt__field { flex: 1 1 0; min-width: 0; display: flex; align-items: center; height: 48px; padding: 0 20px; box-sizing: border-box; border-radius: 1000px; background: rgba(247, 251, 249, .15); cursor: text; transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+.bt__field:hover { background: rgba(247, 251, 249, .2); }
+.bt__field:focus-within { box-shadow: inset 0 0 0 2px #f7fbf9; }
+.bt .field-input { width: 100%; font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; color: #f7fbf9 !important; }
+.bt .field-input::placeholder { color: #f7fbf9; opacity: 1; }
+.bt__btn { flex: none; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 8px 0 20px; border: 0; border-radius: 1000px; background: #f7fbf9; color: #00373c; font: 400 16px/16px 'Mazzard:M Medium', sans-serif; white-space: nowrap; cursor: pointer; transition: background-color .15s ease-out; }
+.bt__btn:hover { background: #e8ecea; }
+.bt__circle { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #27de2e; transition: transform .25s cubic-bezier(.2, 0, 0, 1); }
+.bt__btn:hover .bt__circle { transform: translateX(2px); }
+.bt__btn:focus-visible, .bt__go:focus-visible, .bt a:focus-visible { outline: 2px solid #27de2e; outline-offset: 3px; }
+.bt__check { position: relative; display: flex; align-items: flex-start; gap: 12px; font: 400 14px/16px 'Mazzard:M Regular', sans-serif; color: #adc0c0; cursor: pointer; }
+.bt__u { color: #f7fbf9; text-decoration: underline; text-underline-position: from-font; text-decoration-thickness: from-font; }
+.bt .check-input { width: 14px; height: 14px; }
+.bt .check-box { flex: none; width: 14px; height: 14px; box-sizing: border-box; border-radius: 4px; background: rgba(247, 251, 249, .15); transition: background-color .15s ease-out; }
+.bt__check:hover .check-box { background: rgba(247, 251, 249, .25); }
+.bt .check-input:checked + .check-box { background: #27de2e; }
+.bt .check-input:checked + .check-box::after { width: 7px; height: 3.5px; border-width: 0 0 1.5px 1.5px; }
+.bt__divider { position: relative; height: 1px; margin: 0 calc(-1 * var(--bleed, 0px)); background: rgba(247, 251, 249, .15); }
+/* подвал */
+.bt__footer { position: relative; display: flex; flex-direction: column; gap: 80px; padding: 80px var(--gx, 56px) 56px; box-sizing: border-box; }
+.bt__cols { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.bt__contacts { width: 320px; display: flex; flex-direction: column; gap: 16px; }
+.bt__logo, .bt__logo img { display: block; width: 85px; height: 38px; }
+.bt__list { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.bt__tel { font: 400 20px/24px 'Mazzard:H Medium', sans-serif; letter-spacing: -1px; }
+.bt__mail, .bt__addr { font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; }
+.bt__addr { color: #adc0c0; }
+.bt__soc { display: flex; gap: 8px; }
+.bt__links { display: flex; gap: 32px; }
+.bt__col { width: 160px; display: flex; flex-direction: column; gap: 16px; }
+.bt__coltitle { font: 400 16px/20px 'Mazzard:H Medium', sans-serif; letter-spacing: -.8px; }
+.bt__col ul { display: flex; flex-direction: column; gap: 12px; }
+.bt__col li { font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; color: #adc0c0; }
+/* ссылка: цвет и линия слева направо */
+.bt__col a, .bt__mail, .bt__tel { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color .15s ease-out, background-size .25s cubic-bezier(.2, 0, 0, 1); }
+.bt__col a:hover, .bt__mail:hover, .bt__tel:hover { color: #f7fbf9; background-size: 100% 1px; }
+.bt__sub { width: 320px; display: flex; flex-direction: column; gap: 20px; }
+.bt__subtitle { font: 400 20px/24px 'Mazzard:H Medium', sans-serif; letter-spacing: -1px; }
+.bt__subform { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.bt__subform .bt__check + .bt__check { margin-top: -4px; }
+.bt__capsule { display: flex; align-items: center; gap: 8px; height: 48px; padding: 4px 4px 4px 20px; box-sizing: border-box; border-radius: 1000px; background-color: rgba(247, 251, 249, .15); }
+.bt__capsule .subscribe-input { flex: 1 1 0; min-width: 0; height: 20px; font: 400 16px/20px 'Mazzard:M Regular', sans-serif; letter-spacing: -.32px; }
+.bt__go { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #27de2e; color: #00373c; cursor: pointer; transition: box-shadow .15s ease-out; }
+.bt__go svg { transition: transform .25s cubic-bezier(.2, 0, 0, 1); }
+.bt__go:hover svg { transform: translateX(2px); }
+.bt__legal { font: 400 14px/16px 'Mazzard:M Regular', sans-serif; color: #adc0c0; }
+
+/* движение: токены methods/MOTION.md.
+   появление: въезд в экран · opacity, translateY · 0 → 1, 24 → 0 · 400ms · standard, соседи через 80ms
+   свечение: въезд в экран · opacity, scale · 0 → 1, .7 → 1 · 1200ms · soft; потом дыхание scale 1 ↔ 1.12 · 9s и 11s · ease-in-out */
+.bt .bt-mo { opacity: 0; transform: translate3d(0, 24px, 0); }
+.bt.is-armed .bt__glow { opacity: 0; transform: scale(.7); }
+.bt.is-armed.is-in .bt__glow { opacity: 1; transform: none; transition: opacity 1.2s cubic-bezier(.25, 1, .5, 1), transform 1.2s cubic-bezier(.25, 1, .5, 1); }
+@keyframes bt-breathe { from { transform: scale(1); } to { transform: scale(1.12); } }
+.bt.is-alive .bt__glow--left { animation: bt-breathe 9s ease-in-out infinite alternate; }
+.bt.is-alive .bt__glow--right { animation: bt-breathe 11s ease-in-out infinite alternate; }
+.bt.is-away .bt__glow { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .bt .bt__glow { animation: none !important; } .bt * { transition: none !important; } }
+
+/* успех отправки: на месте формы, по центру, высота блока не прыгает */
+.bt__consult > [data-node-id="2050:807"] { align-self: center; height: 88px; }
+/* Контакты: над подвалом серая подложка surface/muted, она же в углах скругления */
+.bt-sec:has(> .bt--footer)::before { background: #e8ecea; }
+
+/* 24.12.2026, Bottom 3432:3103 (Consult=Form и Link). «О компании» (data-adaptive) остаётся как была */
+.page:not([data-adaptive]) .bt__form { width: 854px; }
+.page:not([data-adaptive]) .bt__check { gap: 8px; }
+.bt a.bt__btn { color: #00373c; }
