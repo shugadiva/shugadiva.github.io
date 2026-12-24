@@ -201,3 +201,12 @@
 .hero-sec [data-node-id="2031:274"] > div > [data-name="shape / glow"] { width: 454.28px !important; height: 431.2px !important; }
 /* описание в карточке RAYFace не влезало в две строки макета: браузер рисует кириллицу шире */
 .rec-card__d { margin-right: -12px !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* Кнопка на светлой карточке адреса: кит Button lg Primary Trailing (Figma 2896:4740), решение Дианы 24.12.2026. Только Главная, на Контактах контурная из proto.css.
+   Hover 0.9 и круг accent/soft, Pressed 0.8, Focus обводка 2 px внутрь. При смене карточек цвет кнопки меняется вместе с подложкой, 280 мс ease-out */
+.loc .loc-btn { transition: color 280ms ease-out, background-color 280ms ease-out, box-shadow 280ms ease-out, opacity 150ms ease-out; }
+.loc .loc-btn__c { color: #00373c; }
+.loc-card:not(.is-on) .loc-btn, .loc-card:not(.is-on) .loc-btn:hover { color: #f7fbf9; background-color: #00373c; }
+.loc-card:not(.is-on) .loc-btn__c { background-color: #27de2e; box-shadow: inset 0 0 0 1px rgba(0,55,60,0); }
+.loc-card:not(.is-on) .loc-btn:hover { opacity: .9; } .loc-card:not(.is-on) .loc-btn:hover .loc-btn__c { background-color: #5ddf74; }
+.loc-card:not(.is-on) .loc-btn:active { opacity: .8; }
+.loc .loc-card:not(.is-on) .loc-btn:focus-visible { outline: 2px solid #f7fbf9; outline-offset: -2px; box-shadow: 0 0 0 1px #00373c; }
