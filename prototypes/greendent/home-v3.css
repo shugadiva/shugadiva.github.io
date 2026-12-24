@@ -193,7 +193,7 @@
 .rating-badge__score { width: 44px; font-size: 32px; line-height: 36px; letter-spacing: -1.6px; }
 
 /* Контакты: ряд карточек 448 вместо 432 */
-.ct2 { height: 858px !important; }
+.ct2 { height: 778px !important; }
 
 /* Hero 2359:3769 на 24.12: аппарат крупнее в 1.083, фото 589.79×1087.11, свечение 454.28×431.2 */
 .hero-sec [data-node-id="2031:273"] { width: 589.79px !important; height: 1087.11px !important; }
@@ -210,3 +210,7 @@
 .loc-card:not(.is-on) .loc-btn:hover { opacity: .9; } .loc-card:not(.is-on) .loc-btn:hover .loc-btn__c { background-color: #5ddf74; }
 .loc-card:not(.is-on) .loc-btn:active { opacity: .8; }
 .loc .loc-card:not(.is-on) .loc-btn:focus-visible { outline: 2px solid #f7fbf9; outline-offset: -2px; box-shadow: 0 0 0 1px #00373c; }
+/* Без кнопки «Все контакты» (решение Дианы 24.12.2026): офис 216, контакты по содержимому 136, карта по высоте стопки 368, секция ниже на 80.
+   Карта прижата к низу: срезается верх снимка, метка и подпись Яндекса остаются */
+.loc { height: auto; } .loc-card { flex: 0 0 auto; } .loc-card:first-child { height: 216px; }
+.loc-map__in img { object-position: 50% 100%; }
