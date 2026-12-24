@@ -529,14 +529,13 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dur);
 })();
 
-// Адреса (.js-loc, Главная и Контакты): клик по карточке, Enter или пробел на её заголовке делают её тёмной, остальные светлыми.
-// Карта меняется, только если у каждой карточки своя (Контакты); на Главной карта одна и остаётся на месте
+// Адреса (.js-loc, Контакты): клик по карточке, Enter или пробел на её заголовке показывают её карту. Цвет карточек не меняется
 (function () {
   document.querySelectorAll('.js-loc').forEach(function (loc) {
     var picks = [].slice.call(loc.querySelectorAll('.loc-card__pick')), maps = [].slice.call(loc.querySelectorAll('.loc-map img'));
     picks.forEach(function (p, i) {
       p.addEventListener('click', function () {
-        picks.forEach(function (x, k) { x.setAttribute('aria-pressed', String(k === i)); x.closest('.loc-card').classList.toggle('is-on', k === i); });
+        picks.forEach(function (x, k) { x.setAttribute('aria-pressed', String(k === i)); });
         if (maps.length === picks.length) maps.forEach(function (m, k) { m.classList.toggle('is-on', k === i); m.setAttribute('aria-hidden', String(k !== i)); });
       });
     });

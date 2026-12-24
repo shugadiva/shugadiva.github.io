@@ -202,14 +202,7 @@
 /* описание в карточке RAYFace не влезало в две строки макета: браузер рисует кириллицу шире */
 .rec-card__d { margin-right: -12px !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 /* Адреса на Главной (Figma 3832:1434, решение Дианы 24.12.2026): «Контакты» 128 сверху, «Офис» 216 под ними, обе светлые, как карточка карты.
-   По клику не меняются: у ряда нет .js-loc. Смена цветов осталась на странице «Контакты» (proto.css, proto.js). Карта 880×360, снимок прижат к низу */
+   Цвета и кнопка общие с «Контактами» (proto.css), клик по карточке ничего не делает: у ряда нет .js-loc. Карта 880×360, снимок прижат к низу */
 .loc { height: auto; } .loc-card { flex: 0 0 auto; } .loc-card:last-child { height: 216px; }
 .loc .loc-card__l { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
-.loc .loc-card__l:focus-visible { outline-color: #00373c; }
 .loc-map__in img { object-position: 50% 100%; }
-/* «Построить маршрут»: состояния кита Button lg Primary Trailing; прозрачность .9 и .8 даёт общее правило [data-name="Button"] в proto.css */
-.loc .loc-btn, .loc .loc-btn:is(:hover, :active) { background-color: #00373c; color: #f7fbf9; }
-.loc .loc-btn { transition: opacity 150ms ease-out; }
-.loc .loc-btn .loc-btn__c { background-color: #27de2e; color: #00373c; box-shadow: none; }
-.loc .loc-btn:is(:hover, :active) .loc-btn__c { background-color: #5ddf74; }
-.loc .loc-btn:focus-visible { outline: 2px solid #f7fbf9; outline-offset: -2px; box-shadow: 0 0 0 1px #00373c; }
