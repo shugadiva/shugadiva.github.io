@@ -104,12 +104,14 @@
 .pj-vrev__c { flex: 1 1 0; min-width: 0; padding: 16px 0; display: flex; flex-direction: column; justify-content: space-between; }
 .pj-vrev__q { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .pj-vrev__q blockquote { margin: 24px 0 32px; }
-.pj-vrev--h blockquote { max-width: 376px; }
+.pj-vrev--h blockquote { max-width: 392px; }
 .pj-vrev__big { width: 576px; max-width: 100%; font: 400 20px/24px var(--fr); letter-spacing: -1px; }
 .pj-vid { position: relative; flex: none; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--muted); cursor: pointer; }
-.pj-vrev--h .pj-vid { width: 848px; max-width: 66%; height: 477px; }
+.pj-vrev--h .pj-vid { width: 848px; max-width: 67.1%; height: 477px; }
 .pj-vrev--v .pj-vid { width: 315px; height: 560px; }
 .pj-vid > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.25,1,.5,1); }
+/* кадр как в макете: вертикальный прижат к правому краю снимка, горизонтальный чуть выше середины */
+.pj-vrev--v .pj-vid > img { object-position: 100% 50%; } .pj-vrev--h .pj-vid > img { object-position: 50% 44.8%; }
 .pj-vid:hover > img { transform: scale(1.03); }
 .pj-vid__play { position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--dark); transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
 .pj-vid:hover .pj-vid__play { transform: scale(1.08); } .pj-vid:active .pj-vid__play { transform: scale(.98); transition-duration: .08s; }
