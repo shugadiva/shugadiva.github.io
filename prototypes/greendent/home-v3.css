@@ -192,8 +192,8 @@
 /* Отзывы: оценка Heading/M 32/36 */
 .rating-badge__score { width: 44px; font-size: 32px; line-height: 36px; letter-spacing: -1.6px; }
 
-/* Контакты: ряд карточек 448 вместо 432 */
-.ct2 { height: 778px !important; }
+/* Контакты 2461:4996: ряд карточек и карты 360 */
+.ct2 { height: 770px !important; }
 
 /* Hero 2359:3769 на 24.12: аппарат крупнее в 1.083, фото 589.79×1087.11, свечение 454.28×431.2 */
 .hero-sec [data-node-id="2031:273"] { width: 589.79px !important; height: 1087.11px !important; }
@@ -201,16 +201,12 @@
 .hero-sec [data-node-id="2031:274"] > div > [data-name="shape / glow"] { width: 454.28px !important; height: 431.2px !important; }
 /* описание в карточке RAYFace не влезало в две строки макета: браузер рисует кириллицу шире */
 .rec-card__d { margin-right: -12px !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-/* Кнопка на светлой карточке адреса: кит Button lg Primary Trailing (Figma 2896:4740), решение Дианы 24.12.2026. Только Главная, на Контактах контурная из proto.css.
-   Hover 0.9 и круг accent/soft, Pressed 0.8, Focus обводка 2 px внутрь. При смене карточек цвет кнопки меняется вместе с подложкой, 280 мс ease-out */
-.loc .loc-btn { transition: color 280ms ease-out, background-color 280ms ease-out, box-shadow 280ms ease-out, opacity 150ms ease-out; }
-.loc .loc-btn__c { color: #00373c; }
-.loc-card:not(.is-on) .loc-btn, .loc-card:not(.is-on) .loc-btn:hover { color: #f7fbf9; background-color: #00373c; }
-.loc-card:not(.is-on) .loc-btn__c { background-color: #27de2e; box-shadow: inset 0 0 0 1px rgba(0,55,60,0); }
-.loc-card:not(.is-on) .loc-btn:hover { opacity: .9; } .loc-card:not(.is-on) .loc-btn:hover .loc-btn__c { background-color: #5ddf74; }
-.loc-card:not(.is-on) .loc-btn:active { opacity: .8; }
-.loc .loc-card:not(.is-on) .loc-btn:focus-visible { outline: 2px solid #f7fbf9; outline-offset: -2px; box-shadow: 0 0 0 1px #00373c; }
-/* Без кнопки «Все контакты» (решение Дианы 24.12.2026): офис 216, контакты по содержимому 136, карта по высоте стопки 368, секция ниже на 80.
-   Карта прижата к низу: срезается верх снимка, метка и подпись Яндекса остаются */
-.loc { height: auto; } .loc-card { flex: 0 0 auto; } .loc-card:first-child { height: 216px; }
+/* Адреса на Главной (Figma 3832:1434, решение Дианы 24.12.2026): «Контакты» 128 сверху, «Офис» 216 под ними, обе тёмные (.is-on стоит в разметке),
+   по клику не меняются: у ряда нет .js-loc. Смена цветов осталась на странице «Контакты» (proto.css, proto.js). Карта 880×360, снимок прижат к низу */
+.loc { height: auto; } .loc-card { flex: 0 0 auto; } .loc-card:last-child { height: 216px; }
+.loc-card:first-child::before { background-position: 0 -20px; background-repeat: no-repeat; background-size: 100% calc(100% + 20px); }
+.loc .loc-card__l { font-size: 16px; line-height: 20px; letter-spacing: -.32px; }
 .loc-map__in img { object-position: 50% 100%; }
+/* «Построить маршрут»: состояния кита Button lg Accent Trailing, без общей прозрачности [data-name="Button"] */
+.loc .loc-btn:is(:hover, :active) { opacity: 1; } .loc .loc-btn:is(:hover, :active) .loc-btn__c { background-color: #5ddf74; }
+.loc .loc-card .loc-btn:active { background-color: #d9e2db; }
