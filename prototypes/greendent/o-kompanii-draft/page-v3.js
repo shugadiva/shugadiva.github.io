@@ -30,6 +30,13 @@
   var ease = function (t) { return t * t * (3 - 2 * t); };
   if (js) $$('.ph span', jr).forEach(function (s) { s.innerHTML = '<i>' + s.innerHTML + '</i>'; });
   pics.forEach(function (i, n) { i.classList.toggle('is-l', n % 2 === 1); });
+  // на телефоне фото шире поля, поэтому каждое едет в своём окне: t над фразой, b между кольцом и пояснением. Текст и кольцо не перекрываются
+  function slot(i, s, H) {
+    var m = i.dataset.m.split(','), top = m[0] === 't', a = top ? 76 : H * .47 + 132, z = top ? H * .47 - 108 : H - 124, h = +i.style.getPropertyValue('--h'), k = Math.min(.52, (z - a) / h).toFixed(4);
+    if (i.style.getPropertyValue('--m') !== k) i.style.setProperty('--m', k);
+    var g = h * k, q = seg(s, +m[1], +m[2]), d = .24 / (m[2] - m[1]), e = ease(seg(q, 0, d)), o = m[2] > 5 ? 0 : ease(seg(q, 1 - d, 1)), rest = (a + z - g) / 2 + (z - a - g) * (.5 - q), y = rest + (z - rest) * (1 - e) - (rest + g - a) * o;
+    i.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; i.style.clipPath = 'inset(' + Math.max(0, a - y).toFixed(1) + 'px 0 ' + Math.max(0, y + g - z).toFixed(1) + 'px 0)'; i.style.visibility = q <= 0 || q >= 1 ? 'hidden' : 'visible';
+  }
   frames.push(function () {
     if (!js) return; var H = st.offsetHeight, W = st.clientWidth, s = -jr.getBoundingClientRect().top / H, small = !wide.matches; if (s > 6.1) return;
     var a = seg(s, 0, .6), b = ease(seg(s, .55, 1.35)), k = mix(1, small ? .62 : .64, b), w = mix(W, small ? 210 : 332, b), h = mix(H, small ? 270 : 410, b);
@@ -41,9 +48,9 @@
     var x = mix(0, small ? -60 : -265 * Math.min(1, W / 1440), b), y = -Math.max(0, s - 1.1) * H * .95;
     clip.style.clipPath = 'inset(' + ((H - h / k) / 2).toFixed(1) + 'px ' + ((W - w / k) / 2).toFixed(1) + 'px)';
     clip.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')'; clip.style.visibility = y < -H / 2 - h ? 'hidden' : '';
-    pics.forEach(function (i) { var y = (1 - (s - i.dataset.s)) * H; i.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; var g = i.offsetHeight; i.style.visibility = y > H || y + g < 0 ? 'hidden' : 'visible';
-      // на телефоне фото шире поля: под заголовком и пояснением гаснет, чтобы текст читался
-      var o = !small ? 0 : Math.max(0, Math.min(y + g, H * .47 + 62) - Math.max(y, H * .47 - 96)) + Math.max(0, y + g - (H - 112)); i.style.opacity = (1 - .84 * Math.min(1, o / 70)).toFixed(3); });
+    pics.forEach(function (i) {
+      if (small) return slot(i, s, H); var y = (1 - (s - i.dataset.s)) * H; i.style.clipPath = ''; i.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)'; i.style.visibility = y > H || y + i.offsetHeight < 0 ? 'hidden' : 'visible';
+    });
     phs.forEach(function (f) { f.classList.toggle('is-on', s >= +f.dataset.from && s < +f.dataset.to); f.classList.toggle('is-off', s >= +f.dataset.to); });
     mark.classList.toggle('is-on', s > 1.5); arc.setAttribute('stroke-dasharray', (seg(s, 1.5, 5) * 86).toFixed(1) + ' 100');
   });
@@ -70,7 +77,7 @@
 
   // консультация: то же кольцо крупно за формой, раскрывается навстречу
   var c2 = $('#ring2'), ring2 = window.Ring && Ring(c2, { r: .62, w: .1, gap: .7, dark: 1, still: !js });
-  frames.push(function () { if (!ring2) return; var a = c2.clientWidth / Math.max(1, c2.clientHeight), q = js ? seg(c2.getBoundingClientRect().top, innerHeight, 0) : 1, n = a < 1; ring2.set({ r: n ? .36 : mix(.42, .5, q), gap: mix(2.4, .8, q), rot: mix(1.2, -.35, q), w: n ? .055 : .075, y: 0 }); });
+  frames.push(function () { if (!ring2) return; var a = c2.clientWidth / Math.max(1, c2.clientHeight), q = js ? seg(c2.getBoundingClientRect().top, innerHeight, 0) : 1, n = a < 1; ring2.set({ r: n ? .36 : mix(.33, .38, q), gap: mix(2.4, .8, q), rot: mix(1.2, -.1, q), w: n ? .055 : .06, y: n ? .08 : .1 }); });
 
   // обратный звонок
   var call = $('#call');
