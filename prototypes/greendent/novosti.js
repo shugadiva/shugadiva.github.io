@@ -1,4 +1,4 @@
-// Новости и статьи / Список (Figma 2815:17718, вид верха по 2970:10312): тип, темы с «Ещё», сортировка (кнопка скрыта в novosti.html), период (год или месяц), поиск, «Часто ищут», пагинация по 9.
+// Новости и статьи / Список (Figma 2815:17718, вид верха по 2970:10312): тип, темы с «Ещё», сортировка (кнопка скрыта в novosti.html), период (год или месяц), поиск, «Популярное», пагинация по 9.
 // Доступность месяцев, лет и тем считается из novosti-data.js. Главная карточка видна только в исходном виде списка, в остальных она в сетке.
 (function () {
   var items = NW_ITEMS, PER = 9, PROD_PAGES = 198, A = 'assets/novosti/nw-';
@@ -9,19 +9,32 @@
   var viewYear = '';
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var grid = $('.nw-grid'), empty = $('.nw-empty'), pag = $('.nw-pag'), pages = $('.nw-pages'), prev = $('.nw-prev'), next = $('.nw-next');
-  var input = $('.nw-search input'), feat = $('.nw-feat'), periodDd = $('.nw-period'), sortDd = $('.nw-sort'), moreDd = $('.nw-chips .nw-dd');
+  var input = $('.nw-search input'), fit = $('.nw-search__fit'), clear = $('.nw-search__clear'), results = $('.nw-results'), found = $('.nw-found'), feat = $('.nw-feat'), periodDd = $('.nw-period'), sortDd = $('.nw-sort'), moreDd = $('.nw-chips .nw-dd');
 
   // висячие короткие слова: пробел после русского слова до трёх букв и между числом и словом неразрывный
   var nb = function (s) { return String(s).replace(/Green Dent Academy/g, 'Green\u00a0Dent\u00a0Academy').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}|\d+) /g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,3}) /g, '$1$2 '); };
   var esc = function (s) { return nb(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var low = function (s) { return String(s).toLowerCase().replace(/ё/g, 'е'); };
 
+  // темы по типу материала (qa/ContentPages/NEWS_TOPICS.md, решение 5): чужие для типа темы не показываем
+  var TOPICS = {
+    news: ['Учебные курсы', 'Выставки и конгрессы', 'Акции', 'Жизнь компании'],
+    article: ['Установки и инструменты', 'Диагностика', 'Сканеры и 3D-печать', 'Клинические случаи', 'Оптика', 'Открытие клиники']
+  };
+  var has = function (cat) { return !cat || ((!state.type || TOPICS[state.type].indexOf(cat) >= 0) && items.some(function (it) { return it.cat === cat && (!state.type || it.type === state.type); })); };
+  // запрос из «Популярного» ищет по своей основе (data-q): «Имплантация» находит и «имплантации»
+  var term = function () {
+    var qq = low(state.q.trim()), p = $$('.nw-pop').filter(function (b) { return low(b.textContent) === qq; })[0];
+    return p ? low(p.getAttribute('data-q')) : qq;
+  };
+  var plural = function (n, one, few, many) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? one : d > 1 && d < 5 && (h < 12 || h > 14) ? few : many; };
+
   var yearOf = function (it) { return it.date.slice(-4); }, monthOf = function (it) { return it.date.slice(3, 5); };
   var stamp = function (it) { return it.date.slice(-4) + it.date.slice(3, 5) + it.date.slice(0, 2); };
 
   // всё, кроме периода: по этому набору считаются доступные месяцы и годы
   function beforePeriod() {
-    var qq = low(state.q.trim());
+    var qq = term();
     return items.filter(function (it) {
       if (state.type && it.type !== state.type) return false;
       if (state.cat && it.cat !== state.cat) return false;
@@ -63,7 +76,7 @@
   }
 
   function card(it) {
-    return '<a class="nw-card" href="' + (it.cat === 'Мероприятия' ? 'meropriyatie.html' : 'statya.html') + '" data-type="' + it.type + '" data-cat="' + it.cat + '" data-date="' + it.date + '">' +
+    return '<a class="nw-card" href="' + (it.cat === 'Выставки и конгрессы' ? 'meropriyatie.html' : 'statya.html') + '" data-type="' + it.type + '" data-cat="' + it.cat + '" data-date="' + it.date + '">' +
       (it.img ? '<img class="nw-card__photo" src="' + A + it.img + '.webp" alt="" width="424" height="265" loading="lazy">' : '<span class="nw-card__photo nw-card__photo--none"><img src="assets/home/logo-flat.svg" alt="" width="120"></span>') +
       '<div class="nw-card__body"><div class="nw-card__text"><div class="nw-card__meta"><span class="nw-card__cat l-s">' + esc(it.cat) + '</span><span class="t-s">' + it.date + '</span></div>' +
       '<p class="nw-card__title h-xs">' + esc(it.title) + '</p><p class="nw-card__ex t-m">' + esc(it.text) + '</p></div></div></a>';
@@ -101,24 +114,24 @@
     if (state.page > count) state.page = count;
     feat.hidden = !clean || state.page > 1;
     var from = (state.page - 1) % real, shown = list.slice(from * PER, (from + 1) * PER);
-    grid.hidden = !shown.length; empty.hidden = !!shown.length; pag.hidden = count < 2;
+    found.hidden = !state.q.trim() || !list.length;
+    found.textContent = plural(list.length, 'Найден', 'Найдено', 'Найдено') + '\u00a0' + list.length + '\u00a0' + plural(list.length, 'материал', 'материала', 'материалов');
+    results.hidden = !shown.length; empty.hidden = !!shown.length; pag.hidden = count < 2;
     var html = '';
     pageList(state.page, count).forEach(function (n) { html += n ? pageBtn(n) : '<span class="nw-page nw-page--dots" aria-hidden="true">…</span>'; });
     pages.innerHTML = html;
     prev.disabled = state.page <= 1;
     next.disabled = state.page >= count;
-    // тема без материалов выбранного типа недоступна, чтобы клик не вёл в пустоту
-    var has = function (cat) { return !cat || cat === state.cat || items.some(function (it) { return it.cat === cat && (!state.type || it.type === state.type); }); };
     $$('.nw-seg__b').forEach(function (b) { var on = b.getAttribute('data-type') === state.type; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
-    $$('.nw-chips > .nw-chip').forEach(function (c) { var on = c.getAttribute('data-cat') === state.cat; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); c.disabled = !has(c.getAttribute('data-cat')); });
+    $$('.nw-chips > .nw-chip').forEach(function (c) { var on = c.getAttribute('data-cat') === state.cat; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); c.hidden = !has(c.getAttribute('data-cat')); });
     var inMore = $$('.nw-chips .nw-menu__item').some(function (m) { return m.getAttribute('data-cat') === state.cat; });
     $('.nw-more').classList.toggle('is-on', inMore);
-    $('.nw-more__label').textContent = inMore ? state.cat : 'Ещё';
+    $('.nw-more__label').textContent = inMore ? nb(state.cat) : 'Ещё';
     $$('.nw-chips .nw-menu__item').forEach(function (m) { m.setAttribute('aria-checked', m.getAttribute('data-cat') === state.cat); m.hidden = !has(m.getAttribute('data-cat')); });
-    $('.nw-more').disabled = !$$('.nw-chips .nw-menu__item').some(function (m) { return !m.hidden; });
+    moreDd.hidden = !$$('.nw-chips .nw-menu__item').some(function (m) { return !m.hidden; });
     $$('.nw-sort .nw-menu__item').forEach(function (m) { var on = m.getAttribute('data-sort') === state.sort; m.setAttribute('aria-checked', on); if (on) $('.nw-sort__label').textContent = m.textContent; });
     renderPeriod();
-    $$('.nw-pop').forEach(function (p) { p.classList.toggle('is-on', !!state.q && low(p.getAttribute('data-q')) === low(state.q)); });
+    $$('.nw-pop').forEach(function (p) { var on = low(p.textContent) === low(state.q.trim()); p.classList.toggle('is-on', on); p.setAttribute('aria-pressed', on); });
     gridFlip(grid, shown.map(node), ready); ready = true; // оставшиеся карточки едут на новые места, новые проявляются
     window.dispatchEvent(new Event('resize')); // proto.js пересчитывает высоту страницы
   }
@@ -130,7 +143,7 @@
   }
   var set = function (k, v) { state[k] = v; state.page = 1; render(); };
 
-  $$('.nw-seg__b').forEach(function (b) { b.addEventListener('click', function () { set('type', b.getAttribute('data-type')); }); });
+  $$('.nw-seg__b').forEach(function (b) { b.addEventListener('click', function () { state.type = b.getAttribute('data-type'); set('cat', has(state.cat) ? state.cat : ''); }); });
   $$('.nw-chips > .nw-chip').forEach(function (c) { c.addEventListener('click', function () { set('cat', c.getAttribute('data-cat')); }); });
 
   function closeAll(back) {
@@ -170,17 +183,21 @@
   $('.nw-pp__all').addEventListener('click', function () { pick(viewYear, ''); });
   $('.nw-pp__reset').addEventListener('click', function () { pick('', ''); });
 
+  // поле по ширине запроса (3965:12395): крестик стоит сразу после слова и очищает только запрос
+  function field(v) { if (v !== undefined) input.value = v; fit.textContent = input.value; clear.hidden = !input.value; }
+  clear.addEventListener('click', function (e) { e.preventDefault(); clearTimeout(t); field(''); set('q', ''); input.focus({ preventScroll: true }); });
   var t, search = function () { clearTimeout(t); if (state.q !== input.value) set('q', input.value); };
-  input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(search, 150); });
+  input.addEventListener('input', function () { field(); clearTimeout(t); t = setTimeout(search, 150); });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') search(); });
   $('.nw-search__btn').addEventListener('click', function (e) { e.preventDefault(); search(); input.focus(); });
-  // повторный клик по запросу из «Часто ищут» снимает его
-  $$('.nw-pop').forEach(function (p) { p.addEventListener('click', function () { var on = p.classList.contains('is-on'); input.value = on ? '' : p.textContent; clearTimeout(t); set('q', on ? '' : p.getAttribute('data-q')); }); });
-  $('.nw-reset').addEventListener('click', function () { clearTimeout(t); state = fresh(); input.value = ''; render(); });
+  // повторный клик по запросу из «Популярного» снимает его
+  $$('.nw-pop').forEach(function (p) { p.addEventListener('click', function () { var on = p.classList.contains('is-on'); field(on ? '' : p.textContent); clearTimeout(t); set('q', input.value); }); });
+  $('.nw-reset').addEventListener('click', function () { clearTimeout(t); state = fresh(); field(''); render(); });
 
   pages.addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (b && !b.disabled && +b.getAttribute('data-p') !== state.page) go(+b.getAttribute('data-p')); });
   prev.addEventListener('click', function () { if (state.page > 1) go(state.page - 1); });
   next.addEventListener('click', function () { go(state.page + 1); });
 
+  field(input.value); state.q = input.value; // браузер мог вернуть запрос при перезагрузке
   render();
 })();

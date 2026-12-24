@@ -26,15 +26,16 @@
   // «Читайте также»: общая карусель carousel.js, ряд прокручивается сам
   if (window.Carousel) Carousel({ viewport: '.nw-related__row', prev: '.nw-rel-prev', next: '.nw-rel-next' });
 
-  var copy = document.querySelector('.nw-copy'), label = copy && copy.textContent, timer; // на странице мероприятия кнопки нет
+  // «Скопировать ссылку»: после копирования галочка и подпись на 2 секунды
+  var copy = document.querySelector('.nw-copy'), copied = document.querySelector('.nw-copied'), timer;
   if (copy) copy.addEventListener('click', function () {
-    var done = function () { copy.textContent = 'Ссылка скопирована'; clearTimeout(timer); timer = setTimeout(function () { copy.textContent = label; }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, done);
-    else { var ta = document.createElement('textarea'); ta.value = location.href; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
+    var done = function () { copy.classList.add('is-done'); copied.textContent = 'Ссылка скопирована'; clearTimeout(timer); timer = setTimeout(function () { copy.classList.remove('is-done'); copied.textContent = ''; }, 2000); };
+    var old = function () { var ta = document.createElement('textarea'), ok = false; ta.value = location.href; ta.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); copy.focus({ preventScroll: true }); if (ok) done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, old); else old();
   });
   // ссылки «поделиться» с адресом этой страницы
   var u = encodeURIComponent(location.href), ttl = encodeURIComponent(document.title);
-  [].slice.call(document.querySelectorAll('.nw-social')).forEach(function (a) {
+  [].slice.call(document.querySelectorAll('a.nw-social')).forEach(function (a) {
     a.href = /vk\.com/.test(a.href) ? 'https://vk.com/share.php?url=' + u : 'https://t.me/share/url?url=' + u + '&text=' + ttl;
   });
 })();
