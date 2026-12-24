@@ -143,7 +143,17 @@
     var btn = root.querySelector('button'), menu = root.querySelector('.nw-menu');
     btn.addEventListener('click', function () {
       var open = menu.hidden; closeAll();
-      if (open) { viewYear = ''; renderPeriod(); root.classList.add('is-open'); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+      if (open) { viewYear = ''; renderPeriod(); root.classList.add('is-open'); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (onPick) (menu.querySelector('[aria-checked="true"]:not([hidden])') || rows()[0]).focus({ preventScroll: true }); }
+    });
+    // список с клавиатуры: стрелки по кругу, Home и End, Enter или пробел выбирают, Tab закрывает
+    var rows = function () { return [].filter.call(menu.querySelectorAll('.nw-menu__item'), function (m) { return !m.hidden; }); };
+    if (onPick) root.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (menu.hidden) { if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); btn.click(); } return; }
+      if (k === 'Tab') { closeAll(true); return; }
+      var l = rows(), i = l.indexOf(document.activeElement), n = { ArrowDown: i + 1, ArrowUp: i < 0 ? l.length - 1 : i - 1, Home: 0, End: l.length - 1 }[k];
+      if (n === undefined) return;
+      e.preventDefault(); l[(n + l.length) % l.length].focus({ preventScroll: true });
     });
     if (onPick) menu.addEventListener('click', function (e) { var it = e.target.closest('.nw-menu__item'); if (!it) return; closeAll(true); onPick(it); });
   }

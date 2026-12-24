@@ -61,6 +61,7 @@
 .nw-archive { display: flex; flex-direction: column; gap: 24px; }
 /* вид верха по кадру 2970:10312: чипы с обводкой, под рядом линия на всю ширину, «Часто ищут» ниже, 40 до главной карточки */
 .nw-searchbar { display: flex; flex-direction: column; gap: 24px; padding-bottom: 16px; }
+.nw-searchbar:has(+ .nw-feat[hidden]) { padding-bottom: 0; } /* без главной карточки сетка в 40 от «Часто ищут», как в 3855:7254 */
 .nw-filters { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .nw-chips, .nw-tools { display: flex; gap: 8px; align-items: center; }
 .nw-chips { flex: none; }
@@ -69,7 +70,7 @@
 .nw-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--t1); white-space: nowrap; transition: background-color .15s ease-out, color .15s ease-out, opacity .15s ease-out; }
 .nw-chip:hover { background: var(--muted); }
 .nw-chip.is-on { background: var(--dark); border-color: var(--dark); color: var(--on); }
-.nw-chips > .nw-chip:first-child { padding: 0 15px; }
+.nw-chip.is-on { padding: 0 15px; } /* у выбранного чипа в ките нет обводки, он на 2 px уже */
 .nw-tools .nw-dd > .nw-chip { gap: 8px; padding: 0 15px; }
 .nw-tools .nw-dd > .nw-chip:not(.is-on) { background: var(--muted); border-color: transparent; }
 .nw-tools .nw-dd > .nw-chip:not(.is-on):hover { filter: brightness(.97); }
@@ -80,9 +81,10 @@
 .nw-dd.is-open > .nw-chip img:not(.nw-ico) { transform: rotate(180deg); }
 .nw-menu { position: absolute; top: 48px; left: 0; z-index: 20; min-width: 100%; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--page); color: var(--t1); box-shadow: 0 2px 8px rgba(0,55,60,.03), 0 16px 40px -4px rgba(0,55,60,.06); display: flex; flex-direction: column; gap: 4px; }
 .nw-menu[hidden], .nw-menu__item[hidden] { display: none; }
-.nw-menu__item { display: flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 8px; color: var(--t1); white-space: nowrap; text-align: left; }
-.nw-menu__item:hover, .nw-menu__item:focus-visible { background: var(--muted); outline: none; }
-.nw-menu__item[aria-checked="true"] { background: var(--dark); color: var(--on); }
+.nw-chips .nw-menu { width: 240px; padding: 7px; gap: 0; } /* list / Ещё 3855:7217: 240 вместе с обводкой, пункты без зазора */
+.nw-menu__item { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding: 0 12px; border-radius: 8px; color: var(--t1); white-space: nowrap; text-align: left; }
+.nw-menu__item:hover, .nw-menu__item:focus-visible, .nw-menu__item[aria-checked="true"] { background: var(--muted); outline: none; }
+.nw-menu__item[aria-checked="true"]::after { content: ""; flex: none; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' stroke='%2300373c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat; }
 /* панель периода 3284:4327 */
 .nw-pp { width: 346px; padding: 16px; gap: 16px; }
 .nw-pp__year { display: flex; justify-content: space-between; align-items: center; }

@@ -51,9 +51,10 @@
       box.setAttribute('aria-activedescendant', opts[active].id);
       if (scroll) { var o = opts[active]; if (o.offsetTop < list.scrollTop + 8) list.scrollTop = o.offsetTop - 8; else if (o.offsetTop + o.offsetHeight > list.scrollTop + list.clientHeight - 8) list.scrollTop = o.offsetTop + o.offsetHeight - list.clientHeight + 8; }
     }
-    function open() { list.hidden = false; sel.classList.add('is-open'); box.setAttribute('aria-expanded', 'true'); mark(Math.max(0, opts.findIndex(function (o) { return o.getAttribute('aria-selected') === 'true'; })), true); }
-    function close() { list.hidden = true; sel.classList.remove('is-open'); box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); }
-    function set(v) { hid.value = v; val.textContent = v || sel.dataset.empty; sel.classList.toggle('is-filled', !!v); opts.forEach(function (o) { o.setAttribute('aria-selected', String(o.textContent === v)); }); }
+    function show() { val.textContent = hid.value || (list.hidden ? '' : sel.dataset.hint) || sel.dataset.empty; } // в открытом пустом списке «Выберите из списка»
+    function open() { list.hidden = false; show(); sel.classList.add('is-open'); box.setAttribute('aria-expanded', 'true'); mark(Math.max(0, opts.findIndex(function (o) { return o.getAttribute('aria-selected') === 'true'; })), true); }
+    function close() { list.hidden = true; show(); sel.classList.remove('is-open'); box.setAttribute('aria-expanded', 'false'); box.removeAttribute('aria-activedescendant'); }
+    function set(v) { hid.value = v; show(); sel.classList.toggle('is-filled', !!v); sel.classList.toggle('is-default', v === sel.dataset.default); opts.forEach(function (o) { o.setAttribute('aria-selected', String(o.textContent === v)); }); }
     box.addEventListener('click', function () { if (list.hidden) open(); else close(); });
     box.addEventListener('blur', close);
     box.addEventListener('keydown', function (e) {
@@ -70,6 +71,7 @@
     list.addEventListener('mousedown', function (e) { e.preventDefault(); });
     list.addEventListener('mousemove', function (e) { var o = e.target.closest('li'); if (o) mark(opts.indexOf(o)); });
     list.addEventListener('click', function (e) { var o = e.target.closest('li'); if (o) { set(o.textContent); close(); } });
+    sel.classList.toggle('is-default', hid.value === sel.dataset.default);
     return function () { set(sel.dataset.default); };
   });
 
