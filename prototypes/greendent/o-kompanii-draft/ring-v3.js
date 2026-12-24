@@ -34,7 +34,7 @@
     '  vec3 gl=bg(y-n.y*bend*.34-.035*dark); gl=mix(gl,gl*vec3(.90,1.,.94)+vec3(.0,.02,.012),.8);',
     // резкость края живёт: спереди тонкая линия, сбоку уходит в размытие
     '  float foc=.5+.5*cos(a-1.05+sin(T*.11)*.35); foc=mix(foc,.5+.5*cos(2.*(a+.6)+T*.07),.45);',
-    '  float soft=mix(.030,.0016,smoothstep(.12,.72,foc));',
+    '  float soft=mix(.010,.0014,smoothstep(.12,.72,foc));',
     '  float px=1.2/R.y; float inside=smoothstep(soft+px,-soft-px,d);',
     '  col=mix(col,gl,inside);',
     '  float lt=.5-.5*n.y;', // верхние кромки ловят свет, нижние дают тень
