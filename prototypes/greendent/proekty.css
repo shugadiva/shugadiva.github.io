@@ -40,7 +40,8 @@
 .pr-hero__text { width: 512px; flex: none; display: flex; flex-direction: column; gap: 24px; }
 
 /* card / Map 2815:21312: без подложки, точки и свечение прямо на hero */
-.pr-map { position: relative; isolation: isolate; width: 824px; height: 460px; flex: none; }
+.pr-map { position: relative; isolation: isolate; width: 824px; height: 460px; flex: none; cursor: default; }
+.pr-map__cities { pointer-events: none; } /* точки и подписи городов не нажимаются и никуда не ведут, переход только с кнопки карточки */
 .pr-map__dots { position: absolute; left: 131px; top: -55px; width: 689px; height: 497px; z-index: -1; pointer-events: none; }
 .pr-map__title { position: absolute; left: 80px; top: 2px; color: var(--on); }
 .pr-city { position: absolute; display: block; }
@@ -48,7 +49,7 @@
 .pr-city__dot { position: absolute; border-radius: 50%; background: var(--accent); }
 .pr-city__label { position: absolute; white-space: nowrap; color: var(--on); }
 .pr-city--main .pr-city__halo { opacity: .35; }
-/* shape / pulse Москва 2971:4870: кольцо 64, accent 12%, акцент карты только на метках, без свечений */
+/* shape / pulse Москва 3990:3785: кольцо 64, accent 12%, акцент карты только на метках, без свечений */
 .pr-city__pulse { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); opacity: .12; pointer-events: none; }
 .pr-city__pill { position: absolute; display: inline-flex; align-items: center; height: 30px; padding: 6px 12px; border-radius: 999px; background: var(--glass-dark); box-shadow: inset 0 0 0 1px var(--b-on);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--on); white-space: nowrap; }
@@ -56,8 +57,12 @@
 @keyframes pr-pop { from { transform: scale(0); } } @keyframes pr-fade { from { opacity: 0; } }
 .is-lit .pr-city > * { --d: calc(600ms + var(--i) * 120ms); animation: pr-fade .25s cubic-bezier(.2,0,0,1) var(--d) backwards; }
 .is-lit .pr-city__dot { animation: pr-pop .25s cubic-bezier(.34,1.56,.64,1) var(--d) backwards; }
-.is-lit .pr-city__halo, .is-lit .pr-city__pulse { animation: pr-pop .4s cubic-bezier(.2,0,0,1) var(--d) backwards; }
-/* card / Project in city 2815:21346: светлое стекло surface/glass, обводка on-dark 15% входит в размер (strokesIncludedInLayout): border 1 снаружи паддинга 20 (текст с 21 как в макете), 236×158 */
+.is-lit .pr-city__pulse { animation: pr-pop .4s cubic-bezier(.2,0,0,1) var(--d) backwards; }
+/* потом мигает только ореол: opacity · своя → +.25 → своя (.2 → .45, Москва .35 → .6) · 2.4s · ease-in-out · бесконечно, у каждой точки свой сдвиг */
+@keyframes pr-blink { 50% { opacity: var(--peak, .45); } }
+.pr-city--main { --peak: .6; }
+.is-lit .pr-city__halo { animation: pr-pop .4s cubic-bezier(.2,0,0,1) var(--d) backwards, pr-blink 2.4s ease-in-out calc(var(--d) + 400ms + var(--i) * 370ms) infinite; }
+/* card / Project in city 3990:3786: светлое стекло surface/glass, обводка on-dark 15% входит в размер (strokesIncludedInLayout): border 1 снаружи паддинга 20 (текст с 21 как в макете), 236×158 */
 .pr-inmap { position: absolute; left: 80px; top: 282px; width: 236px; padding: 20px; border-radius: 12px; background: var(--page); border: 1px solid var(--b-on); box-shadow: 0 8px 24px rgba(0,55,60,.06);
   display: flex; flex-direction: column; gap: 12px; }
 .pr-inmap__meta { color: var(--t2); }
@@ -175,7 +180,7 @@
 .pr-btn__circle { transition: transform .25s cubic-bezier(.34,1.56,.64,1); } .pr-btn:hover .pr-btn__circle { transform: scale(1.06); }
 .pr-btn { transition: opacity .15s cubic-bezier(.2,0,0,1), transform .15s cubic-bezier(.2,0,0,1); } .pr-btn:active { transform: scale(.98); transition-duration: .08s; }
 .pr-chip:active:not(:disabled), .pr-arrow:active:not(:disabled) { opacity: .8; }
-@media (prefers-reduced-motion: reduce) { .pr-menu, .pr-card, .pr-card__photo img, .pr-btn, .pr-btn__circle { transition: none; } .pr-card:hover, .pr-btn:active { translate: none; transform: none; } .pr-card:hover .pr-card__photo img, .pr-btn:hover .pr-btn__circle { transform: none; } .is-lit .pr-city > * { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pr-menu, .pr-card, .pr-card__photo img, .pr-btn, .pr-btn__circle { transition: none; } .pr-card:hover, .pr-btn:active { translate: none; transform: none; } .pr-card:hover .pr-card__photo img, .pr-btn:hover .pr-btn__circle { transform: none; } .is-lit .pr-city > *, .is-lit .pr-city__dot, .is-lit .pr-city__halo, .is-lit .pr-city__pulse { animation: none; } }
 
 /* section / Consult 2815:19286: 288 с отступами 64/40, низ 40 под скруглением подвала, поэтому секция 248 как .consult главной; Lead form в строку (intro 544, форма 656, поля surface/on-dark-hover) */
 .pr-lead { position: absolute; left: 56px; top: 51px; width: 1328px; display: flex; justify-content: space-between; align-items: flex-start; }

@@ -197,7 +197,7 @@
   next.addEventListener('click', function () { step(1); });
 
   // карта статична: города из карточек проектов (кадр 2815:21312, координаты от левого верха card / Map 824×460), без ссылок и нажатий.
-  // Точки загораются по очереди, от Москвы к дальним, один раз
+  // Точки загораются по очереди, от Москвы к дальним, один раз, потом плавно мигают ореолы (proekty.css, pr-blink)
   var CITY_PTS = [
     ['Москва', 308, 112, 36, 'main', 342, 96],
     ['Казань', 392, 205, 22, 'R', 416, 208], ['Уфа', 434, 265, 22, 'R', 457, 268], ['Воронеж', 267, 177, 22, 'L', 209, 180],
@@ -208,7 +208,7 @@
   map.querySelector('.pr-map__cities').innerHTML = CITY_PTS.map(function (p) {
     var dot = p[3] === 36 ? 12 : 9, off = (p[3] - dot) / 2, main = p[4] === 'main';
     return '<span class="pr-city' + (main ? ' pr-city--main' : '') + '" style="left:0;top:0;--i:' + ORDER.indexOf(p) + '">' +
-      (main ? '<span class="pr-city__pulse" style="left:' + (p[1] - 14) + 'px;top:' + (p[2] - 14) + 'px"></span>' : '') +
+      (main ? '<span class="pr-city__pulse" data-node-id="3990:3785" style="left:' + (p[1] - 14) + 'px;top:' + (p[2] - 14) + 'px"></span>' : '') +
       '<span class="pr-city__halo" style="left:' + p[1] + 'px;top:' + p[2] + 'px;width:' + p[3] + 'px;height:' + p[3] + 'px"></span>' +
       '<span class="pr-city__dot" style="left:' + (p[1] + off) + 'px;top:' + (p[2] + off) + 'px;width:' + dot + 'px;height:' + dot + 'px"></span>' +
       '<span class="' + (main ? 'pr-city__pill' : 'pr-city__label') + ' l-s" style="left:' + p[5] + 'px;top:' + p[6] + 'px">' + p[0] + '</span></span>';
